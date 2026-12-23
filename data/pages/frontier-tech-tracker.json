@@ -1,0 +1,1967 @@
+{
+  "slug": "frontier-tech-tracker",
+  "title": "Frontier Tech Tracker: Biggest Players & Market Size",
+  "summary": "The biggest private and recently public companies in robotics, space, drones/defense autonomy, AI chips, quantum, energy, aeronautics, advanced materials and graphene, with DARPA ties and market sizing.",
+  "prompt": "Biggest private and recently public (listed within 10 years or pre-profit) companies in robotics, space, drones/defense autonomy, AI chips, quantum, energy, aeronautics, advanced materials and graphene, with DARPA ties and market sizing.",
+  "version": "v1.0",
+  "updated_at": "2026-12-22T23:59:00-05:00",
+  "sections": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "About this tracker"
+    },
+    {
+      "type": "paragraph",
+      "text": "Prepared Dec 22, 2026 (ET). Public market caps are closing values for Dec 22, 2026 unless noted. Private valuations are the latest disclosed or reported figure, with its date."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Scope rules used"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Biggest 3–5 companies per segment by latest valuation (private) or current market cap (public). No size cap.",
+        "Public companies qualify if they listed (IPO or SPAC) within the last 10 years (since ~Dec 2016, per the user's widened window) or are still pre-profit.",
+        "Big established incumbents (Boeing, Lockheed, Airbus, GE, Northrop, Tesla, Nvidia, etc.) are excluded.",
+        "Nothing is guessed: every figure has a source link and date. \"unknown\" = no sourced figure found.",
+        "DARPA column: \"Yes\" only when a source shows DARPA support, with the program named. If no source was found, it says \"Unknown\" (not \"No\"), because absence of a search hit isn't proof of no support.",
+        [
+          "FX used for non-USD caps: 1 CAD = 0.6970 USD (",
+          {
+            "text": "ExchangeRates.org.uk, Dec 22 2026",
+            "url": "https://www.exchangerates.org.uk/historical/CAD/22_12_2026"
+          },
+          "); 1 HKD = 0.12766 USD (Dec 2026 average, ",
+          {
+            "text": "FxFeed",
+            "url": "https://fxfeed.io/currencies/hkd/2026-12"
+          },
+          ")."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Prepared Dec 22, 2026 (ET). Covers the 9 segments in the step 1 shortlist. Research-house reports (Grand View, MarketsandMarkets, Precedence, Mordor, GMI) are secondary sources and often define markets differently, so compare within a definition. \"unknown\" means no sourced figure was found. No figure here is a guess."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Market size summary"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Segment",
+        "Current size (year)",
+        "Projected size (year)",
+        "CAGR",
+        "Sources"
+      ],
+      "rows": [
+        [
+          "Robotics / humanoids (humanoids only)",
+          "$4.2B (2026, Grand View); $5.41B (2026, MarketsandMarkets)",
+          "$40.5B (2033, Grand View); $50.27B (2035, MnM); >$5T (2050, Morgan Stanley)",
+          "38.2% (2026–33); 28.1% (2026–35)",
+          [
+            {
+              "text": "Grand View",
+              "url": "https://www.grandviewresearch.com/industry-analysis/humanoid-robot-market-report"
+            },
+            "; ",
+            {
+              "text": "MarketsandMarkets, Jul 2026",
+              "url": "https://www.marketsandmarkets.com/Market-Reports/humanoid-robot-market-99567653.html"
+            },
+            "; ",
+            {
+              "text": "Morgan Stanley, May 14 2025",
+              "url": "https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050"
+            }
+          ]
+        ],
+        [
+          "Space / launch",
+          "Global space economy $686B (2025); all orbital launches $19.17B (2025)",
+          "Space economy $1.8T (2035, McKinsey); launch services $41.3B (2030, Grand View)",
+          "~10% 5-yr (space economy); 15.6% (launch, 2024–30)",
+          [
+            {
+              "text": "Space Foundation via Payload, Jul 22 2026",
+              "url": "https://payloadspace.com/breaking-down-the-686b-space-economy/"
+            },
+            "; ",
+            {
+              "text": "Space Foundation report PDF",
+              "url": "https://www.spacefoundation.org/wp-content/uploads/2026/07/SF-GSE-REPORT-2026.V2.-FOR-RELEASE.pdf"
+            },
+            "; ",
+            {
+              "text": "McKinsey, Apr 8 2024, cited by Goldman Sachs, Jul 2026",
+              "url": "https://www.goldmansachs.com/pdfs/insights/articles/the-second-space-age-how-markets-technology-and-power-are-reshaping-the-final-frontier/GS_Jul_GSGI_Second_Space_Age_08-11.pdf"
+            },
+            "; ",
+            {
+              "text": "Grand View launch",
+              "url": "https://www.grandviewresearch.com/industry-analysis/space-launch-services-market-report"
+            }
+          ]
+        ],
+        [
+          "Drones / defense autonomy",
+          "All drones $96.4B (2026); military drones $19.25B (2026); counter-drone $9.17B (2026)",
+          "All drones $182.4B (2033); military $29.57B (2030); counter-drone $29.70B (2031)",
+          "9.5%; 11.3%; 26.5%",
+          [
+            {
+              "text": "Grand View drones",
+              "url": "https://www.grandviewresearch.com/industry-analysis/drone-market-report"
+            },
+            "; ",
+            {
+              "text": "Research and Markets, Jan 19 2026",
+              "url": "https://finance.yahoo.com/news/military-drones-industry-report-2026-144400786.html"
+            },
+            "; ",
+            {
+              "text": "MarketsandMarkets, Jul 2026",
+              "url": "https://www.marketsandmarkets.com/Market-Reports/counter-cuas-systems-market-4197284.html"
+            }
+          ]
+        ],
+        [
+          "AI chips",
+          "$174.7B (2026, Mordor); ~$400B (2026, Linley Gwennap estimate); $480.8B (2026, Gartner, AI infrastructure semiconductors)",
+          "$518.1B (2031, Mordor); $1.59T (2030, Gartner)",
+          "24.3% (2026–31); 54.2% from 2025 (Gartner)",
+          [
+            {
+              "text": "Mordor",
+              "url": "https://www.mordorintelligence.com/industry-reports/ai-accelerators-market"
+            },
+            "; ",
+            {
+              "text": "Linley on AI, Dec 15 2026",
+              "url": "https://linleyonai.substack.com/p/custom-ai-chips-erode-nvidias-lead"
+            },
+            "; ",
+            {
+              "text": "Gartner, Dec 3 2026",
+              "url": "https://www.gartner.com/en/documents/8703125"
+            }
+          ]
+        ],
+        [
+          "Quantum computing",
+          ">$1B revenue of quantum computing companies (2025, McKinsey)",
+          "$4.4B (2028, McKinsey); $2.5–5B (2030, BCG); $43–71B (2035, McKinsey)",
+          "unknown",
+          [
+            {
+              "text": "McKinsey Monitor 2026 via PostQuantum, Apr 20 2026",
+              "url": "https://postquantum.com/industry-news/mckinsey-quantum-monitor-2026/"
+            },
+            "; ",
+            {
+              "text": "BCG, Jun 4 2026",
+              "url": "https://www.bcg.com/publications/2026/ceos-need-to-shape-where-quantum-creates-value"
+            }
+          ]
+        ],
+        [
+          "Energy: fusion",
+          "$18.0B (2026, MarketsandMarkets); $396.8B (2026, Precedence, outlier)",
+          "$33.77B (2031, MnM); $611.8B (2034, Precedence)",
+          "13.4% (MnM); 5.56% (Precedence)",
+          [
+            {
+              "text": "MarketsandMarkets, Jun 2026",
+              "url": "https://www.marketsandmarkets.com/Market-Reports/nuclear-fusion-market-97331362.html"
+            },
+            "; ",
+            {
+              "text": "Precedence, Oct 23 2026",
+              "url": "https://www.precedenceresearch.com/fusion-energy-market"
+            }
+          ]
+        ],
+        [
+          "Energy: fission / SMR",
+          "SMR $6.8B (2026, Grand View); $8.16B (2026, Precedence)",
+          "$10.7B (2033, Grand View); $17.37B (2035, Precedence)",
+          "6.8%; 8.78%",
+          [
+            {
+              "text": "Grand View SMR",
+              "url": "https://www.grandviewresearch.com/industry-analysis/small-modular-reactor-market-report"
+            },
+            "; ",
+            {
+              "text": "Precedence, Oct 21 2026",
+              "url": "https://www.precedenceresearch.com/small-modular-reactor-market"
+            },
+            "; ",
+            {
+              "text": "IEA",
+              "url": "https://www.iea.org/reports/the-path-to-a-new-era-for-nuclear-energy/outlook-for-nuclear-investment"
+            }
+          ]
+        ],
+        [
+          "Energy: batteries",
+          "Li-ion batteries $174.9B (2026)",
+          "$458.6B (2035)",
+          "10.5% (2027–35)",
+          [
+            {
+              "text": "Grand View Li-ion",
+              "url": "https://www.grandviewresearch.com/industry-analysis/lithium-ion-battery-market"
+            }
+          ]
+        ],
+        [
+          "Energy: geothermal",
+          "$8.2B (2026, Grand View); $7.31B (2026, Precedence)",
+          "$10.8B (2033, Grand View); $10.78B (2034, Precedence)",
+          "4.2%; 5%",
+          [
+            {
+              "text": "Grand View geothermal",
+              "url": "https://www.grandviewresearch.com/industry-analysis/geothermal-energy-market-report"
+            },
+            "; ",
+            {
+              "text": "Precedence, Sep 21 2026",
+              "url": "https://www.precedenceresearch.com/geothermal-power-market"
+            },
+            "; ",
+            {
+              "text": "IEA",
+              "url": "https://www.iea.org/news/technology-breakthroughs-are-unlocking-geothermal-energys-vast-potential-in-countries-across-the-globe"
+            }
+          ]
+        ],
+        [
+          "Aeronautics: eVTOL",
+          "$5.0B (2026, Grand View); $0.76B (2024, MnM)",
+          "$107.8B (2033, Grand View); $4.67B (2030) and $17.34B (2035) (MnM)",
+          "54.9%; 35.3% (2024–30)",
+          [
+            {
+              "text": "Grand View eVTOL",
+              "url": "https://www.grandviewresearch.com/industry-analysis/evtol-aircraft-market-report"
+            },
+            "; ",
+            {
+              "text": "MarketsandMarkets, Feb 6 2025",
+              "url": "https://www.prnewswire.com/news-releases/evtol-aircraft-market-worth-17-34-billion-by-2035---exclusive-report-by-marketsandmarkets-302369719.html"
+            }
+          ]
+        ],
+        [
+          "Aeronautics: hypersonics",
+          "Hypersonic weapons $8.24B (2025)",
+          "$14.78B (2030)",
+          "12.4%",
+          [
+            {
+              "text": "Mordor",
+              "url": "https://www.mordorintelligence.com/industry-reports/hypersonic-weapons-market"
+            }
+          ]
+        ],
+        [
+          "Advanced materials",
+          "$98.22B (2026)",
+          "$134.03B (2030)",
+          "8.1%",
+          [
+            {
+              "text": "Research and Markets, Apr 24 2026",
+              "url": "https://www.globenewswire.com/news-release/2026/04/24/3280581/0/en/advanced-materials-market-report.html"
+            }
+          ]
+        ],
+        [
+          "Graphene",
+          "$456.8M (2026, Grand View); $762.7M (2026, GMI)",
+          "$4.57B (2033, Grand View); $4.6B (2035, GMI)",
+          "39.0%; 22%",
+          [
+            {
+              "text": "Grand View graphene",
+              "url": "https://www.grandviewresearch.com/industry-analysis/graphene-industry"
+            },
+            "; ",
+            {
+              "text": "GMI, Sep 2026",
+              "url": "https://www.gminsights.com/industry-analysis/graphene-market"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1. Robotics / humanoids"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Biggest companies"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Rank",
+        "Company",
+        "Private/Public (ticker)",
+        "Valuation or market cap",
+        "As of",
+        "Source",
+        "DARPA",
+        "What they do"
+      ],
+      "rows": [
+        [
+          "1",
+          "Unitree Robotics",
+          "Public (688836.SS, STAR Market; IPO Aug 2026)",
+          "~$43.4B market cap",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "State of AI World",
+              "url": "https://stateofai.world/c/unitree"
+            },
+            "; IPO at ~$9B: ",
+            {
+              "text": "Al Jazeera",
+              "url": "https://www.aljazeera.com/economy/2026/8/19/chinas-unitree-soars-in-market-debut-as-investors-bet-on-humanoid-robots"
+            }
+          ],
+          "Unknown",
+          "Chinese maker of humanoid and quadruped robots"
+        ],
+        [
+          "2",
+          "Figure AI",
+          "Private",
+          "$39B post-money (Series C)",
+          "Sep 16, 2025",
+          [
+            {
+              "text": "Figure",
+              "url": "https://www.figure.ai/news/series-c"
+            }
+          ],
+          "Unknown",
+          "General-purpose humanoid robots (Figure 03) and Helix AI"
+        ],
+        [
+          "3",
+          "Physical Intelligence",
+          "Private",
+          "$20.6B",
+          "Dec 19, 2026",
+          [
+            {
+              "text": "Forbes Middle East",
+              "url": "https://www.forbesmiddleeast.com/innovation/startups/robot-startup-physical-intelligence-raises-%2415-billion-at-%24206-billion-valuation"
+            }
+          ],
+          "Unknown",
+          "AI \"robot brain\" foundation models for many robot types (software, not hardware)"
+        ],
+        [
+          "4",
+          "Skild AI",
+          "Private",
+          ">$14B (Series C)",
+          "Jan 14, 2026",
+          [
+            {
+              "text": "Skild AI",
+              "url": "https://www.skild.ai/blogs/series-c"
+            }
+          ],
+          "Unknown",
+          "General-purpose robotics foundation model (\"Skild Brain\")"
+        ],
+        [
+          "5",
+          "Agile Robots",
+          "Private",
+          "$8.5B (Series F)",
+          "Nov 10, 2026",
+          [
+            {
+              "text": "Agile Robots",
+              "url": "https://www.agile-robots.com/en/news/detail/physical-ai-leader-agile-robots-raises-500-million-series-f-funding/"
+            }
+          ],
+          "Unknown",
+          "Munich \"physical AI\": humanoid and mobile robots, arms and hands for industry"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Next in line: AgiBot (private, ~US$8.3B, round closed late Nov 2026, ",
+        {
+          "text": "RobotAIGeek",
+          "url": "https://www.robotaigeek.com/news/agibots-valuation-clears-rmb-60-billion-matching-unitrees-ipo-price"
+        },
+        "); NEURA Robotics (private, ~$7B, reported, Jun 10 2026, ",
+        {
+          "text": "CNBC",
+          "url": "https://www.cnbc.com/2026/06/10/neura-robotics-funding-ai-humanoid-robots.html"
+        },
+        "); Apptronik (private, ~$5.3B, Feb 11 2026, ",
+        {
+          "text": "TechCrunch",
+          "url": "https://techcrunch.com/2026/02/11/humanoid-robot-startup-apptronik-has-now-raised-935m-at-a-5b-valuation/"
+        },
+        "); UBTech Robotics (HK:9880, listed Dec 2023, HKD 37.19B ≈ US$4.75B, Dec 22 2026, ",
+        {
+          "text": "StockAnalysis",
+          "url": "https://stockanalysis.com/quote/hkg/9880/market-cap/"
+        },
+        ")."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Market size: Robotics / humanoids"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Humanoids only: Grand View puts the market at $2.4B (2025) and $4.2B (2026), rising to $40.5B by 2033 (CAGR 38.2%, 2026–33). It expects more than 900,000 units by 2033, up from 15,000 in 2025.",
+        "Humanoids only: MarketsandMarkets (Jul 2026) puts it at $1.95B (2025) and $5.41B (2026), rising to $50.27B by 2035 (CAGR 28.1%).",
+        "Long range: Morgan Stanley (May 14, 2025) says the humanoids market could exceed $5T by 2050, including supply chains and repair, maintenance and support.",
+        [
+          "All robotics: IFR World Robotics 2026 (Sep 24, 2026) puts annual global robotics turnover at $50B, covering robot systems including software and peripherals. It counts nearly 7,000 full-size humanoids sold worldwide in 2025 (",
+          {
+            "text": "IFR PDF",
+            "url": "https://ifr.org/downloads/press_docs/Market_Presentation_WR_Press_Conference_2026.pdf"
+          },
+          ")."
+        ],
+        [
+          "McKinsey (Nov 2026): physical AI could generate more than $1T in economic value by 2035. That is value created, not market revenue (",
+          {
+            "text": "Rockingrobots, Nov 27 2026",
+            "url": "https://www.rockingrobots.com/mckinsey-physical-ai-could-generate-1-trillion-in-economic-value-by-2035"
+          },
+          ")."
+        ],
+        [
+          "Where the top companies sit: Unitree says it shipped more than 5,500 humanoids in 2025 and ranks No. 1 globally (",
+          {
+            "text": "Unitree, Jan 29 2026",
+            "url": "https://www.prnewswire.com/news-releases/unitree-ranks-no1-globally-in-humanoid-robot-shipments-exceeding-5-500-units-in-2025--302674729.html"
+          },
+          "). Against IFR's ~7,000 total, that implies a large share, but Unitree's claim is self-reported. Figure, Physical Intelligence, Skild AI and Agile Robots: no sourced market-share figure found."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2. Space and launch"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Biggest companies"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Rank",
+        "Company",
+        "Private/Public (ticker)",
+        "Valuation or market cap",
+        "As of",
+        "Source",
+        "DARPA",
+        "What they do"
+      ],
+      "rows": [
+        [
+          "1",
+          "SpaceX",
+          "Public (SPCX; IPO Jun 2026)",
+          "$2.04T market cap",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/stocks/spcx/"
+            },
+            "; ",
+            {
+              "text": "Orbit Alpha",
+              "url": "https://www.orbitalpha.cloud/space-stocks/largest"
+            }
+          ],
+          [
+            "Yes: LunA-10 lunar architecture study (",
+            {
+              "text": "SpaceNews, Dec 6 2023",
+              "url": "https://spacenews.com/darpa-picks-14-companies-for-lunar-architecture-study/"
+            },
+            ")"
+          ],
+          "Reusable launch, Starlink satellite internet, and (after the Feb 2026 xAI merger) AI"
+        ],
+        [
+          "2",
+          "Blue Origin",
+          "Private",
+          ">$140B (first external Series A, >$10B)",
+          "Dec 7, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/private/blue-origin/"
+            },
+            "; ",
+            {
+              "text": "Orbit2Orbit",
+              "url": "https://orbit2orbit.io/insights/private-space-companies"
+            }
+          ],
+          [
+            "Yes: LunA-10 (",
+            {
+              "text": "SpaceNews",
+              "url": "https://spacenews.com/darpa-picks-14-companies-for-lunar-architecture-study/"
+            },
+            "); DRACO nuclear thermal propulsion Phase 1 prime (",
+            {
+              "text": "DARPA, Apr 12 2021",
+              "url": "https://www.darpa.mil/news/2021/draco-performers"
+            },
+            ")"
+          ],
+          "New Glenn heavy rocket, Blue Moon lunar lander"
+        ],
+        [
+          "3",
+          "Rocket Lab",
+          "Public (RKLB; SPAC 2021)",
+          "$35.54B market cap",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/stocks/rklb/market-cap/"
+            }
+          ],
+          "Unknown (a DARPA SBIR award appears in search results but was not verified)",
+          "Electron and Neutron rockets, spacecraft and components"
+        ],
+        [
+          "4",
+          "AST SpaceMobile",
+          "Public (ASTS; SPAC 2021)",
+          "$11.75B market cap",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/stocks/asts/market-cap/"
+            }
+          ],
+          "Unknown",
+          "Space-based cellular broadband direct to phones"
+        ],
+        [
+          "5",
+          "Stoke Space",
+          "Private",
+          "$10B (Series E, as recorded by StockAnalysis; Orbit2Orbit says the company did not disclose a valuation)",
+          "Sep 8, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/private/stoke-space/valuation/"
+            },
+            "; ",
+            {
+              "text": "Orbit2Orbit",
+              "url": "https://orbit2orbit.io/insights/private-space-companies"
+            }
+          ],
+          "Unknown",
+          "Nova fully reusable rocket"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Next in line: Sierra Space (private, $8B post-money, Mar 5 2026, ",
+        {
+          "text": "Sierra Space",
+          "url": "https://www.sierraspace.com/press-releases/sierra-space-closes-550-million-in-series-c-round-with-a-valuation-of-8-billion/"
+        },
+        "; DARPA LunA-10); K2 Space (private, $6.8B, Jul 2026, ",
+        {
+          "text": "Orbit2Orbit",
+          "url": "https://orbit2orbit.io/insights/private-space-companies"
+        },
+        "); MDA Space (TSX/NYSE: MDA, $5.28B, ",
+        {
+          "text": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/mda/market-cap/"
+        },
+        "); Planet Labs (PL, $4.79B)."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Market size: Space / launch"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Whole space economy: the Space Foundation reports a record $686B in 2025, up 12%. Commercial revenue was $544.3B (79%) and government spending $141B. The 5-year CAGR is approaching 10% (report released Jul 2026).",
+        "Launch only: Eurospace, cited in the Space Foundation report, values all orbital launches at $19.17B in 2025 (+33.5%), of which commercial uncrewed launches were $6.17B. Grand View estimates launch services at $25.3B in 2026 and $41.3B by 2030 (CAGR 15.6%, 2024–30).",
+        "Projection: McKinsey (Apr 8, 2024) projects the space economy reaching $1.8T by 2035, as cited by Goldman Sachs (Jul 2026).",
+        "Satellite manufacturing: $65.39B in 2025 (Eurospace), of which uncrewed commercial spacecraft were $10.43B.",
+        [
+          "Where the top companies sit: SpaceX flew 165 of 325 orbital launches in 2025, about 50% (",
+          {
+            "text": "BryceTech via Via Satellite, Apr 10 2026",
+            "url": "https://www.satellitetoday.com/launch/2026/04/10/brycetech-report-shows-spacex-accounted-for-50-of-launches-in-2025/"
+          },
+          "). The Space Foundation counts 141 commercial launches by SpaceX out of 195 commercial launches. Blue Origin, Rocket Lab, AST SpaceMobile and Stoke: no sourced share found."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "3. Advanced materials"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Biggest companies"
+    },
+    {
+      "type": "paragraph",
+      "text": "Valuations in this segment are sparse and weaker than in the others. Treat the ranking as provisional."
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Rank",
+        "Company",
+        "Private/Public (ticker)",
+        "Valuation or market cap",
+        "As of",
+        "Source",
+        "DARPA",
+        "What they do"
+      ],
+      "rows": [
+        [
+          "1",
+          "Vertex Material",
+          "Private",
+          "~US$7B (valuation from a report by a Malaysian accounting firm, per the company)",
+          "Sep 17, 2026",
+          [
+            {
+              "text": "Bernama",
+              "url": "https://www.bernamabiz.com/news.php?id=2608546"
+            }
+          ],
+          "Unknown",
+          "Malaysian maker of copper-composite advanced materials; targeting Nasdaq in 2027"
+        ],
+        [
+          "2",
+          "KoBold Metals",
+          "Private",
+          "$4B (Series C-1; fobi lists $3.0B)",
+          "Oct 2025",
+          [
+            {
+              "text": "PreIPO Data",
+              "url": "https://preipodata.com/kobold-metals/"
+            },
+            "; ",
+            {
+              "text": "fobi",
+              "url": "https://www.fobi.com/materials-science/top?sort=valuation"
+            }
+          ],
+          "Unknown",
+          "AI-driven exploration for copper, lithium, cobalt and nickel"
+        ],
+        [
+          "3",
+          "CuspAI",
+          "Private",
+          "$2.6B (per fobi; the company announced a $450M Series B without a valuation)",
+          "Dec 12, 2026 (fobi update)",
+          [
+            {
+              "text": "fobi",
+              "url": "https://www.fobi.com/materials-science/top?sort=valuation"
+            },
+            "; ",
+            {
+              "text": "CuspAI",
+              "url": "https://cusp.ai/blog/launching-our-ai-materials-foundry-and-450-million-series-b/"
+            }
+          ],
+          "Unknown",
+          "AI materials discovery (\"search engine\" for new materials)"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Next in line / unclassified: ICON (3D-printed construction; ~$2B, date unclear, ",
+        {
+          "text": "Failory",
+          "url": "https://www.failory.com/startups/advanced-materials-unicorns"
+        },
+        ", which looks stale; DARPA LunA-10, ",
+        {
+          "text": "ICON",
+          "url": "https://www.iconbuild.com/newsroom/darpa-selects-icon-for-luna-10-lunar-architecture-study"
+        },
+        "); Hithium Energy Storage (~$4B, date unclear, Failory). Battery-materials companies (Sila, Group14) are listed under Energy."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Market size: Advanced materials"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Research and Markets (Apr 24, 2026): $91.27B (2025), $98.22B (2026), $134.03B (2030), CAGR 8.1%.",
+        [
+          "For comparison, Grand View puts advanced composites alone at $49.0B (2026) and $70.2B (2030), CAGR 9.3% (",
+          {
+            "text": "Grand View",
+            "url": "https://www.grandviewresearch.com/industry-analysis/advanced-composites-market"
+          },
+          ")."
+        ],
+        "\"Advanced materials\" has no standard definition, so treat these as indicative.",
+        "Position: no sourced share figures for Vertex Material, KoBold or CuspAI."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "4. Graphene"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Biggest companies"
+    },
+    {
+      "type": "paragraph",
+      "text": "These companies are small. The largest is under US$1B, and most are worth tens to low hundreds of millions."
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Rank",
+        "Company",
+        "Private/Public (ticker)",
+        "Valuation or market cap",
+        "As of",
+        "Source",
+        "DARPA",
+        "What they do"
+      ],
+      "rows": [
+        [
+          "1",
+          "HydroGraph Clean Power",
+          "Public (CSE: HG / OTC: HGRAF)",
+          "CAD 1.23B ≈ US$0.86B",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/quote/cse/HG/market-cap/"
+            }
+          ],
+          "Unknown",
+          "Detonation-synthesis graphene (acetylene + oxygen)"
+        ],
+        [
+          "2",
+          "NanoXplore",
+          "Public (TSX: GRA)",
+          "CAD 215.97M ≈ US$151M",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/quote/tsx/GRA/"
+            }
+          ],
+          "Unknown",
+          "Industrial graphene powder, masterbatch, graphene batteries"
+        ],
+        [
+          "3",
+          "Graphene Manufacturing Group (GMG)",
+          "Public (TSXV: GMG)",
+          "CAD 191.45M ≈ US$133M",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/quote/tsxv/GMG/market-cap/"
+            }
+          ],
+          "Unknown",
+          "Plasma methane-pyrolysis graphene, graphene aluminium-ion batteries"
+        ],
+        [
+          "4",
+          "Black Swan Graphene",
+          "Public (TSXV: SWAN)",
+          "CAD 23.38M ≈ US$16M",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/quote/tsxv/SWAN/market-cap/"
+            }
+          ],
+          "Unknown",
+          "Liquid-exfoliation graphene nanoplatelets"
+        ],
+        [
+          "5",
+          "Directa Plus",
+          "Public (LSE: DCTA)",
+          "£7.05M ≈ US$9M (GBP→USD not separately sourced; approximate)",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "GuruFocus",
+              "url": "https://www.gurufocus.com/term/mktcap/LSE:DCTA"
+            }
+          ],
+          "Unknown",
+          "Graphene nanoplatelets for textiles, environment and composites"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Private graphene makers (Universal Matter, Paragraf, Graphenea) don't disclose valuations (",
+        {
+          "text": "Graphene Insider landscape",
+          "url": "https://grapheneinsider.com/graphene-landscape/"
+        },
+        ")."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Market size: Graphene"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Grand View: $341.4M (2025), $456.8M (2026), $4.57B (2033), CAGR 39.0%.",
+        "GMI (Sep 2026): $625.1M (2025), $762.7M (2026), $4.6B (2035), CAGR 22%.",
+        "The market is small, under $1B today.",
+        "Position: GMI says Graphenea led with over 12% share in 2025, and the top 5 (Graphenea, First Graphene, Directa Plus, Talga, Carborundum Universal) held 43%. None of the shortlist's top names (HydroGraph, NanoXplore, GMG, Black Swan) is in that top 5. Directa Plus is 5th by market cap on the shortlist."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "5. Drones / defense autonomy"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Biggest companies"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Rank",
+        "Company",
+        "Private/Public (ticker)",
+        "Valuation or market cap",
+        "As of",
+        "Source",
+        "DARPA",
+        "What they do"
+      ],
+      "rows": [
+        [
+          "1",
+          "Anduril Industries",
+          "Private",
+          "~$90B (employee tender offer)",
+          "Oct 14, 2026",
+          [
+            {
+              "text": "CNBC",
+              "url": "https://www.cnbc.com/2026/10/14/anduril-tender-offer-valuation.html"
+            }
+          ],
+          [
+            "Yes: REMA drone-autonomy adapter performer (",
+            {
+              "text": "ClearanceJobs, Feb 13 2024",
+              "url": "https://news.clearancejobs.com/2024/02/13/five-defense-contractors-lead-drone-program-for-darpa/"
+            },
+            ")"
+          ],
+          "Autonomous defense systems: Lattice software, drones, underwater vehicles"
+        ],
+        [
+          "2",
+          "Shield AI",
+          "Private",
+          "$28.8B post-money (Series H)",
+          "Nov 5, 2026",
+          [
+            {
+              "text": "Shield AI",
+              "url": "https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation/"
+            }
+          ],
+          [
+            "Yes: Air Combat Evolution (ACE), via Heron Systems' 2020 AlphaDogfight win (",
+            {
+              "text": "Shield AI",
+              "url": "https://shield.ai/inside-the-ai-enabled-pilot-that-flew-air-force-secretary-kendall-through-a-dogfight"
+            },
+            ")"
+          ],
+          "Hivemind autonomy software and autonomous aircraft (V-BAT)"
+        ],
+        [
+          "3",
+          "DJI",
+          "Private",
+          "~US$22B (secondary-market reports)",
+          "May 15, 2026",
+          [
+            {
+              "text": "ION Analytics",
+              "url": "https://ionanalytics.com/insights/mergermarket/drone-heavyweight-dji-shareholders-selling-stake-at-discounted-ev-as-ipo-hopes-dim/"
+            }
+          ],
+          "Unknown",
+          "World's largest commercial drone maker"
+        ],
+        [
+          "4",
+          "Helsing",
+          "Private",
+          "US$18B (Series E)",
+          "Jul 13, 2026",
+          [
+            {
+              "text": "Helsing",
+              "url": "https://helsing.ai/newsroom/helsing-raises-1-8bn-in-series-e"
+            }
+          ],
+          "Unknown",
+          "European defense AI software, strike drones"
+        ],
+        [
+          "5",
+          "Quantum Systems",
+          "Private",
+          "$11B (Series D extension, first close)",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "Reuters via Euronext",
+              "url": "https://live.euronext.com/en/financial-news/drone-maker-quantum-systems-says-fresh-funding-values-it-11-billion"
+            }
+          ],
+          "Unknown",
+          "German reconnaissance drones (Vector) used in Ukraine"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Next in line: Saronic (private, $9.25B, Mar 31 2026, ",
+        {
+          "text": "PR Newswire",
+          "url": "https://www.prnewswire.com/news-releases/saronic-closes-1-75b-series-d-at-9-25b-valuation-to-accelerate-a-new-era-of-maritime-autonomy-302729238.html"
+        },
+        "; DARPA Pulling Guard); AeroVironment (AVAV, $7.06B, net loss, so it qualifies as pre-profit; DARPA ANCILLARY); Skydio (private, $5.45B confirmed, Nov 5 2026)."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Market size: Drones / defense autonomy"
+    },
+    {
+      "type": "list",
+      "items": [
+        "All drones (commercial, consumer and military): $83.8B (2025), $96.4B (2026), $182.4B (2033), CAGR 9.5% (Grand View).",
+        "Military drones only: $17.26B (2025), $19.25B (2026), $29.57B (2030), CAGR 11.3% (Research and Markets, Jan 19 2026).",
+        "Counter-drone: $9.17B (2026), $29.70B (2031), CAGR 26.5% (MarketsandMarkets, Jul 2026).",
+        "Defense autonomy software: no standalone market-size figure found.",
+        [
+          "Where the top companies sit: DJI held about 70% of the global commercial drone market (Research and Markets, Apr 8 2025, ",
+          {
+            "text": "GlobeNewswire",
+            "url": "https://www.globenewswire.com/news-release/2025/04/08/3057358/28124/en/connected-commercial-drones-report-2025-asia-pacific-leads-in-drone-adoption-with-dji-holding-a-dominant-70-global-market-share.html"
+          },
+          "). Anduril, Shield AI, Helsing and Quantum Systems: no sourced share found."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "6. Energy (fusion, fission/SMRs, batteries, geothermal)"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Biggest companies"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Rank",
+        "Company",
+        "Private/Public (ticker)",
+        "Valuation or market cap",
+        "As of",
+        "Source",
+        "DARPA",
+        "Sub-group",
+        "What they do"
+      ],
+      "rows": [
+        [
+          "1",
+          "Helion Energy",
+          "Private",
+          "$15.5B",
+          "Jun 2026 (round); listed as Series G Sep 2026 by New Market Pitch",
+          [
+            {
+              "text": "New Market Pitch",
+              "url": "https://newmarketpitch.com/blogs/news/nuclear-fusion-top-startups-valuation"
+            }
+          ],
+          "Unknown",
+          "Fusion",
+          "Pulsed fusion electricity generators"
+        ],
+        [
+          "2",
+          "Redwood Materials",
+          "Private",
+          ">$6B post-money (source familiar with the round)",
+          "Jan 28, 2026",
+          [
+            {
+              "text": "TechCrunch",
+              "url": "https://techcrunch.com/2026/01/28/redwood-attracts-google-for-its-425m-series-e-as-ai-power-needs-rise/"
+            }
+          ],
+          "Unknown",
+          "Batteries",
+          "Battery recycling, cathode materials, energy storage"
+        ],
+        [
+          "3",
+          "Valar Atomics",
+          "Private",
+          "$6.0B (Series B)",
+          "Aug 2026",
+          [
+            {
+              "text": "New Market Pitch",
+              "url": "https://newmarketpitch.com/blogs/news/advanced-nuclear-top-startups-valuation"
+            }
+          ],
+          "Unknown",
+          "Fission",
+          "High-temperature nuclear reactors"
+        ],
+        [
+          "4",
+          "Fervo Energy",
+          "Public (FRVO; IPO May 2026)",
+          "$4.94B market cap",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/stocks/frvo/market-cap/"
+            }
+          ],
+          "Unknown",
+          "Geothermal",
+          "Enhanced geothermal systems"
+        ],
+        [
+          "5",
+          "X-energy",
+          "Public (XE; IPO Apr 2026)",
+          "$4.00B market cap",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/stocks/xe/market-cap/"
+            },
+            "; ",
+            {
+              "text": "CNBC",
+              "url": "https://www.cnbc.com/2026/04/24/nuclear-reactor-company-x-energy-begins-trading-as-ai-drives-interest-in-the-industry.html"
+            }
+          ],
+          "Unknown",
+          "Fission/SMR",
+          "Xe-100 high-temperature gas SMR and TRISO fuel"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Next in line: Oklo (OKLO, $3.98B, ",
+        {
+          "text": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/oklo/market-cap/"
+        },
+        "); TerraPower (private, estimated $3.5B–$5.5B, not a disclosed figure); Proxima Fusion (private, $2.7B, Jul 2026); Sila Nanotechnologies (private, $2.33B, Jul 21 2026, ",
+        {
+          "text": "StockAnalysis",
+          "url": "https://stockanalysis.com/private/sila/valuation/"
+        },
+        "); NuScale (SMR, $1.17B). Commonwealth Fusion Systems, the best-funded fusion company ($4B raised), disclosed no valuation for its 2025 or 2026 rounds; its last reported figure was ~$5B in 2021, and New Market Pitch estimates $6.5B–$12B (",
+        {
+          "text": "Sacra",
+          "url": "https://sacra.com/c/commonwealth-fusion-systems/"
+        },
+        "; ",
+        {
+          "text": "POWER",
+          "url": "https://www.powermag.com/commonwealth-fusion-systems-raises-another-1-billion-as-work-on-commercial-power-plant-continues/"
+        },
+        ")."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Market size: Energy"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Fusion"
+    },
+    {
+      "type": "list",
+      "items": [
+        "MarketsandMarkets (Jun 2026): $15.90B (2025), $18.00B (2026), $33.77B (2031), CAGR 13.4%. National labs and research institutes were 62.7% of the market in 2025, so this mostly measures research and development spending.",
+        "Precedence (Oct 23, 2026): $396.84B (2026) to $611.81B by 2034. This is an extreme outlier, and its definition is unclear from the page.",
+        [
+          "Fusion Industry Association (Jul 13, 2026): fusion companies raised a record $4.48B in the 12 months to July 2026, and $14.24B in total since 2021. This is funding, not revenue (",
+          {
+            "text": "FIA",
+            "url": "https://www.fusionindustryassociation.org/fusion-industry-attracts-record-annual-funding-of-4-48bn-raising-total-to-14-24bn/"
+          },
+          ")."
+        ],
+        "Position: MarketsandMarkets names CFS and Helion among the key fusion players. No share figures."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Fission / SMR"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Grand View: $6.5B (2025), $6.8B (2026), $10.7B (2033), CAGR 6.8%.",
+        "Precedence: $8.16B (2026), $17.37B (2035), CAGR 8.78%.",
+        "IEA: SMR investment rises from $5B today to over $25B in 2030, with $670B cumulative by 2050 in its APS scenario. This measures investment, not revenue.",
+        "Position: no sourced share figures for Valar, X-energy or Oklo."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Batteries"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Grand View, lithium-ion batteries: $174.9B (2026), $458.6B (2035), CAGR 10.5% (2027–35).",
+        "BloombergNEF (Dec 9, 2025) reports pack prices at $108/kWh but gives no market-size figure in the release read.",
+        "Position: no sourced share figures for Redwood Materials."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Geothermal"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Grand View, geothermal energy: $7.9B (2025), $8.2B (2026), $10.8B by 2033 (the page labels the forecast year as both 2030 and 2033), CAGR 4.2%.",
+        "Precedence, geothermal power: $6.95B (2025), $7.31B (2026), $10.78B (2034), CAGR 5%.",
+        "IEA: geothermal growth could generate investment worth $1T by 2035. This measures investment.",
+        "Position: no sourced share figure for Fervo."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "7. Aeronautics / eVTOL / hypersonics"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Biggest companies"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Rank",
+        "Company",
+        "Private/Public (ticker)",
+        "Valuation or market cap",
+        "As of",
+        "Source",
+        "DARPA",
+        "What they do"
+      ],
+      "rows": [
+        [
+          "1",
+          "Castelion",
+          "Private",
+          "$13B",
+          "Aug 19, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/private/castelion/"
+            }
+          ],
+          [
+            "Yes: DARPA SBIR Direct-to-Phase II, \"Hypersonic Equipage From TEUs (HEFT)\", $1.8M, 2025 (",
+            {
+              "text": "SBIR.gov",
+              "url": "https://www.sbir.gov/awards/216593"
+            },
+            ")"
+          ],
+          "Low-cost hypersonic strike missiles (Blackbeard)"
+        ],
+        [
+          "2",
+          "BETA Technologies",
+          "Public (BETA; IPO Nov 2025)",
+          "$3.69B market cap",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/stocks/beta/market-cap/"
+            }
+          ],
+          "Unknown",
+          "Electric aircraft and eVTOL (ALIA), charging network"
+        ],
+        [
+          "3",
+          "Joby Aviation",
+          "Public (JOBY; SPAC 2021)",
+          "$3.63B market cap",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/stocks/joby/market-cap/"
+            }
+          ],
+          "Unknown",
+          "eVTOL air taxi"
+        ],
+        [
+          "4",
+          "Archer Aviation",
+          "Public (ACHR; SPAC 2021)",
+          "$2.71B market cap",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/stocks/achr/market-cap/"
+            }
+          ],
+          "Unknown",
+          "eVTOL air taxi (Midnight)"
+        ],
+        [
+          "5",
+          "Boom Supersonic",
+          "Private",
+          "$1.5B post-money (per CEO email reported by BusinessDen)",
+          "Dec 9, 2025",
+          [
+            {
+              "text": "BusinessDen",
+              "url": "https://businessden.com/boom-supersonic-raising-300m-at-a-1-5b-valuation/"
+            }
+          ],
+          "Unknown (US Air Force/AFWERX funding only, not DARPA)",
+          "Supersonic airliner (Overture)"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Next in line: Hermeus (hypersonic aircraft; reported $1B valuation with a $350M raise, 2026, ",
+        {
+          "text": "PR Newswire",
+          "url": "https://www.prnewswire.com/news-releases/hermeus-reaches-1-billion-valuation-with-350-million-raise-to-build-todays-fastest-aircraft-for-the-american-warfighter-3027"
+        },
+        ", page not loaded); Eve Air Mobility (EVEX, $415M)."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Market size: Aeronautics / eVTOL / hypersonics"
+    },
+    {
+      "type": "list",
+      "items": [
+        "eVTOL, Grand View: $3.3B (2025), $5.0B (2026), $107.8B (2033), CAGR 54.9%.",
+        "eVTOL, MarketsandMarkets (Feb 6, 2025): $0.76B (2024), $4.67B (2030), $17.34B (2035). This is much more conservative; for comparison, Grand View's 2033 figure is about 6 times MnM's 2035 figure.",
+        [
+          "Broader advanced air mobility, Grand View: $11.75B (2024), $14.2B (2026), $137.11B (2035), CAGR 25.5% (",
+          {
+            "text": "Grand View AAM",
+            "url": "https://www.grandviewresearch.com/industry-analysis/advanced-air-mobility-aam-market-report"
+          },
+          ")."
+        ],
+        "Hypersonic weapons, Mordor: $8.24B (2025), $14.78B (2030), CAGR 12.4%.",
+        "Supersonic airliners: no sourced figure found.",
+        "Position: no sourced share figures for Castelion, BETA, Joby, Archer or Boom."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "8. Extra segment: AI chips"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Biggest companies"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Rank",
+        "Company",
+        "Private/Public (ticker)",
+        "Valuation or market cap",
+        "As of",
+        "Source",
+        "DARPA",
+        "What they do"
+      ],
+      "rows": [
+        [
+          "1",
+          "Cerebras Systems",
+          "Public (CBRS; IPO May 2026)",
+          "$31.08B market cap",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/stocks/cbrs/statistics/"
+            }
+          ],
+          "Unknown",
+          "Wafer-scale AI processors"
+        ],
+        [
+          "2",
+          "Etched",
+          "Private",
+          "$21B",
+          "Aug 2026",
+          [
+            {
+              "text": "Daily AI Brief",
+              "url": "https://dailyaibrief.com/lists/top-ai-chip-startups-by-valuation"
+            }
+          ],
+          "Unknown",
+          "Transformer-specialized AI ASIC (Sohu)"
+        ],
+        [
+          "3",
+          "SambaNova",
+          "Private",
+          "$11B",
+          "Jul 2026",
+          [
+            {
+              "text": "Daily AI Brief",
+              "url": "https://dailyaibrief.com/lists/top-ai-chip-startups-by-valuation"
+            }
+          ],
+          "Unknown",
+          "Reconfigurable dataflow AI chips and systems"
+        ],
+        [
+          "4",
+          "Tenstorrent",
+          "Private",
+          "$6.2B",
+          "Oct 2026",
+          [
+            {
+              "text": "Daily AI Brief",
+              "url": "https://dailyaibrief.com/lists/top-ai-chip-startups-by-valuation"
+            }
+          ],
+          "Unknown",
+          "RISC-V AI compute and IP"
+        ],
+        [
+          "5",
+          "Positron AI",
+          "Private",
+          "$5B",
+          "Sep 2026",
+          [
+            {
+              "text": "Daily AI Brief",
+              "url": "https://dailyaibrief.com/lists/top-ai-chip-startups-by-valuation"
+            }
+          ],
+          "Unknown",
+          "Power-efficient AI inference hardware"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Market size: AI chips"
+    },
+    {
+      "type": "paragraph",
+      "text": "The sources define this market very differently:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Mordor, AI accelerators (all types): $140.55B (2025), $174.69B (2026), $518.12B (2031), CAGR 24.3%.",
+        "Linley Gwennap (Dec 15, 2026), data-center AI accelerators: about $400B in 2026, more than double the $195B of 2025. Nvidia's share is about 75%, down from 80%, and in-house hyperscaler chips rose from 10% to 16%. These are the author's estimates from company financials.",
+        "Gartner (Dec 3, 2026), AI infrastructure semiconductors: $480.8B (2026) to $1.59T (2030). This is broader, covering processing, memory, networking and storage.",
+        "Grand View, AI accelerators: $32.8B (2025), $42.1B (2026), $256.8B (2033). This is far below the others, likely a narrower scope.",
+        [
+          "Omdia (Aug 28, 2025), AI data-center chips: $207B (2025), $286B (2030) (",
+          {
+            "text": "Omdia",
+            "url": "https://omdia.tech.informa.com/pr/2025/aug/ai-data-center-chip-market-to-hit-286bn-growth-likely-peaking-as-custom-asics-gain-ground"
+          },
+          ")."
+        ],
+        "Where the top companies sit: the startups on the shortlist (Cerebras, Etched, SambaNova, Tenstorrent, Positron) are merchant alternatives to Nvidia, which holds about 75%. No sourced share figure for individual startups was found."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "9. Extra segment: Quantum computing"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Biggest companies"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Rank",
+        "Company",
+        "Private/Public (ticker)",
+        "Valuation or market cap",
+        "As of",
+        "Source",
+        "DARPA",
+        "What they do"
+      ],
+      "rows": [
+        [
+          "1",
+          "Quantinuum",
+          "Public (QNT; IPO Jun 2026)",
+          "$16.74B market cap",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/stocks/qnt/market-cap/"
+            }
+          ],
+          [
+            "Yes: QBI Stage B (",
+            {
+              "text": "DARPA, Nov 6 2025",
+              "url": "https://www.darpa.mil/research/programs/quantum-benchmarking-initiative/stage-b-selection"
+            },
+            ")"
+          ],
+          "Trapped-ion quantum computers (Honeywell spin-out)"
+        ],
+        [
+          "2",
+          "IonQ",
+          "Public (IONQ; SPAC 2021)",
+          "$15.20B market cap",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/stocks/ionq/market-cap/"
+            }
+          ],
+          [
+            "Yes: QBI Stage B, then Stage C (agreement worth up to $300M, Oct 7 2026) (",
+            {
+              "text": "DARPA",
+              "url": "https://www.darpa.mil/research/programs/quantum-benchmarking-initiative/stage-b-selection"
+            },
+            "; ",
+            {
+              "text": "IonQ",
+              "url": "https://www.ionq.com/news/ionq-advances-to-final-stage-of-darpas-quantum-benchmarking-initiative"
+            },
+            ")"
+          ],
+          "Trapped-ion quantum computing, networking, sensing"
+        ],
+        [
+          "3",
+          "PsiQuantum",
+          "Private",
+          "$10.5B post-money (Series C)",
+          "May 2026",
+          [
+            {
+              "text": "Canborsa",
+              "url": "https://canborsa.com/en/company/psiquantum/valuation"
+            }
+          ],
+          [
+            "Yes: US2QC (selected Jan 2023; advanced to final validation/co-design stage Feb 2025) (",
+            {
+              "text": "DARPA 2023",
+              "url": "https://www.darpa.mil/news/2023/accelerate-quantum-computing"
+            },
+            "; ",
+            {
+              "text": "DARPA 2025",
+              "url": "https://www.darpa.mil/news/2025/quantum-computing-approaches"
+            },
+            ")"
+          ],
+          "Photonic, fault-tolerant quantum computers"
+        ],
+        [
+          "4",
+          "Atom Computing",
+          "Private",
+          "$6B post-money (Series D)",
+          "Dec 8, 2026",
+          [
+            {
+              "text": "BusinessWire headline via search",
+              "url": "https://www.businesswire.com/news/home/20261208853186/en/Atom-Computing-Raises-%24355-Million-Series-D-at-a-%246-Billion-Post-Money-Valuation-Foll"
+            },
+            " (page not loaded; figure from headline)"
+          ],
+          [
+            "Yes: US2QC (Jan 2023) and QBI Stage B (",
+            {
+              "text": "DARPA",
+              "url": "https://www.darpa.mil/news/2023/accelerate-quantum-computing"
+            },
+            ")"
+          ],
+          "Neutral-atom quantum computers"
+        ],
+        [
+          "5",
+          "Rigetti Computing",
+          "Public (RGTI; SPAC 2022)",
+          "$3.90B market cap",
+          "Dec 22, 2026",
+          [
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/stocks/rgti/market-cap/"
+            }
+          ],
+          "Unknown",
+          "Superconducting quantum computers"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Next in line: D-Wave Quantum (QBTS, $3.56B, ",
+        {
+          "text": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/qbts/market-cap/"
+        },
+        ")."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Market size: Quantum computing"
+    },
+    {
+      "type": "list",
+      "items": [
+        "McKinsey Quantum Technology Monitor 2026 (released Apr 20, 2026, as reported by PostQuantum): quantum computing companies generated more than $1B in revenue globally in 2025, projected to reach $4.4B by 2028. The internal quantum computing market is projected at $43–71B by 2035, within a $60–100B quantum technology market.",
+        [
+          "McKinsey economic impact: quantum computing could have a total economic impact of $1.3–2.7T by 2035 (",
+          {
+            "text": "McKinsey collection",
+            "url": "https://ceros.mckinsey.com/quantum-tech-2026"
+          },
+          "). That is value at stake, not market revenue."
+        ],
+        "BCG (Jun 4, 2026): sees a quantum market of $2.5–5B in 2030.",
+        [
+          "Grand View: $2.0B (2026), $12.8B (2035), CAGR 20.6% (2027–35) (",
+          {
+            "text": "Grand View",
+            "url": "https://www.grandviewresearch.com/industry-analysis/quantum-computing-market"
+          },
+          ")."
+        ],
+        "Where the top companies sit: no sourced market-share figures for Quantinuum, IonQ, PsiQuantum, Atom Computing or Rigetti were found."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Notable DARPA-backed companies outside the top-by-size list"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "#",
+        "Company",
+        "Segment",
+        "Private/Public",
+        "DARPA program",
+        "Valuation / market cap",
+        "Source"
+      ],
+      "rows": [
+        [
+          "1",
+          "Saronic Technologies",
+          "Drones / maritime autonomy",
+          "Private",
+          "Pulling Guard (semi-autonomous escort vessels), Feb 2026",
+          "$9.25B (Mar 31, 2026)",
+          [
+            {
+              "text": "Marine Log",
+              "url": "https://www.marinelog.com/news/darpa-selects-saronic-to-support-its-pulling-guard-program/"
+            },
+            "; ",
+            {
+              "text": "PR Newswire",
+              "url": "https://www.prnewswire.com/news-releases/saronic-closes-1-75b-series-d-at-9-25b-valuation-to-accelerate-a-new-era-of-maritime-autonomy-302729238.html"
+            }
+          ]
+        ],
+        [
+          "2",
+          "Sierra Space",
+          "Space",
+          "Private",
+          "LunA-10",
+          "$8B (Mar 5, 2026)",
+          [
+            {
+              "text": "SpaceNews",
+              "url": "https://spacenews.com/darpa-picks-14-companies-for-lunar-architecture-study/"
+            }
+          ]
+        ],
+        [
+          "3",
+          "AeroVironment",
+          "Drones",
+          "Public (AVAV)",
+          "ANCILLARY (VTOL UAS X-plane), Phase Ia, Jun 2023",
+          "$7.06B (Dec 22, 2026)",
+          [
+            {
+              "text": "DARPA",
+              "url": "https://www.darpa.mil/news/2023/ancillary-vtol-x-plane"
+            }
+          ]
+        ],
+        [
+          "4",
+          "Firefly Aerospace",
+          "Space / launch",
+          "Public (FLY; IPO Aug 2025)",
+          "LunA-10",
+          "$3.51B (Dec 22, 2026)",
+          [
+            {
+              "text": "SpaceNews",
+              "url": "https://spacenews.com/darpa-picks-14-companies-for-lunar-architecture-study/"
+            },
+            "; ",
+            {
+              "text": "StockAnalysis",
+              "url": "https://stockanalysis.com/stocks/fly/market-cap/"
+            }
+          ]
+        ],
+        [
+          "5",
+          "Redwire",
+          "Space infrastructure",
+          "Public (RDW; SPAC 2021)",
+          "LunA-10",
+          "$1.59B (Dec 22, 2026)",
+          [
+            {
+              "text": "Redwire",
+              "url": "https://rdw.com/newsroom/redwire-selected-for-darpa-luna-10-study-investigating-future-commercial-lunar-infrastructure/"
+            }
+          ]
+        ],
+        [
+          "6",
+          "Varda Space Industries",
+          "Space (in-orbit manufacturing)",
+          "Private",
+          "DARPA prototype OTA, $15M, Sep 4 2026 (TTO BAA)",
+          "$1.6B (Sep 2026)",
+          [
+            {
+              "text": "GovTribe",
+              "url": "https://govtribe.com/award/federal-contract-award/other-transaction-agreement-hr0011269e269"
+            },
+            "; ",
+            {
+              "text": "Orbit2Orbit",
+              "url": "https://orbit2orbit.io/insights/private-space-companies"
+            }
+          ]
+        ],
+        [
+          "7",
+          "ICON",
+          "Advanced materials / construction",
+          "Private",
+          "LunA-10 (3D-printed lunar construction)",
+          "~$2B (date unclear; stale source)",
+          [
+            {
+              "text": "ICON",
+              "url": "https://www.iconbuild.com/newsroom/darpa-selects-icon-for-luna-10-lunar-architecture-study"
+            }
+          ]
+        ],
+        [
+          "8",
+          "GITAI",
+          "Space robotics",
+          "Private",
+          "LunA-10 (lunar robotics)",
+          "unknown",
+          [
+            {
+              "text": "GITAI",
+              "url": "https://gitai.tech/2023/12/06/gitai-usa-inc-triumphs-in-securing-darpa-luna-10-project-with-innovative-lunar-robotics-solution/"
+            }
+          ]
+        ],
+        [
+          "9",
+          "QuEra Computing",
+          "Quantum",
+          "Private",
+          "QBI Stage B",
+          "unknown",
+          [
+            {
+              "text": "DARPA",
+              "url": "https://www.darpa.mil/research/programs/quantum-benchmarking-initiative/stage-b-selection"
+            }
+          ]
+        ],
+        [
+          "10",
+          "Xanadu",
+          "Quantum",
+          "Public (XNDU)",
+          "QBI Stage B",
+          "$1.11B (Dec 22, 2026)",
+          [
+            {
+              "text": "DARPA",
+              "url": "https://www.darpa.mil/research/programs/quantum-benchmarking-initiative/stage-b-selection"
+            },
+            "; ",
+            {
+              "text": "Quantum Market Cap",
+              "url": "https://quantummarketcap.com/compare"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Also DARPA-backed but being absorbed: Echodyne (counter-drone radar; sensors in DARPA Aerial Dragnet urban drone testing, 2019, ",
+        {
+          "text": "Echodyne",
+          "url": "https://www.echodyne.com/newsroom/echodyne-radars-anchor-darpa-s-urban-drone-testing"
+        },
+        "), which Shield AI agreed to acquire for $5.3B on Nov 5, 2026."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Borderline names left out, and why"
+    },
+    {
+      "type": "list",
+      "items": [
+        "EchoStar ($29.2B), Globalstar, Viasat, SES, Eutelsat, Telesat: established satellite operators, not frontier startups.",
+        [
+          "Kratos (KTOS, $6.49B): IPO Nov 5, 1999 and profitable (net income +$22M), so it fails both public-company tests (",
+          {
+            "text": "StockAnalysis",
+            "url": "https://stockanalysis.com/stocks/ktos/company/"
+          },
+          ")."
+        ],
+        "Centrus Energy (LEU, $1.6B): profitable (+$76.2M) and a long-listed successor to USEC; treated as established.",
+        "MDA Space: kept as \"next in line\" rather than top 5. Its Canadian listing goes back to Apr 2021 (within 10 years), and the US listing was Mar 2026.",
+        "Ondas (ONDS, $2.79B): listed on Nasdaq around 2018–2020 (within 10 years) and now profitable; below the drone top 5 anyway.",
+        [
+          "TAE Technologies / Trump Media (DJT): the merger closed Dec 16, 2026, and TAE is now a wholly owned subsidiary of DJT (",
+          {
+            "text": "FinanceFeeds",
+            "url": "https://financefeeds.com/djt-stock-after-the-tae-merger-closed-co-ceos-fusion-and-a-review-of-truth-social/"
+          },
+          "). DJT's market cap was $673.8M on Dec 22, 2026 (",
+          {
+            "text": "StockAnalysis",
+            "url": "https://stockanalysis.com/stocks/djt/market-cap/"
+          },
+          "), and it still includes the media business, so TAE can't be valued separately. Too small for the energy top 5."
+        ],
+        "Tesla, Nvidia, Boston Dynamics (Hyundai), GE Vernova, Rolls-Royce: incumbents or owned by incumbents.",
+        "Nuro ($6B): autonomous driving, not robotics hardware as such.",
+        "Agile Robots vs. AgiBot: Agile Robots ($8.5B) edges out AgiBot (~$8.3B) for 5th in robotics."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Data gaps and caveats"
+    },
+    {
+      "type": "list",
+      "items": [
+        "CFS valuation is undisclosed since 2021 (see Energy).",
+        "Stoke Space $10B comes from StockAnalysis; Orbit2Orbit says the company didn't disclose a valuation.",
+        "Vertex Material $7B is based on a valuation report commissioned by the company, not a priced funding round.",
+        "KoBold is $4B per PreIPO Data vs $3.0B per fobi. CuspAI $2.6B is from fobi only.",
+        "DJI ~$22B is from secondary-market reports, not a company disclosure.",
+        "Atom Computing $6B is from a BusinessWire headline in search results; the page itself didn't load.",
+        "Boom Supersonic figure is from Dec 2025; nothing newer was found.",
+        "Unitree: State of AI World shows $43.4B for Dec 22 and $42.1B for Dec 23 (China trading day). Dec 22 is used.",
+        "Joby/BETA/Archer: LargestCapCompanies shows slightly different caps (JOBY $3.88B, BETA $3.77B, ACHR $2.86B), probably a different snapshot. StockAnalysis closing figures are used.",
+        "DARPA: \"Unknown\" means no source was found in this pass, not that the company has no DARPA ties. A deeper check (SBIR.gov, USAspending) belongs in step 2.",
+        "Profitability was checked only where it decided eligibility (AVAV, KTOS, LEU, ONDS, MDA)."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Data gaps: market sizing"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Quantum: McKinsey's figures come from a third-party summary (PostQuantum); McKinsey's own pages didn't load. No CAGR found.",
+        "Fusion: Precedence's $397B can't be reconciled with MarketsandMarkets' $18B.",
+        "AI chips: estimates for 2026 range from $42B to $481B depending on definition.",
+        "eVTOL: Grand View and MarketsandMarkets differ by about 6 times on the long-range forecast.",
+        "Not found: market sizes for defense autonomy software and supersonic airliners, plus market share for most shortlisted companies.",
+        "Publication dates: Grand View and Mordor pages don't show a publication date, so they're cited as accessed Dec 22, 2026."
+      ]
+    }
+  ]
+}

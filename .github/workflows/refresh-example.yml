@@ -1,0 +1,52 @@
+# Example only: shows how a scheduled job COULD refresh a page's data.
+# It is manual-only (workflow_dispatch). No schedule is active.
+# To automate later, add e.g.
+#   schedule:
+#     - cron: "0 11 * * 1"   # Mondays 06:00 ET (cron is UTC)
+# and replace the placeholder step with a real data pull.
+name: Refresh example (manual only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Page slug to refresh"
+        required: true
+        default: "frontier-tech-tracker"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 1. Pull fresh data. Replace this placeholder with the real fetch
+      #    (API call, CSV download, etc.) that writes a new sections array,
+      #    e.g. to /tmp/new-sections.json. Never commit secrets; use repo secrets.
+      - name: Fetch fresh data (placeholder)
+        run: echo "Replace this step with the data pull for ${{ inputs.slug }}"
+
+      # 2. Put the new content into data/pages/<slug>.json (edit in a script),
+      #    then bump the version (minor = data refresh) and sync the manifest.
+      - name: Bump version and sync manifest
+        run: |
+          # python3 - <<'PY'
+          # ... load data/pages/<slug>.json, replace its "sections", save ...
+          # PY
+          python3 scripts/bump_version.py "${{ inputs.slug }}" --minor
+
+      # 3. Validate, then commit. Pushing to main re-deploys the site.
+      - name: Validate and commit
+        run: |
+          python3 scripts/validate.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Refresh ${{ inputs.slug }} data"
+          git push
