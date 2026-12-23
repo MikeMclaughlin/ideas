@@ -1,6 +1,7 @@
 (function () {
   "use strict";
   var I = window.Ideas;
+  var C = window.IdeasCharts;
   var SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
   function heading(b) {
@@ -44,6 +45,12 @@
         if (b.caption) wrap.setAttribute("aria-label", b.caption);
         return wrap;
       }
+      case "kpis": return C.kpis(b);
+      case "bar_chart": return C.barChart(b);
+      case "chart_grid": return C.chartGrid(b);
+      case "growth_chart": return C.growthChart(b);
+      case "card_grid": return C.cardGrid(b);
+      case "details": return C.detailsBlock(b, block);
       default:
         return null;
     }

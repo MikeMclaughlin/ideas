@@ -68,10 +68,134 @@ BLOCK_KEYS = {
     "note": ({"type", "text"}, set()),
     "list": ({"type", "items"}, {"ordered"}),
     "table": ({"type", "columns", "rows"}, {"caption"}),
+    # Graphical blocks (added for v2 pages)
+    "kpis": ({"type", "items"}, set()),
+    "bar_chart": ({"type", "items"}, {"title", "subtitle", "unit", "highlight_label", "base_label", "footnote"}),
+    "chart_grid": ({"type", "charts"}, set()),
+    "growth_chart": ({"type", "items"}, {"title", "subtitle", "unit", "scale", "current_label", "projected_label", "footnote"}),
+    "card_grid": ({"type", "cards"}, {"badge_label"}),
+    "details": ({"type", "summary", "blocks"}, set()),
 }
+DETAILS_MAX_DEPTH = 3
 
 
-def check_block(where, b):
+def is_num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and v not in (float("inf"), float("-inf"))
+
+
+def check_str_fields(where, b, keys, what=None):
+    for k in keys:
+        if k in b and not isinstance(b[k], str):
+            err(where, f"{what or b.get('type')} {k} must be a string")
+
+
+def check_rich_fields(where, obj, keys):
+    for k in keys:
+        if k in obj:
+            check_rich(f"{where}.{k}", obj[k])
+
+
+def check_obj_list(where, v, name):
+    if not isinstance(v, list) or not v:
+        err(where, f"{name} must be a non-empty array")
+        return None
+    return v
+
+
+def check_graphical(where, b, t, depth):
+    if t == "kpis":
+        items = check_obj_list(where, b.get("items"), "kpis items")
+        for i, it in enumerate(items or []):
+            w = f"{where}.items[{i}]"
+            if not isinstance(it, dict):
+                err(w, "kpi must be an object"); continue
+            if {"value", "label"} - set(it):
+                err(w, f"kpi missing {sorted({'value', 'label'} - set(it))}")
+            if set(it) - {"value", "label", "note"}:
+                err(w, f"kpi has unexpected keys {sorted(set(it) - {'value', 'label', 'note'})}")
+            check_str_fields(w, it, ("value", "label", "note"), "kpi")
+    elif t == "bar_chart":
+        check_str_fields(where, b, ("title", "subtitle", "unit", "highlight_label", "base_label", "footnote"))
+        items = check_obj_list(where, b.get("items"), "bar_chart items")
+        for i, it in enumerate(items or []):
+            w = f"{where}.items[{i}]"
+            if not isinstance(it, dict):
+                err(w, "bar item must be an object"); continue
+            if {"label", "value"} - set(it):
+                err(w, f"bar item missing {sorted({'label', 'value'} - set(it))}")
+            if set(it) - {"label", "value", "display", "highlight"}:
+                err(w, f"bar item has unexpected keys {sorted(set(it) - {'label', 'value', 'display', 'highlight'})}")
+            check_str_fields(w, it, ("label", "display"), "bar item")
+            if not is_num(it.get("value")) or it.get("value", 0) < 0:
+                err(w, f"bar item value must be a number >= 0 (got {it.get('value')!r})")
+            if "highlight" in it and not isinstance(it["highlight"], bool):
+                err(w, "bar item highlight must be true/false")
+    elif t == "chart_grid":
+        charts = check_obj_list(where, b.get("charts"), "chart_grid charts")
+        for i, c in enumerate(charts or []):
+            w = f"{where}.charts[{i}]"
+            if not isinstance(c, dict) or c.get("type") != "bar_chart":
+                err(w, "chart_grid charts must be bar_chart blocks"); continue
+            check_block(w, c, depth)
+    elif t == "growth_chart":
+        check_str_fields(where, b, ("title", "subtitle", "unit", "current_label", "projected_label", "footnote"))
+        scale = b.get("scale", "linear")
+        if scale not in ("linear", "log"):
+            err(where, "growth_chart scale must be linear or log")
+        items = check_obj_list(where, b.get("items"), "growth_chart items")
+        keys = {"label", "current", "projected", "current_display", "projected_display", "current_year", "target_year", "multiple"}
+        for i, it in enumerate(items or []):
+            w = f"{where}.items[{i}]"
+            if not isinstance(it, dict):
+                err(w, "growth item must be an object"); continue
+            if {"label", "current", "projected"} - set(it):
+                err(w, f"growth item missing {sorted({'label', 'current', 'projected'} - set(it))}")
+            if set(it) - keys:
+                err(w, f"growth item has unexpected keys {sorted(set(it) - keys)}")
+            check_str_fields(w, it, ("label", "current_display", "projected_display", "current_year", "target_year", "multiple"), "growth item")
+            for k in ("current", "projected"):
+                v = it.get(k)
+                if not is_num(v) or v < 0 or (scale == "log" and v <= 0):
+                    err(w, f"growth item {k} must be a number {'> 0 on a log scale' if scale == 'log' else '>= 0'} (got {v!r})")
+    elif t == "card_grid":
+        check_str_fields(where, b, ("badge_label",))
+        cards = check_obj_list(where, b.get("cards"), "card_grid cards")
+        strs = ("name", "value", "tag", "group", "badge", "status", "as_of")
+        richs = ("value_detail", "highlight_detail", "description")
+        allowed = set(strs) | set(richs) | {"highlight", "details", "sources"}
+        for i, c in enumerate(cards or []):
+            w = f"{where}.cards[{i}]"
+            if not isinstance(c, dict):
+                err(w, "card must be an object"); continue
+            if {"name", "value"} - set(c):
+                err(w, f"card missing {sorted({'name', 'value'} - set(c))}")
+            if set(c) - allowed:
+                err(w, f"card has unexpected keys {sorted(set(c) - allowed)}")
+            check_str_fields(w, c, strs, "card")
+            check_rich_fields(w, c, richs)
+            if "highlight" in c and not isinstance(c["highlight"], bool):
+                err(w, "card highlight must be true/false")
+            for k in ("details", "sources"):
+                if k in c:
+                    if not isinstance(c[k], list):
+                        err(w, f"card {k} must be an array")
+                    else:
+                        for j, x in enumerate(c[k]):
+                            check_rich(f"{w}.{k}[{j}]", x)
+    elif t == "details":
+        if not isinstance(b.get("summary"), str) or not b.get("summary"):
+            err(where, "details summary must be a non-empty string")
+        blocks = b.get("blocks")
+        if not isinstance(blocks, list):
+            err(where, "details blocks must be an array")
+        elif depth >= DETAILS_MAX_DEPTH:
+            err(where, f"details nested deeper than {DETAILS_MAX_DEPTH}")
+        else:
+            for i, c in enumerate(blocks):
+                check_block(f"{where}.blocks[{i}]", c, depth + 1)
+
+
+def check_block(where, b, depth=0):
     if not isinstance(b, dict):
         return err(where, "block must be an object")
     t = b.get("type")
@@ -100,6 +224,8 @@ def check_block(where, b):
         else:
             for i, it in enumerate(items):
                 check_rich(f"{where}.items[{i}]", it)
+    elif t in ("kpis", "bar_chart", "chart_grid", "growth_chart", "card_grid", "details"):
+        check_graphical(where, b, t, depth)
     elif t == "table":
         if "caption" in b and not isinstance(b["caption"], str):
             err(where, "table caption must be a string")

@@ -1,0 +1,390 @@
+/* Graphical blocks for Ideas pages: kpis, chart_grid, bar_chart, growth_chart,
+   card_grid and details. Charts are inline SVG built with DOM APIs (no innerHTML,
+   no inline styles, no external libraries), so the site CSP stays unchanged. */
+(function () {
+  "use strict";
+  var I = window.Ideas;
+  var el = I.el;
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var uid = 0;
+
+  function svg(tag, attrs, text) {
+    var n = document.createElementNS(SVG_NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (attrs[k] != null) n.setAttribute(k, String(attrs[k]));
+    });
+    if (text != null) n.textContent = String(text);
+    return n;
+  }
+  function r1(v) { return Math.round(v * 10) / 10; }
+
+  /* Re-draw a chart whenever its container width changes (rotation, resize). */
+  function responsive(container, draw) {
+    var last = -1;
+    function run() {
+      var w = Math.round(container.clientWidth);
+      if (w === last || w === 0) return;
+      last = w;
+      draw(w);
+    }
+    if (window.ResizeObserver) new ResizeObserver(run).observe(container);
+    else window.addEventListener("resize", run);
+    // First draw happens once the node is in the document.
+    if (window.requestAnimationFrame) requestAnimationFrame(run); else setTimeout(run, 0);
+    setTimeout(run, 50);
+  }
+
+  function niceStep(max) {
+    var raw = max / 4, mag = Math.pow(10, Math.floor(Math.log10(raw || 1))), n = raw / mag;
+    var s = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+    return s * mag;
+  }
+  function trimNum(v) {
+    var a = Math.abs(v);
+    var d = a >= 100 ? 0 : a >= 10 ? 1 : a >= 1 ? 1 : 2;
+    var s = v.toFixed(d);
+    return s.indexOf(".") >= 0 ? s.replace(/0+$/, "").replace(/\.$/, "") : s;
+  }
+  function fmtUnit(v, unit) {
+    unit = unit || "";
+    if (unit.charAt(0) === "$") return "$" + trimNum(v) + unit.slice(1);
+    return trimNum(v) + unit;
+  }
+
+  function wrapText(text, maxChars) {
+    var words = String(text).split(/\s+/), lines = [], cur = "";
+    words.forEach(function (w) {
+      if (!cur) cur = w;
+      else if ((cur + " " + w).length <= maxChars) cur += " " + w;
+      else { lines.push(cur); cur = w; }
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function textLines(x, cy, lines, attrs, lh) {
+    var t = svg("text", attrs);
+    var start = cy - (lines.length - 1) * lh / 2;
+    lines.forEach(function (ln, i) {
+      t.appendChild(svg("tspan", { x: x, y: r1(start + i * lh) }, ln));
+    });
+    return t;
+  }
+
+  function head(b, cls) {
+    var h = el("div", { class: "chart-head" });
+    if (b.title) h.appendChild(el("h3", { class: "chart-title" + (cls ? " " + cls : ""), text: b.title }));
+    if (b.subtitle) h.appendChild(el("p", { class: "chart-sub", text: b.subtitle }));
+    return h;
+  }
+
+  function swatch(cls) { return el("span", { class: "swatch " + cls, "aria-hidden": "true" }); }
+
+  function legend(items) {
+    var l = el("ul", { class: "legend" });
+    items.forEach(function (it) {
+      l.appendChild(el("li", null, [swatch(it.cls), it.text]));
+    });
+    return l;
+  }
+
+  /* ---------- KPIs ---------- */
+  function kpis(b) {
+    var wrap = el("div", { class: "kpis", role: "list" });
+    (b.items || []).forEach(function (it) {
+      var k = el("div", { class: "kpi", role: "listitem" });
+      k.appendChild(el("div", { class: "kpi-value", text: it.value }));
+      k.appendChild(el("div", { class: "kpi-label", text: it.label }));
+      if (it.note) k.appendChild(el("div", { class: "kpi-note", text: it.note }));
+      wrap.appendChild(k);
+    });
+    return wrap;
+  }
+
+  /* ---------- Horizontal bar chart ---------- */
+  function barChart(b) {
+    var fig = el("figure", { class: "chart bar-chart" });
+    var hd = head(b);
+    var items = b.items || [];
+    var hasHi = items.some(function (it) { return it.highlight; });
+    if (hasHi) {
+      var lg = [];
+      if (items.some(function (it) { return !it.highlight; })) lg.push({ cls: "sw-base", text: b.base_label || "Other" });
+      lg.push({ cls: "sw-hi", text: b.highlight_label || "Highlighted" });
+      hd.appendChild(legend(lg));
+    }
+    fig.appendChild(hd);
+    var plot = el("div", { class: "chart-plot" });
+    fig.appendChild(plot);
+
+    responsive(plot, function (W) {
+      plot.textContent = "";
+      var narrow = W < 480;
+      var fs = narrow ? 12 : 13;
+      var labelW = narrow ? 0 : Math.min(210, Math.round(W * 0.32));
+      var valReserve = narrow ? 66 : 84;
+      var x0 = narrow ? 2 : labelW + 8;
+      var x1 = Math.max(x0 + 40, W - valReserve);
+      var barH = narrow ? 14 : 18, top = 4;
+      var axisH = 22;
+      var maxV = 0;
+      items.forEach(function (it) { if (it.value > maxV) maxV = it.value; });
+      var step = niceStep(maxV || 1);
+      var axisMax = Math.ceil((maxV || 1) / step - 1e-9) * step;
+      function X(v) { return x0 + (v / axisMax) * (x1 - x0); }
+
+      // Row geometry: on phones the name sits above a full-width bar.
+      var rows = [], y = top;
+      var nameChars = Math.floor((labelW - 4) / (fs * 0.56));
+      items.forEach(function (it) {
+        var lines = narrow ? [it.label] : wrapText(it.label, Math.max(6, nameChars));
+        var h = narrow ? 42 : Math.max(32, lines.length * 15 + 12);
+        rows.push({ it: it, lines: lines, y: y, h: h });
+        y += h;
+      });
+      var H = y + axisH;
+
+      var s = svg("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" });
+      var id = "bc" + (++uid);
+      s.appendChild(svg("title", { id: id }, (b.title || "Bar chart") + (b.subtitle ? ". " + b.subtitle : "")));
+      s.setAttribute("aria-labelledby", id);
+
+      for (var t = 0; t <= axisMax + 1e-9; t += step) {
+        var gx = r1(X(t));
+        s.appendChild(svg("line", { x1: gx, x2: gx, y1: top, y2: H - axisH + 2, class: "grid" }));
+        var anchor = t === 0 ? "start" : "middle";
+        if (gx > W - 18) anchor = "end";
+        s.appendChild(svg("text", { x: gx, y: H - 6, class: "axis-label", "text-anchor": anchor, "font-size": fs - 1 }, t === 0 ? "0" : fmtUnit(t, b.unit)));
+      }
+
+      rows.forEach(function (rw) {
+        var it = rw.it;
+        var g = svg("g", { class: "bar-row" });
+        g.appendChild(svg("title", null, it.label + ": " + (it.display || fmtUnit(it.value, b.unit)) + (it.highlight ? " (" + (b.highlight_label || "highlighted") + ")" : "")));
+        var bw = Math.max(1.5, X(it.value) - x0);
+        var by, cy;
+        if (narrow) {
+          g.appendChild(svg("text", { x: 0, y: r1(rw.y + 14), class: "bar-label", "font-size": fs }, it.label));
+          by = rw.y + 21;
+        } else {
+          cy = rw.y + rw.h / 2;
+          g.appendChild(textLines(labelW, cy, rw.lines, { class: "bar-label", "text-anchor": "end", "dominant-baseline": "central", "font-size": fs }, 15));
+          by = cy - barH / 2;
+        }
+        cy = by + barH / 2;
+        g.appendChild(svg("rect", { x: x0, y: r1(by), width: r1(bw), height: barH, rx: 3, class: "bar" + (it.highlight ? " bar-hi" : "") }));
+        g.appendChild(svg("text", { x: r1(x0 + bw + 5), y: r1(cy), class: "bar-value", "dominant-baseline": "central", "font-size": fs }, it.display || fmtUnit(it.value, b.unit)));
+        s.appendChild(g);
+      });
+      s.appendChild(svg("line", { x1: x0, x2: x0, y1: top, y2: H - axisH + 2, class: "axis" }));
+      plot.appendChild(s);
+    });
+    if (b.footnote) fig.appendChild(el("figcaption", { class: "chart-foot", text: b.footnote }));
+    return fig;
+  }
+
+  function chartGrid(b) {
+    var g = el("div", { class: "chart-grid" });
+    (b.charts || []).forEach(function (c) { g.appendChild(barChart(c)); });
+    return g;
+  }
+
+  /* ---------- Growth chart (dumbbell: now -> projected) ---------- */
+  function growthChart(b) {
+    var fig = el("figure", { class: "chart growth-chart" });
+    var hd = head(b);
+    hd.appendChild(legend([
+      { cls: "sw-now", text: b.current_label || "Now" },
+      { cls: "sw-proj", text: b.projected_label || "Projected" }
+    ]));
+    fig.appendChild(hd);
+    var plot = el("div", { class: "chart-plot" });
+    fig.appendChild(plot);
+    var items = b.items || [];
+    var log = b.scale === "log";
+
+    responsive(plot, function (W) {
+      plot.textContent = "";
+      var narrow = W < 520;
+      var fs = narrow ? 12 : 13;
+      var pad = narrow ? 12 : 16;
+      var labelW = narrow ? 0 : Math.min(190, Math.round(W * 0.2));
+      var x0 = narrow ? pad + 34 : labelW + 10;
+      var x1 = W - pad - (narrow ? 34 : 30);
+      var top = 6, axisH = 24;
+      var rowH = narrow ? 68 : 46;
+      var H = top + items.length * rowH + axisH;
+
+      var vals = [];
+      items.forEach(function (it) { vals.push(it.current, it.projected); });
+      var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+      var ticks = [];
+      var dMin, dMax;
+      if (log) {
+        dMin = Math.floor(Math.log10(lo)); dMax = Math.log10(hi) + 0.12;
+        if (dMax - dMin < 1) dMax = dMin + 1;
+        for (var e = dMin; e <= dMax; e++) ticks.push(Math.pow(10, e));
+      } else {
+        var st = niceStep(hi);
+        dMin = 0; dMax = Math.ceil(hi / st - 1e-9) * st;
+        for (var t = 0; t <= dMax + 1e-9; t += st) ticks.push(t);
+      }
+      function X(v) {
+        var f = log ? (Math.log10(v) - dMin) / (dMax - dMin) : (v - dMin) / (dMax - dMin);
+        return x0 + f * (x1 - x0);
+      }
+
+      function axisText(v) {
+        if (b.unit === "$B" && v >= 1000) return "$" + trimNum(v / 1000) + "T";
+        if (b.unit === "$B" && v < 1) return "$" + trimNum(v * 1000) + "M";
+        return fmtUnit(v, b.unit);
+      }
+      var s = svg("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img" });
+      var id = "gc" + (++uid);
+      s.appendChild(svg("title", { id: id }, (b.title || "Growth chart") + (b.subtitle ? ". " + b.subtitle : "")));
+      s.setAttribute("aria-labelledby", id);
+      var plotBottom = H - axisH;
+
+      ticks.forEach(function (tv) {
+        var gx = r1(X(tv));
+        s.appendChild(svg("line", { x1: gx, x2: gx, y1: top, y2: plotBottom + 2, class: "grid" }));
+        var anchor = gx < 18 ? "start" : (gx > W - 18 ? "end" : "middle");
+        s.appendChild(svg("text", { x: gx, y: H - 6, class: "axis-label", "text-anchor": anchor, "font-size": fs - 1 }, axisText(tv)));
+      });
+
+      items.forEach(function (it, i) {
+        var y = top + i * rowH;
+        var g = svg("g", { class: "growth-row" });
+        var cy, labelY;
+        if (narrow) {
+          labelY = y + 15;
+          cy = y + 36;
+          var lt = svg("text", { x: 0, y: r1(labelY), class: "bar-label", "font-size": fs });
+          lt.appendChild(svg("tspan", { class: "row-name" }, it.label));
+          if (it.multiple) lt.appendChild(svg("tspan", { class: "row-mult", dx: 6 }, it.multiple));
+          g.appendChild(lt);
+        } else {
+          cy = y + rowH / 2;
+          g.appendChild(svg("text", { x: labelW, y: r1(it.multiple ? cy - 7 : cy), class: "bar-label row-name", "text-anchor": "end", "dominant-baseline": "central", "font-size": fs }, it.label));
+          if (it.multiple) g.appendChild(svg("text", { x: labelW, y: r1(cy + 9), class: "row-mult", "text-anchor": "end", "dominant-baseline": "central", "font-size": fs - 1 }, it.multiple));
+        }
+        var cx = X(it.current), px = X(it.projected);
+        var cText = it.current_display || fmtUnit(it.current, b.unit);
+        var pText = it.projected_display || fmtUnit(it.projected, b.unit);
+        g.appendChild(svg("title", null, it.label + ": " + cText + (it.current_year ? " (" + it.current_year + ")" : "") + " → " + pText + (it.target_year ? " (" + it.target_year + ")" : "")));
+        g.appendChild(svg("line", { x1: r1(cx), x2: r1(px), y1: r1(cy), y2: r1(cy), class: "dumbbell" }));
+
+        var cLabel = cText + (it.current_year ? " · " + it.current_year : "");
+        var pLabel = pText + (it.target_year ? " · " + it.target_year : "");
+        var cw = cLabel.length * (fs - 1) * 0.56, pw = pLabel.length * (fs - 1) * 0.58;
+        // Candidate placements, in order of preference: beside the dot, centred above, centred below.
+        function cands(x, w, side) {
+          var list = [];
+          if (side === "left" && x - 9 - w >= 0) list.push({ x: x - 9, a: "end", pos: "mid", x0: x - 9 - w, x1: x - 9 });
+          if (side === "right" && x + 9 + w <= W) list.push({ x: x + 9, a: "start", pos: "mid", x0: x + 9, x1: x + 9 + w });
+          var l = Math.max(0, Math.min(W - w, x - w / 2));
+          var above = { x: l, a: "start", pos: "above", x0: l, x1: l + w };
+          var below = { x: l, a: "start", pos: "below", x0: l, x1: l + w };
+          // Phones: values go under the dots, never up into the row title.
+          if (narrow) list.push(below, above); else list.push(above, below);
+          return list;
+        }
+        function clash(a, b2) {
+          if (a.pos === "mid" && b2.pos === "mid") return !(a.x1 + 6 < b2.x0 || b2.x1 + 6 < a.x0);
+          if (a.pos !== b2.pos && a.pos !== "mid" && b2.pos !== "mid") return false;
+          return !(a.x1 + 4 < b2.x0 || b2.x1 + 4 < a.x0);
+        }
+        var cc = cands(cx, cw, "left"), pc = cands(px, pw, "right");
+        var pick = null;
+        for (var ci = 0; ci < cc.length && !pick; ci++)
+          for (var pi = 0; pi < pc.length && !pick; pi++)
+            if (!clash(cc[ci], pc[pi])) pick = [cc[ci], pc[pi]];
+        if (!pick) pick = [cc[cc.length - 1], pc[pc.length - 2]];
+        function yFor(c) { return r1(c.pos === "above" ? cy - 11 : c.pos === "below" ? cy + 19 : cy); }
+        function labelAttrs(c, cls) {
+          var at = { x: r1(c.x), y: yFor(c), class: cls, "text-anchor": c.a, "font-size": fs - 1 };
+          if (c.pos === "mid") at["dominant-baseline"] = "central";
+          return at;
+        }
+        g.appendChild(svg("text", labelAttrs(pick[0], "val-now"), cLabel));
+        g.appendChild(svg("text", labelAttrs(pick[1], "val-proj"), pLabel));
+        g.appendChild(svg("circle", { cx: r1(cx), cy: r1(cy), r: 6, class: "dot-now" }));
+        g.appendChild(svg("circle", { cx: r1(px), cy: r1(cy), r: 6.5, class: "dot-proj" }));
+        s.appendChild(g);
+      });
+      plot.appendChild(s);
+    });
+    if (b.footnote) fig.appendChild(el("figcaption", { class: "chart-foot", text: b.footnote }));
+    return fig;
+  }
+
+  /* ---------- Company cards ---------- */
+  function richPara(label, value) {
+    if (value == null || value === "") return null;
+    var p = el("p", { class: "cc-line" });
+    if (label) p.appendChild(el("span", { class: "cc-key", text: label + ": " }));
+    I.appendRich(p, value);
+    return p;
+  }
+
+  function cardGrid(b) {
+    var grid = el("div", { class: "card-grid" });
+    (b.cards || []).forEach(function (c) {
+      var d = el("details", { class: "co-card" + (c.highlight ? " co-hi" : "") });
+      var sm = el("summary", { class: "co-summary" });
+      var top = el("div", { class: "co-top" });
+      top.appendChild(el("span", { class: "co-name", text: c.name }));
+      if (c.highlight) top.appendChild(el("span", { class: "co-badge", text: c.badge || b.badge_label || "★" }));
+      sm.appendChild(top);
+      sm.appendChild(el("div", { class: "co-value", text: c.value }));
+      var meta = el("div", { class: "co-meta" });
+      if (c.tag) meta.appendChild(el("span", { class: "co-tag" + (c.tag === "Private" ? " co-private" : ""), text: c.tag }));
+      if (c.group) meta.appendChild(el("span", { class: "co-group", text: c.group }));
+      sm.appendChild(meta);
+      sm.appendChild(el("span", { class: "co-more", "aria-hidden": "true", text: "Details" }));
+      d.appendChild(sm);
+
+      var body = el("div", { class: "co-body" });
+      [
+        ["Status", c.status], ["Value", c.value_detail], ["As of", c.as_of],
+        ["DARPA", c.highlight_detail], ["What they do", c.description]
+      ].forEach(function (pair) {
+        var p = richPara(pair[0], pair[1]);
+        if (p) body.appendChild(p);
+      });
+      (c.details || []).forEach(function (line) {
+        var p = richPara(null, line);
+        if (p) body.appendChild(p);
+      });
+      if (c.sources && c.sources.length) {
+        var sp = el("p", { class: "cc-line" });
+        sp.appendChild(el("span", { class: "cc-key", text: "Sources: " }));
+        c.sources.forEach(function (src, i) {
+          if (i) sp.appendChild(document.createTextNode(" · "));
+          I.appendRich(sp, src);
+        });
+        body.appendChild(sp);
+      }
+      d.appendChild(body);
+      grid.appendChild(d);
+    });
+    return grid;
+  }
+
+  /* ---------- Collapsible group of blocks ---------- */
+  function detailsBlock(b, renderBlock) {
+    var d = el("details", { class: "more" });
+    d.appendChild(el("summary", { text: b.summary }));
+    var inner = el("div", { class: "more-body" });
+    (b.blocks || []).forEach(function (child) {
+      var n = renderBlock(child);
+      if (n) inner.appendChild(n);
+    });
+    d.appendChild(inner);
+    return d;
+  }
+
+  window.IdeasCharts = {
+    kpis: kpis, barChart: barChart, chartGrid: chartGrid, growthChart: growthChart,
+    cardGrid: cardGrid, detailsBlock: detailsBlock
+  };
+})();

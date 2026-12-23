@@ -270,6 +270,346 @@
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:-05:00|-04:00)$",
       "description": "ISO-8601 with the America/New_York offset (-05:00 EST, -04:00 EDT)."
+    },
+    "kpis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "items"
+      ],
+      "properties": {
+        "type": {
+          "const": "kpis"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "label"
+            ],
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "bar_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "value"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "display": {
+          "type": "string"
+        },
+        "highlight": {
+          "type": "boolean"
+        }
+      }
+    },
+    "bar_chart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "items"
+      ],
+      "properties": {
+        "type": {
+          "const": "bar_chart"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string",
+          "description": "Prefix $ plus suffix, e.g. \"$B\"."
+        },
+        "highlight_label": {
+          "type": "string"
+        },
+        "base_label": {
+          "type": "string"
+        },
+        "footnote": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/bar_item"
+          }
+        }
+      }
+    },
+    "chart_grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "charts"
+      ],
+      "properties": {
+        "type": {
+          "const": "chart_grid"
+        },
+        "charts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/bar_chart"
+          }
+        }
+      }
+    },
+    "growth_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "current",
+        "projected"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "current": {
+          "type": "number",
+          "minimum": 0
+        },
+        "projected": {
+          "type": "number",
+          "minimum": 0
+        },
+        "current_display": {
+          "type": "string"
+        },
+        "projected_display": {
+          "type": "string"
+        },
+        "current_year": {
+          "type": "string"
+        },
+        "target_year": {
+          "type": "string"
+        },
+        "multiple": {
+          "type": "string"
+        }
+      }
+    },
+    "growth_chart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "items"
+      ],
+      "properties": {
+        "type": {
+          "const": "growth_chart"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "scale": {
+          "enum": [
+            "linear",
+            "log"
+          ]
+        },
+        "current_label": {
+          "type": "string"
+        },
+        "projected_label": {
+          "type": "string"
+        },
+        "footnote": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/growth_item"
+          }
+        }
+      },
+      "$comment": "On a log scale, current and projected must be > 0."
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "value"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "badge": {
+          "type": "string"
+        },
+        "highlight": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string"
+        },
+        "as_of": {
+          "type": "string"
+        },
+        "value_detail": {
+          "$ref": "#/$defs/rich"
+        },
+        "highlight_detail": {
+          "$ref": "#/$defs/rich"
+        },
+        "description": {
+          "$ref": "#/$defs/rich"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rich"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rich"
+          }
+        }
+      }
+    },
+    "card_grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "cards"
+      ],
+      "properties": {
+        "type": {
+          "const": "card_grid"
+        },
+        "badge_label": {
+          "type": "string"
+        },
+        "cards": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/card"
+          }
+        }
+      }
+    },
+    "block": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/heading"
+        },
+        {
+          "$ref": "#/$defs/paragraph"
+        },
+        {
+          "$ref": "#/$defs/note"
+        },
+        {
+          "$ref": "#/$defs/list"
+        },
+        {
+          "$ref": "#/$defs/table"
+        },
+        {
+          "$ref": "#/$defs/kpis"
+        },
+        {
+          "$ref": "#/$defs/bar_chart"
+        },
+        {
+          "$ref": "#/$defs/chart_grid"
+        },
+        {
+          "$ref": "#/$defs/growth_chart"
+        },
+        {
+          "$ref": "#/$defs/card_grid"
+        },
+        {
+          "$ref": "#/$defs/details"
+        }
+      ]
+    },
+    "details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "summary",
+        "blocks"
+      ],
+      "properties": {
+        "type": {
+          "const": "details"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      },
+      "$comment": "Collapsible group of blocks; may nest up to 3 levels."
     }
   },
   "title": "Ideas page",
@@ -307,23 +647,7 @@
     "sections": {
       "type": "array",
       "items": {
-        "oneOf": [
-          {
-            "$ref": "#/$defs/heading"
-          },
-          {
-            "$ref": "#/$defs/paragraph"
-          },
-          {
-            "$ref": "#/$defs/note"
-          },
-          {
-            "$ref": "#/$defs/list"
-          },
-          {
-            "$ref": "#/$defs/table"
-          }
-        ]
+        "$ref": "#/$defs/block"
       }
     }
   },
