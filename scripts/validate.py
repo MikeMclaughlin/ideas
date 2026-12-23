@@ -162,7 +162,8 @@ def check_graphical(where, b, t, depth):
         cards = check_obj_list(where, b.get("cards"), "card_grid cards")
         strs = ("name", "value", "tag", "group", "badge", "status", "as_of")
         richs = ("value_detail", "highlight_detail", "description")
-        allowed = set(strs) | set(richs) | {"highlight", "details", "sources"}
+        allowed = set(strs) | set(richs) | {"highlight", "details", "sources", "display_name", "ceo", "founder_led", "management"}
+        strs = strs + ("display_name", "ceo")
         for i, c in enumerate(cards or []):
             w = f"{where}.cards[{i}]"
             if not isinstance(c, dict):
@@ -175,6 +176,43 @@ def check_graphical(where, b, t, depth):
             check_rich_fields(w, c, richs)
             if "highlight" in c and not isinstance(c["highlight"], bool):
                 err(w, "card highlight must be true/false")
+            if "founder_led" in c and not isinstance(c["founder_led"], bool):
+                err(w, "card founder_led must be true/false")
+            if "management" in c:
+                m = c["management"]
+                mw = f"{w}.management"
+                if not isinstance(m, dict):
+                    err(mw, "card management must be an object")
+                else:
+                    mkeys = {"as_of", "columns", "rows", "changes", "note", "sources"}
+                    if set(m) - mkeys:
+                        err(mw, f"management has unexpected keys {sorted(set(m) - mkeys)}")
+                    if "as_of" in m and not isinstance(m["as_of"], str):
+                        err(mw, "management as_of must be a string")
+                    cols = m.get("columns")
+                    if not isinstance(cols, list) or not cols or not all(isinstance(x, str) for x in cols):
+                        err(mw, "management columns must be a non-empty array of strings")
+                        cols = None
+                    rows = m.get("rows")
+                    if not isinstance(rows, list):
+                        err(mw, "management rows must be an array")
+                    else:
+                        for r_i, row in enumerate(rows):
+                            if not isinstance(row, list):
+                                err(f"{mw}.rows[{r_i}]", "row must be an array"); continue
+                            if cols and len(row) != len(cols):
+                                err(f"{mw}.rows[{r_i}]", f"row has {len(row)} cells, expected {len(cols)}")
+                            for c_i, cell in enumerate(row):
+                                check_rich(f"{mw}.rows[{r_i}][{c_i}]", cell)
+                    for k in ("changes", "note"):
+                        if k in m:
+                            check_rich(f"{mw}.{k}", m[k])
+                    if "sources" in m:
+                        if not isinstance(m["sources"], list):
+                            err(mw, "management sources must be an array")
+                        else:
+                            for j, x in enumerate(m["sources"]):
+                                check_rich(f"{mw}.sources[{j}]", x)
             for k in ("details", "sources"):
                 if k in c:
                     if not isinstance(c[k], list):

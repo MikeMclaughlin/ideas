@@ -523,6 +523,144 @@
           "items": {
             "$ref": "#/$defs/rich"
           }
+        },
+        "display_name": {
+          "type": "string",
+          "description": "Name shown on the card face, e.g. with the ticker: Rocket Lab (RKLB)."
+        },
+        "ceo": {
+          "type": "string",
+          "description": "Current CEO name(s), shown as 'CEO: ...' on the card face."
+        },
+        "founder_led": {
+          "type": "boolean",
+          "description": "True when the CEO is a founder or co-founder; shows a 'Founder-led' badge."
+        },
+        "management": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "columns",
+            "rows"
+          ],
+          "description": "Management table shown in the card's expandable details.",
+          "properties": {
+            "as_of": {
+              "type": "string"
+            },
+            "columns": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "description": "Plain string, a link object {text,url}, or an array mixing both.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "$ref": "#/$defs/link"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "$ref": "#/$defs/link"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "changes": {
+              "description": "Plain string, a link object {text,url}, or an array mixing both.",
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/link"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "$ref": "#/$defs/link"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "note": {
+              "description": "Plain string, a link object {text,url}, or an array mixing both.",
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/link"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "$ref": "#/$defs/link"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "description": "Plain string, a link object {text,url}, or an array mixing both.",
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/link"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "$ref": "#/$defs/link"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
         }
       }
     },

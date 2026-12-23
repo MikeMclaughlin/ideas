@@ -3,8 +3,8 @@
   "title": "Frontier Tech Tracker: Biggest Players & Market Size",
   "summary": "The biggest private and recently public companies in robotics, space, drones/defense autonomy, AI chips, quantum, energy, aeronautics, advanced materials and graphene, with DARPA ties and market sizing.",
   "prompt": "Biggest private and recently public (listed within 10 years or pre-profit) companies in robotics, space, drones/defense autonomy, AI chips, quantum, energy, aeronautics, advanced materials and graphene, with DARPA ties and market sizing.",
-  "version": "v2.0",
-  "updated_at": "2026-12-23T08:26:39-05:00",
+  "version": "v2.1",
+  "updated_at": "2026-12-23T09:11:11-05:00",
   "sections": [
     {
       "type": "kpis",
@@ -27,6 +27,11 @@
           "value": "$2.04T",
           "label": "Largest valuation",
           "note": "SpaceX"
+        },
+        {
+          "value": "36",
+          "label": "Founder-led",
+          "note": "CEO is a founder or co-founder · 17 have a hired CEO"
         }
       ]
     },
@@ -51,7 +56,7 @@
           "highlight_label": "DARPA-backed",
           "items": [
             {
-              "label": "Unitree Robotics",
+              "label": "Unitree Robotics (688836.SS)",
               "value": 43.4,
               "display": "~$43.4B",
               "highlight": false
@@ -91,7 +96,7 @@
           "highlight_label": "DARPA-backed",
           "items": [
             {
-              "label": "SpaceX",
+              "label": "SpaceX (SPCX)",
               "value": 2040,
               "display": "$2.04T",
               "highlight": true
@@ -103,13 +108,13 @@
               "highlight": true
             },
             {
-              "label": "Rocket Lab",
+              "label": "Rocket Lab (RKLB)",
               "value": 35.54,
               "display": "$35.54B",
               "highlight": false
             },
             {
-              "label": "AST SpaceMobile",
+              "label": "AST SpaceMobile (ASTS)",
               "value": 11.75,
               "display": "$11.75B",
               "highlight": false
@@ -171,7 +176,7 @@
           "highlight_label": "DARPA-backed",
           "items": [
             {
-              "label": "Cerebras Systems",
+              "label": "Cerebras Systems (CBRS)",
               "value": 31.08,
               "display": "$31.08B",
               "highlight": false
@@ -211,13 +216,13 @@
           "highlight_label": "DARPA-backed",
           "items": [
             {
-              "label": "Quantinuum",
+              "label": "Quantinuum (QNT)",
               "value": 16.74,
               "display": "$16.74B",
               "highlight": true
             },
             {
-              "label": "IonQ",
+              "label": "IonQ (IONQ)",
               "value": 15.2,
               "display": "$15.20B",
               "highlight": true
@@ -235,7 +240,7 @@
               "highlight": true
             },
             {
-              "label": "Rigetti Computing",
+              "label": "Rigetti Computing (RGTI)",
               "value": 3.9,
               "display": "$3.90B",
               "highlight": false
@@ -269,13 +274,13 @@
               "highlight": false
             },
             {
-              "label": "Fervo Energy",
+              "label": "Fervo Energy (FRVO)",
               "value": 4.94,
               "display": "$4.94B",
               "highlight": false
             },
             {
-              "label": "X-energy",
+              "label": "X-energy (XE)",
               "value": 4.0,
               "display": "$4.00B",
               "highlight": false
@@ -297,19 +302,19 @@
               "highlight": true
             },
             {
-              "label": "BETA Technologies",
+              "label": "BETA Technologies (BETA)",
               "value": 3.69,
               "display": "$3.69B",
               "highlight": false
             },
             {
-              "label": "Joby Aviation",
+              "label": "Joby Aviation (JOBY)",
               "value": 3.63,
               "display": "$3.63B",
               "highlight": false
             },
             {
-              "label": "Archer Aviation",
+              "label": "Archer Aviation (ACHR)",
               "value": 2.71,
               "display": "$2.71B",
               "highlight": false
@@ -359,13 +364,13 @@
           "highlight_label": "DARPA-backed",
           "items": [
             {
-              "label": "HydroGraph Clean Power",
+              "label": "HydroGraph Clean Power (HGRAF)",
               "value": 0.86,
               "display": "US$0.86B",
               "highlight": false
             },
             {
-              "label": "NanoXplore",
+              "label": "NanoXplore (GRA)",
               "value": 0.151,
               "display": "US$151M",
               "highlight": false
@@ -377,13 +382,13 @@
               "highlight": false
             },
             {
-              "label": "Black Swan Graphene",
+              "label": "Black Swan Graphene (SWAN)",
               "value": 0.016,
               "display": "US$16M",
               "highlight": false
             },
             {
-              "label": "Directa Plus",
+              "label": "Directa Plus (DCTA)",
               "value": 0.009,
               "display": "≈US$9M",
               "highlight": false
@@ -543,11 +548,84 @@
     {
       "type": "heading",
       "level": 2,
+      "text": "Founder-led vs hired CEOs"
+    },
+    {
+      "type": "bar_chart",
+      "title": "Founder-led companies by segment",
+      "subtitle": "Companies whose CEO is a founder or co-founder, as of Dec 23, 2026",
+      "items": [
+        {
+          "label": "Robotics / humanoids",
+          "value": 5,
+          "display": "5 of 5",
+          "highlight": false
+        },
+        {
+          "label": "Aeronautics",
+          "value": 5,
+          "display": "5 of 5",
+          "highlight": false
+        },
+        {
+          "label": "Advanced materials",
+          "value": 3,
+          "display": "3 of 3",
+          "highlight": false
+        },
+        {
+          "label": "Space and launch",
+          "value": 4,
+          "display": "4 of 5",
+          "highlight": false
+        },
+        {
+          "label": "Drones / defense autonomy",
+          "value": 4,
+          "display": "4 of 5",
+          "highlight": false
+        },
+        {
+          "label": "Energy",
+          "value": 4,
+          "display": "4 of 5",
+          "highlight": false
+        },
+        {
+          "label": "AI chips",
+          "value": 3,
+          "display": "3 of 5",
+          "highlight": false
+        },
+        {
+          "label": "DARPA extras",
+          "value": 5,
+          "display": "5 of 10",
+          "highlight": true
+        },
+        {
+          "label": "Graphene",
+          "value": 2,
+          "display": "2 of 5",
+          "highlight": false
+        },
+        {
+          "label": "Quantum computing",
+          "value": 1,
+          "display": "1 of 5",
+          "highlight": false
+        }
+      ],
+      "footnote": "Helsing and Quantum Systems have co-CEOs; counted as founder-led because a co-founder is one of the CEOs."
+    },
+    {
+      "type": "heading",
+      "level": 2,
       "text": "Company cards"
     },
     {
       "type": "paragraph",
-      "text": "All 43 segment leaders, largest first. Tap a card for details and sources."
+      "text": "All 43 segment leaders, largest first. Tap a card for management, details and sources."
     },
     {
       "type": "card_grid",
@@ -581,6 +659,51 @@
               "url": "https://www.orbitalpha.cloud/space-stocks/largest"
             }
           ],
+          "display_name": "SpaceX (SPCX)",
+          "ceo": "Elon Musk",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Elon Musk",
+                "CEO, CTO & Chairman",
+                "Yes",
+                "55"
+              ],
+              [
+                "Gwynne Shotwell",
+                "President & COO",
+                "No",
+                "63"
+              ],
+              [
+                "Bret Johnsen",
+                "CFO",
+                "No",
+                "57 (May 1, 2026)"
+              ]
+            ],
+            "changes": [
+              "Feb 2026: SpaceX acquired xAI; Musk remains CEO."
+            ],
+            "sources": [
+              {
+                "text": "SpaceX IPO prospectus (424B4), Jun 2026 (Jun 12, 2026)",
+                "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm"
+              },
+              {
+                "text": "SpaceX Unpacked: leadership (Oct 31, 2026)",
+                "url": "https://spacexunpacked.com/people"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -616,6 +739,53 @@
               "url": "https://orbit2orbit.io/insights/private-space-companies"
             }
           ],
+          "display_name": "Blue Origin",
+          "ceo": "Dave Limp",
+          "founder_led": false,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Dave Limp",
+                "CEO",
+                "No",
+                "60*"
+              ],
+              [
+                "Tory Bruno",
+                "President, National Security",
+                "No",
+                "n/a"
+              ],
+              [
+                "Jeff Bezos",
+                "Founder & owner",
+                "Yes",
+                "62"
+              ]
+            ],
+            "changes": [
+              "Sep 2023: Dave Limp named CEO, succeeding Bob Smith.",
+              " · ",
+              "Dec 2025: Tory Bruno joined as president, National Security."
+            ],
+            "sources": [
+              {
+                "text": "Wikipedia: Blue Origin (Dec 23, 2026)",
+                "url": "https://en.wikipedia.org/wiki/Blue_Origin"
+              },
+              {
+                "text": "Blue Origin on X: Tory Bruno joins as president, National Security (Dec 26, 2025)",
+                "url": "https://x.com/blueorigin/status/2004607908667953519"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -642,6 +812,53 @@
               "url": "https://www.cnbc.com/2026/10/14/anduril-tender-offer-valuation.html"
             }
           ],
+          "display_name": "Anduril Industries",
+          "ceo": "Brian Schimpf",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Brian Schimpf",
+                "Co-founder & CEO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Trae Stephens",
+                "Co-founder & Executive Chairman",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Matt Grimm",
+                "Co-founder & COO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Palmer Luckey",
+                "Founder",
+                "Yes",
+                "34"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "Anduril leadership page (Nov 26, 2026)",
+                "url": "https://www.anduril.com/anduril-leadership"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -665,6 +882,48 @@
               "url": "https://www.aljazeera.com/economy/2026/8/19/chinas-unitree-soars-in-market-debut-as-investors-bet-on-humanoid-robots"
             }
           ],
+          "display_name": "Unitree Robotics (688836.SS)",
+          "ceo": "Wang Xingxing",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Wang Xingxing",
+                "Founder, Chairman, General Manager & CTO",
+                "Yes",
+                "36*"
+              ],
+              [
+                "Wang Feng",
+                "CFO (Finance Director)",
+                "No",
+                "44*"
+              ],
+              [
+                "Fu Fenghua",
+                "Board Secretary",
+                "n/a",
+                "38*"
+              ]
+            ],
+            "changes": [
+              "Aug 2026: Listed on Shanghai STAR Market (688836)."
+            ],
+            "sources": [
+              {
+                "text": "Unitree Robotics IPO prospectus (Shanghai STAR Market) (Aug 2026)",
+                "url": "https://www.unitree.com/disclosure/listedinfo/announcement/%E5%AE%87%E6%A0%91%E7%A7%91%E6%8A%80%20%E6%8B%9B%E8%82%A1%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf"
+              }
+            ],
+            "note": "General Manager (总经理) is the CEO-equivalent role. Birth year 1990 from the ID-number birth digits shown in the prospectus, matching Wikipedia."
+          },
           "badge": "★ DARPA"
         },
         {
@@ -684,6 +943,40 @@
               "url": "https://www.figure.ai/news/series-c"
             }
           ],
+          "display_name": "Figure AI",
+          "ceo": "Brett Adcock",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Brett Adcock",
+                "Founder & CEO",
+                "Yes",
+                "40"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "Wikipedia: Figure AI (Dec 23, 2026)",
+                "url": "https://en.wikipedia.org/wiki/Figure_AI"
+              },
+              {
+                "text": "Wikipedia: Brett Adcock (Dec 23, 2026)",
+                "url": "https://en.wikipedia.org/wiki/Brett_Adcock"
+              }
+            ],
+            "note": "Other current executives could not be verified from a current primary source (Figure's about page did not load); listed as n/a."
+          },
           "badge": "★ DARPA"
         },
         {
@@ -703,6 +996,57 @@
               "url": "https://stockanalysis.com/stocks/rklb/market-cap/"
             }
           ],
+          "display_name": "Rocket Lab (RKLB)",
+          "ceo": "Sir Peter Beck",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Sir Peter Beck",
+                "Founder, President & CEO, Chair",
+                "Yes",
+                "48 (Apr 2026)"
+              ],
+              [
+                "Adam Spice",
+                "CFO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Frank Klein",
+                "COO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Dr. Brad Clevenger",
+                "President, Rocket Lab USA",
+                "No",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "Rocket Lab team page (Dec 17, 2026)",
+                "url": "https://rocketlabcorp.com/about/team/"
+              },
+              {
+                "text": "Rocket Lab proxy statement (DEF 14A), Apr 2026 (Apr 6, 2026)",
+                "url": "https://www.sec.gov/Archives/edgar/data/1819994/000162828026023922/rklb-20260406.htm"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -722,6 +1066,57 @@
               "url": "https://stockanalysis.com/stocks/cbrs/statistics/"
             }
           ],
+          "display_name": "Cerebras Systems (CBRS)",
+          "ceo": "Andrew Feldman",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Andrew Feldman",
+                "Co-founder, CEO, President & Chairman",
+                "Yes",
+                "56 (May 2026)"
+              ],
+              [
+                "Sean Lie",
+                "Co-founder & CTO",
+                "Yes",
+                "46 (May 2026)"
+              ],
+              [
+                "Dhiraj Mallick",
+                "COO",
+                "No",
+                "54 (May 2026)"
+              ],
+              [
+                "Robert Komin",
+                "CFO",
+                "No",
+                "63 (May 2026)"
+              ]
+            ],
+            "changes": [
+              "May 2026: IPO on Nasdaq (CBRS)."
+            ],
+            "sources": [
+              {
+                "text": "Cerebras board/leadership page (Dec 18, 2026)",
+                "url": "https://investors.cerebras.ai/corporate-governance/board-of-directors/"
+              },
+              {
+                "text": "Cerebras IPO prospectus (424B4), May 2026 (May 14, 2026)",
+                "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026035214/cerebras-424b4.htm"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -748,6 +1143,57 @@
               "url": "https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation/"
             }
           ],
+          "display_name": "Shield AI",
+          "ceo": "Gary Steele",
+          "founder_led": false,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Gary Steele",
+                "CEO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Ryan Tseng",
+                "President, Co-founder & Chief Strategy Officer",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Brandon Tseng",
+                "President & Co-founder",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Nathan Michael",
+                "CTO",
+                "No",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "Mar 2025: Gary Steele (former Splunk CEO) appointed CEO; co-founder Ryan Tseng moved to president."
+            ],
+            "sources": [
+              {
+                "text": "Shield AI leadership page (Dec 18, 2026)",
+                "url": "https://shield.ai/company-leadership/"
+              },
+              {
+                "text": "Shield AI appoints Gary Steele CEO, Ryan Tseng named president (PR Newswire) (Mar 2025)",
+                "url": "https://www.prnewswire.com/news-releases/shield-ai-appoints-gary-steele-as-ceo-ryan-tseng-named-president-302399983.html"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -767,6 +1213,44 @@
               "url": "https://ionanalytics.com/insights/mergermarket/drone-heavyweight-dji-shareholders-selling-stake-at-discounted-ev-as-ipo-hopes-dim/"
             }
           ],
+          "display_name": "DJI",
+          "ceo": "Frank Wang",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Frank Wang (Wang Tao)",
+                "Founder, Chairman / President",
+                "Yes",
+                "46*"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "South China Morning Post: DJI profile (Nov 27, 2026)",
+                "url": "https://www.scmp.com/topics/dji"
+              },
+              {
+                "text": "Wikipedia: DJI (Dec 23, 2026)",
+                "url": "https://en.wikipedia.org/wiki/DJI"
+              },
+              {
+                "text": "Wikipedia: Frank Wang (Dec 23, 2026)",
+                "url": "https://en.wikipedia.org/wiki/Frank_Wang"
+              }
+            ],
+            "note": "Other DJI executives are not publicly disclosed in a current source."
+          },
           "badge": "★ DARPA"
         },
         {
@@ -786,6 +1270,52 @@
               "url": "https://dailyaibrief.com/lists/top-ai-chip-startups-by-valuation"
             }
           ],
+          "display_name": "Etched",
+          "ceo": "Gavin Uberti",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Gavin Uberti",
+                "Co-founder & CEO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Robert Wachen",
+                "Co-founder & President",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Christopher Zhu",
+                "Co-founder & CTO",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "Etched leadership team page (Dec 23, 2026)",
+                "url": "http://etched.com/join"
+              },
+              {
+                "text": "The Company Check: Etched people (Oct 17, 2026)",
+                "url": "https://www.thecompanycheck.com/company/b/etched/ril2mq5reip4r8n9y"
+              }
+            ],
+            "note": "Founding year 2022 from secondary sources only."
+          },
           "badge": "★ DARPA"
         },
         {
@@ -805,6 +1335,51 @@
               "url": "https://www.forbesmiddleeast.com/innovation/startups/robot-startup-physical-intelligence-raises-%2415-billion-at-%24206-billion-valuation"
             }
           ],
+          "display_name": "Physical Intelligence",
+          "ceo": "Karol Hausman",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Karol Hausman",
+                "Co-founder & CEO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Sergey Levine",
+                "Co-founder & Chief Scientist",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Lachy Groom",
+                "Co-founder & COO",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "Exa: Physical Intelligence leadership (Oct 31, 2026)",
+                "url": "https://exa.ai/exapedia/physical-intelligence"
+              },
+              {
+                "text": "DEPLOY registry: Physical Intelligence (Nov 25, 2025)",
+                "url": "https://registry.deploy.report/companies/physical-intelligence"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -824,6 +1399,51 @@
               "url": "https://helsing.ai/newsroom/helsing-raises-1-8bn-in-series-e"
             }
           ],
+          "display_name": "Helsing",
+          "ceo": "Torsten Reil & Gundbert Scherf",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Torsten Reil",
+                "Co-founder & Co-CEO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Gundbert Scherf",
+                "Co-founder & Co-CEO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Niklas Köhler",
+                "Co-founder, President & CPO",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "Wikipedia: Helsing (Dec 23, 2026)",
+                "url": "https://en.wikipedia.org/wiki/Helsing_(company)"
+              },
+              {
+                "text": "Helsing newsroom (co-CEO Gundbert Scherf) (Jul 15, 2026)",
+                "url": "https://www.helsing.ai/newsroom/helsing-appoints-andriy-shevchenko-as-managing-director-for-ukraine"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -850,6 +1470,52 @@
               "url": "https://stockanalysis.com/stocks/qnt/market-cap/"
             }
           ],
+          "display_name": "Quantinuum (QNT)",
+          "ceo": "Dr. Rajeeb (Raj) Hazra",
+          "founder_led": false,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Dr. Rajeeb (Raj) Hazra",
+                "President, CEO & Director",
+                "No",
+                "61 (Jun 2026)"
+              ],
+              [
+                "Nitesh Sharan",
+                "CFO",
+                "No",
+                "51 (Jun 2026)"
+              ],
+              [
+                "Ilyas Khan",
+                "Cambridge Quantum founder, Chief Product Officer",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "Jun 2026: IPO on Nasdaq (QNT)."
+            ],
+            "sources": [
+              {
+                "text": "Quantinuum leadership team page (Dec 12, 2026)",
+                "url": "https://ir.quantinuum.com/corporate-governance/leadership-team"
+              },
+              {
+                "text": "Quantinuum IPO prospectus (424B4), Jun 2026 (Jun 5, 2026)",
+                "url": "https://www.sec.gov/Archives/edgar/data/2110105/000162828026041003/quantinuum-424b4.htm"
+              }
+            ],
+            "note": "Quantinuum was formed in 2021 by merging Honeywell Quantum Solutions and Cambridge Quantum; Ilyas Khan founded Cambridge Quantum."
+          },
           "badge": "★ DARPA"
         },
         {
@@ -869,6 +1535,45 @@
               "url": "https://newmarketpitch.com/blogs/news/nuclear-fusion-top-startups-valuation"
             }
           ],
+          "display_name": "Helion Energy",
+          "ceo": "David Kirtley",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "David Kirtley",
+                "Co-founder & CEO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Chris Pihl",
+                "Co-founder & CTO",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "Wikipedia: Helion Energy (Dec 23, 2026)",
+                "url": "https://en.wikipedia.org/wiki/Helion_Energy"
+              },
+              {
+                "text": "Slush 2026 speaker: David Kirtley, co-founder & CEO (Sep 26, 2026)",
+                "url": "https://slush.org/2026-speakers/david-kirtley"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -900,6 +1605,63 @@
               "url": "https://stockanalysis.com/stocks/ionq/market-cap/"
             }
           ],
+          "display_name": "IonQ (IONQ)",
+          "ceo": "Niccolo de Masi",
+          "founder_led": false,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Niccolo de Masi",
+                "Chairman, President & CEO",
+                "No",
+                "45 (Apr 2026)"
+              ],
+              [
+                "Gary Merrill",
+                "CFO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Chris Ballance",
+                "President, Quantum Computing",
+                "No",
+                "n/a"
+              ],
+              [
+                "Chris Monroe",
+                "Co-founder, Chief Scientific Advisor",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "Feb 2025: Niccolo de Masi became CEO.",
+              " · ",
+              "Nov 13, 2026: Gary Merrill named CFO and Thomas A. Austin CAO; Inder M. Singh stepped down."
+            ],
+            "sources": [
+              {
+                "text": "IonQ executive management page (Dec 23, 2026)",
+                "url": "https://investors.ionq.com/governance/executive-management"
+              },
+              {
+                "text": "IonQ proxy statement (DEF 14A), Apr 2026 (Apr 30, 2026)",
+                "url": "https://www.sec.gov/Archives/edgar/data/0001824920/000119312526197487/ionq-20260430.htm"
+              },
+              {
+                "text": "IonQ announces executive leadership evolution (Nov 13, 2026)",
+                "url": "https://www.ionq.com/news/ionq-announces-executive-leadership-evolution"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -919,6 +1681,46 @@
               "url": "https://www.skild.ai/blogs/series-c"
             }
           ],
+          "display_name": "Skild AI",
+          "ceo": "Deepak Pathak",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Deepak Pathak",
+                "Co-founder & CEO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Abhinav Gupta",
+                "Co-founder & President",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "Leadbay: Skild AI founders (Oct 3, 2026)",
+                "url": "https://leadbay.ai/company/skild.ai"
+              },
+              {
+                "text": "Exa directory: Skild AI executives (Dec 23, 2026)",
+                "url": "https://exa.ai/websets/directory/skild-executives"
+              }
+            ],
+            "note": "Founding year not confirmed from a primary source."
+          },
           "badge": "★ DARPA"
         },
         {
@@ -945,6 +1747,51 @@
               "url": "https://stockanalysis.com/private/castelion/"
             }
           ],
+          "display_name": "Castelion",
+          "ceo": "Bryon Hargis",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Bryon Hargis",
+                "Co-founder & CEO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Sean Pitt",
+                "Co-founder & COO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Andrew Kreitz",
+                "Co-founder & CFO",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "Castelion media kit: team (Oct 2026) (Oct 20, 2026)",
+                "url": "https://www.castelion.com/official-media-kit/the-right-team-to-deliver_102026/"
+              },
+              {
+                "text": "Built In: Castelion leadership (Dec 2, 2026)",
+                "url": "https://builtin.com/company/castelion/faq/leadership-management"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -964,6 +1811,53 @@
               "url": "https://stockanalysis.com/stocks/asts/market-cap/"
             }
           ],
+          "display_name": "AST SpaceMobile (ASTS)",
+          "ceo": "Abel Avellan",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Abel Avellan",
+                "Founder, Chairman & CEO",
+                "Yes",
+                "55 (Apr 2026)"
+              ],
+              [
+                "Scott Wisniewski",
+                "President & Chief Strategy Officer",
+                "No",
+                "44 (Apr 2026)"
+              ],
+              [
+                "Andrew Johnson",
+                "EVP, CFO & CLO",
+                "No",
+                "51 (Apr 2026)"
+              ],
+              [
+                "Dr. Huiwen Yao",
+                "CTO",
+                "No",
+                "63 (Apr 2026)"
+              ]
+            ],
+            "changes": [
+              "Jun 2024: Scott Wisniewski became President."
+            ],
+            "sources": [
+              {
+                "text": "AST SpaceMobile proxy statement (DEF 14A), Apr 2026 (Apr 28, 2026)",
+                "url": "https://www.sec.gov/Archives/edgar/data/1780312/0001493152-26-019384/formdef14a.htm"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -983,6 +1877,52 @@
               "url": "https://live.euronext.com/en/financial-news/drone-maker-quantum-systems-says-fresh-funding-values-it-11-billion"
             }
           ],
+          "display_name": "Quantum Systems",
+          "ceo": "Florian Seibel & Sven Kruck",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Florian Seibel",
+                "Co-founder & Co-CEO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Sven Kruck",
+                "Co-CEO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Jonas Jarosch",
+                "CFO",
+                "n/a",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "Jan 2025: Co-founder CEO Florian Seibel became co-CEO alongside Sven Kruck."
+            ],
+            "sources": [
+              {
+                "text": "Quantum Systems: new leadership (co-CEOs) (Feb 19, 2025)",
+                "url": "https://quantum-systems.com/news/quantum-systems-establishes-new-leadership-to-drive-global-growth-and-product-excellence/"
+              },
+              {
+                "text": "Quantum Systems: about / management team (May 16, 2025)",
+                "url": "https://quantum-systems.com/about-us/"
+              }
+            ],
+            "note": "Management list from the company's May 2025 about page; co-CEO structure confirmed by later coverage."
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1002,6 +1942,47 @@
               "url": "https://dailyaibrief.com/lists/top-ai-chip-startups-by-valuation"
             }
           ],
+          "display_name": "SambaNova",
+          "ceo": "Rodrigo Liang",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Rodrigo Liang",
+                "Co-founder & CEO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Kunle Olukotun",
+                "Co-founder & Chief Technologist",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Christopher Ré",
+                "Co-founder",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "SambaNova: about us (Aug 4, 2026)",
+                "url": "https://sambanova.ai/company/about"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1033,6 +2014,51 @@
               "url": "https://canborsa.com/en/company/psiquantum/valuation"
             }
           ],
+          "display_name": "PsiQuantum",
+          "ceo": "Victor Peng",
+          "founder_led": false,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Victor Peng",
+                "CEO",
+                "No",
+                "66*"
+              ],
+              [
+                "Jeremy O'Brien",
+                "Co-founder & Executive Chairman",
+                "Yes",
+                "51"
+              ]
+            ],
+            "changes": [
+              "Feb 10, 2026: Victor Peng appointed interim CEO; co-founder Jeremy O'Brien became executive chairman.",
+              " · ",
+              "Jul 2026: Victor Peng named CEO."
+            ],
+            "sources": [
+              {
+                "text": "PsiQuantum: Victor Peng named CEO (Jul 15, 2026)",
+                "url": "https://www.psiquantum.com/news-import/psiquantum-strengthens-executive-leadership-with-new-appointments"
+              },
+              {
+                "text": "PsiQuantum: about / leadership (Dec 23, 2026)",
+                "url": "https://www.psiquantum.com/about"
+              },
+              {
+                "text": "PsiQuantum appoints Victor Peng interim CEO (Feb 10, 2026)",
+                "url": "https://www.psiquantum.com/news-import/psiquantum-appoints-victor-peng"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1056,6 +2082,53 @@
               "url": "https://orbit2orbit.io/insights/private-space-companies"
             }
           ],
+          "display_name": "Stoke Space",
+          "ceo": "Andy Lapsa",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Andy Lapsa",
+                "CEO & Co-founder",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Tom Feldman",
+                "CTO & Co-founder",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Jonathan Lund",
+                "COO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Tim Beard",
+                "CFO",
+                "No",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "Stoke Space: our team (Dec 23, 2026)",
+                "url": "https://www.stokespace.com/our-team"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1075,6 +2148,45 @@
               "url": "https://www.agile-robots.com/en/news/detail/physical-ai-leader-agile-robots-raises-500-million-series-f-funding/"
             }
           ],
+          "display_name": "Agile Robots",
+          "ceo": "Dr. Zhaopeng Chen",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Dr. Zhaopeng Chen",
+                "Co-founder & CEO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Peter Meusel",
+                "Co-founder",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "Agile Robots: about us (Dec 23, 2026)",
+                "url": "https://www.agile-robots.com/en/about-us/"
+              },
+              {
+                "text": "Wikipedia: Agile Robots SE (Dec 23, 2026)",
+                "url": "https://en.wikipedia.org/wiki/Agile_Robots_SE"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1094,6 +2206,47 @@
               "url": "https://www.bernamabiz.com/news.php?id=2608546"
             }
           ],
+          "display_name": "Vertex Material",
+          "ceo": "Chris Lai",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Chris Lai",
+                "Co-founder & CEO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Aiden Lee",
+                "Co-founder & Advisor",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Datuk Frankie Tan Chin Teon",
+                "Co-founder & Technical Director",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "The Star: Vertex Material offtake deal (photo caption names co-founders) (Nov 1, 2026)",
+                "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/01/vertex-material-announces-us22bil-copper-composite-offtake-deal-partner-expansion-to-india"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1113,6 +2266,51 @@
               "url": "https://dailyaibrief.com/lists/top-ai-chip-startups-by-valuation"
             }
           ],
+          "display_name": "Tenstorrent",
+          "ceo": "Jim Keller",
+          "founder_led": false,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Jim Keller",
+                "CEO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Keith Witek",
+                "COO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Milos Trajkovic",
+                "Co-founder, CVP Systems Engineering",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "Tenstorrent: about / team (Dec 23, 2026)",
+                "url": "https://tenstorrent.com/about"
+              },
+              {
+                "text": "Eclipse Capital: Tenstorrent founders (Jan 8, 2024)",
+                "url": "https://eclipse.capital/company/tenstorrent/"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1139,6 +2337,61 @@
               "url": "https://www.businesswire.com/news/home/20261208853186/en/Atom-Computing-Raises-%24355-Million-Series-D-at-a-%246-Billion-Post-Money-Valuation-Foll"
             }
           ],
+          "display_name": "Atom Computing",
+          "ceo": "Dr. Ben Bloom",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Dr. Ben Bloom",
+                "Founder & CEO",
+                "Yes",
+                "44"
+              ],
+              [
+                "Jonathan King",
+                "Co-founder",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Kevin Messerle",
+                "CFO",
+                "No",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "Jul 2, 2024: Ben Bloom resumed the CEO role after CEO Rob Hays stepped down.",
+              " · ",
+              "Aug 31, 2026: Kevin Messerle appointed CFO."
+            ],
+            "sources": [
+              {
+                "text": "Atom Computing expands Boulder presence (Ben Bloom, founder and CEO) (Dec 3, 2026)",
+                "url": "https://atom-computing.com/atom-computing-expands-boulder-presence-to-accelerate-the-commercialization-of-utility-scale-quantum-computing/"
+              },
+              {
+                "text": "Wikipedia: Atom Computing (Dec 23, 2026)",
+                "url": "https://en.wikipedia.org/wiki/Atom_Computing"
+              },
+              {
+                "text": "Atom Computing appoints Kevin Messerle CFO (Aug 31, 2026)",
+                "url": "https://atom-computing.com/atom-computing-appoints-kevin-messerle-as-chief-financial-officer/"
+              },
+              {
+                "text": "YesPress: Benjamin Bloom, founder and CEO (Oct 22, 2026)",
+                "url": "https://yespress.io/benjamin-bloom"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1158,6 +2411,59 @@
               "url": "https://techcrunch.com/2026/01/28/redwood-attracts-google-for-its-425m-series-e-as-ai-power-needs-rise/"
             }
           ],
+          "display_name": "Redwood Materials",
+          "ceo": "JB Straubel",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "JB Straubel",
+                "Founder & CEO",
+                "Yes",
+                "51"
+              ],
+              [
+                "Colin Campbell",
+                "CTO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Deepak Ahuja",
+                "CFO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Cal Lankton",
+                "COO",
+                "No",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "May 2026: Deepak Ahuja joined as CFO.",
+              " · ",
+              "Sep 2026: Cal Lankton named COO."
+            ],
+            "sources": [
+              {
+                "text": "Redwood Materials: about / team (Dec 23, 2026)",
+                "url": "https://www.redwoodmaterials.com/about/"
+              },
+              {
+                "text": "Redwood Materials: Cal Lankton named COO (Sep 21, 2026)",
+                "url": "https://www.redwoodmaterials.com/news/cal-lankton-named-chief-operating-officer-at-redwood-materials/"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1177,6 +2483,47 @@
               "url": "https://newmarketpitch.com/blogs/news/advanced-nuclear-top-startups-valuation"
             }
           ],
+          "display_name": "Valar Atomics",
+          "ceo": "Isaiah Taylor",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Isaiah Taylor",
+                "Founder & CEO",
+                "Yes",
+                "32"
+              ],
+              [
+                "Muhammad (Mo) Shahzad",
+                "President",
+                "No",
+                "n/a"
+              ],
+              [
+                "Mark Mitchell",
+                "Chief Nuclear Officer",
+                "No",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "Valar Atomics: mission / team (Dec 23, 2026)",
+                "url": "https://www.valaratomics.com/mission"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1196,6 +2543,45 @@
               "url": "https://dailyaibrief.com/lists/top-ai-chip-startups-by-valuation"
             }
           ],
+          "display_name": "Positron AI",
+          "ceo": "Mitesh Agrawal",
+          "founder_led": false,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Mitesh Agrawal",
+                "CEO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Thomas Sohmers",
+                "Co-founder & Chairman",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "Feb 2025: Mitesh Agrawal (former Lambda COO) appointed CEO; co-founder Thomas Sohmers moved to CTO/chairman."
+            ],
+            "sources": [
+              {
+                "text": "Positron AI: about (Dec 23, 2026)",
+                "url": "https://www.positron.ai/about"
+              },
+              {
+                "text": "Business Wire: Mitesh Agrawal joins Positron as CEO (Feb 3, 2025)",
+                "url": "https://www.businesswire.com/news/home/20250203502454/en/AI-Hardware-Industry-Veteran-Mitesh-Agrawal-Joins-Positron-as-CEOA-Startup-Aiming-to-Challenge-Nvidias-Grip-on-AI-Infrastructure"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1215,6 +2601,51 @@
               "url": "https://stockanalysis.com/stocks/frvo/market-cap/"
             }
           ],
+          "display_name": "Fervo Energy (FRVO)",
+          "ceo": "Tim Latimer",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Tim Latimer",
+                "CEO & Co-founder, Chair",
+                "Yes",
+                "36 (May 2026)"
+              ],
+              [
+                "Dr. Jack Norbeck",
+                "Co-founder & CTO",
+                "Yes",
+                "38 (May 2026)"
+              ],
+              [
+                "David Ulrey",
+                "CFO",
+                "No",
+                "39 (May 2026)"
+              ]
+            ],
+            "changes": [
+              "May 2026: IPO (FRVO)."
+            ],
+            "sources": [
+              {
+                "text": "Fervo Energy management team page (Dec 19, 2026)",
+                "url": "https://ir.fervoenergy.com/corporate-governance/management-team"
+              },
+              {
+                "text": "Fervo Energy IPO prospectus (424B4), May 2026 (May 14, 2026)",
+                "url": "https://www.sec.gov/Archives/edgar/data/1853868/000162828026034849/fervoenergy-424b4.htm"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1238,6 +2669,51 @@
               "url": "https://www.cnbc.com/2026/04/24/nuclear-reactor-company-x-energy-begins-trading-as-ai-drives-interest-in-the-industry.html"
             }
           ],
+          "display_name": "X-energy (XE)",
+          "ceo": "J. Clay Sell",
+          "founder_led": false,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "J. Clay Sell",
+                "CEO & Director",
+                "No",
+                "58 (Apr 2026)"
+              ],
+              [
+                "Dr. Kam Ghaffarian",
+                "Founder & Executive Chairman",
+                "Yes",
+                "67 (Apr 2026)"
+              ],
+              [
+                "Daniel Gross",
+                "EVP & CFO",
+                "No",
+                "55 (Apr 2026)"
+              ]
+            ],
+            "changes": [
+              "Apr 2026: IPO (XE)."
+            ],
+            "sources": [
+              {
+                "text": "X-energy leadership page (Dec 23, 2026)",
+                "url": "https://x-energy.com/leadership"
+              },
+              {
+                "text": "X-energy IPO prospectus (424B4), Apr 2026 (Apr 27, 2026)",
+                "url": "https://www.sec.gov/Archives/edgar/data/2088896/000110465926049515/tm2527015-22_424b4.htm"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1261,6 +2737,55 @@
               "url": "https://www.fobi.com/materials-science/top?sort=valuation"
             }
           ],
+          "display_name": "KoBold Metals",
+          "ceo": "Dr. Kurt House",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Dr. Kurt House",
+                "Co-founder & CEO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Dr. Josh Goldman",
+                "Co-founder & President",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Dr. Daniel Enderton",
+                "COO",
+                "No",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "KoBold Metals team page (Dec 23, 2026)",
+                "url": "https://koboldmetals.com/team/"
+              },
+              {
+                "text": "KoBold Metals: Kurt House bio (Oct 27, 2025)",
+                "url": "https://koboldmetals.com/team/kurt-house/"
+              },
+              {
+                "text": "KoBold Metals about us (founders) (Sep 25, 2025)",
+                "url": "https://koboldmetals.com/about-us/"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1280,6 +2805,40 @@
               "url": "https://stockanalysis.com/stocks/rgti/market-cap/"
             }
           ],
+          "display_name": "Rigetti Computing (RGTI)",
+          "ceo": "Dr. Subodh Kulkarni",
+          "founder_led": false,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Dr. Subodh Kulkarni",
+                "President & CEO",
+                "No",
+                "61 (Apr 2026)"
+              ]
+            ],
+            "changes": [
+              "Dec 2022: Subodh Kulkarni became CEO, succeeding founder Chad Rigetti (just outside the 3-year window)."
+            ],
+            "sources": [
+              {
+                "text": "Rigetti management page (Dec 5, 2026)",
+                "url": "https://investors.rigetti.com/corporate-governance/management/"
+              },
+              {
+                "text": "Rigetti proxy statement (DEF 14A), Apr 2026 (Apr 24, 2026)",
+                "url": "https://www.sec.gov/Archives/edgar/data/1838359/000110465926048555/tm261606-2_def14a.htm"
+              }
+            ],
+            "note": "Other current executive officers were not re-verified for Dec 2026."
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1299,6 +2858,57 @@
               "url": "https://stockanalysis.com/stocks/beta/market-cap/"
             }
           ],
+          "display_name": "BETA Technologies (BETA)",
+          "ceo": "Kyle Clark",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Kyle Clark",
+                "Founder, President & CEO",
+                "Yes",
+                "46 (Apr 2026)"
+              ],
+              [
+                "Herman V. Cueto",
+                "CFO",
+                "No",
+                "51 (Apr 2026)"
+              ],
+              [
+                "Sean Donovan",
+                "COO",
+                "No",
+                "38 (Apr 2026)"
+              ],
+              [
+                "Dr. David Churchill",
+                "CTO",
+                "No",
+                "63 (Apr 2026)"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "BETA Technologies leadership team page (Dec 23, 2026)",
+                "url": "https://investors.beta.team/governance/leadership-team"
+              },
+              {
+                "text": "BETA Technologies proxy statement (DEF 14A), Apr 2026 (Apr 29, 2026)",
+                "url": "https://www.sec.gov/Archives/edgar/data/0001784570/000114036126017861/ny20070564x1_def14a.htm"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1318,6 +2928,57 @@
               "url": "https://stockanalysis.com/stocks/joby/market-cap/"
             }
           ],
+          "display_name": "Joby Aviation (JOBY)",
+          "ceo": "JoeBen Bevirt",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "JoeBen Bevirt",
+                "Founder, CEO & Chief Architect",
+                "Yes",
+                "52 (Apr 2026)"
+              ],
+              [
+                "Rodrigo Brumana",
+                "CFO",
+                "No",
+                "51 (Apr 2026)"
+              ],
+              [
+                "Bonny Simi",
+                "President of Operations",
+                "No",
+                "64 (Apr 2026)"
+              ],
+              [
+                "Eric Allison",
+                "Chief Product Officer",
+                "No",
+                "49 (Apr 2026)"
+              ]
+            ],
+            "changes": [
+              "Jul 3, 2026: Didier Papadopoulos, President of Aircraft OEM, resigned."
+            ],
+            "sources": [
+              {
+                "text": "Joby Aviation proxy statement (DEF 14A), Apr 2026 (Apr 21, 2026)",
+                "url": "https://www.sec.gov/Archives/edgar/data/1819848/0001819848-26-000313/joby-20260421.htm"
+              },
+              {
+                "text": "Joby Aviation 8-K: governance change (Papadopoulos resignation) (Apr 21, 2026)",
+                "url": "https://www.autobound.ai/companies/joby-aviation/8-k/joby-aviations-president-of-aircraft-oem-didier-papadapoulos-7f2440c6"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1337,6 +2998,59 @@
               "url": "https://stockanalysis.com/stocks/achr/market-cap/"
             }
           ],
+          "display_name": "Archer Aviation (ACHR)",
+          "ceo": "Adam Goldstein",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Adam Goldstein",
+                "Founder, CEO & Director",
+                "Yes",
+                "46 (Apr 2026)"
+              ],
+              [
+                "Tom Muniz",
+                "CTO",
+                "No",
+                "41 (Apr 2026)"
+              ],
+              [
+                "Priya Gupta",
+                "CFO (acting CFO since Sep 2024)",
+                "No",
+                "43 (Apr 2026)"
+              ],
+              [
+                "Eric Lentell",
+                "Chief Strategy & Legal Officer",
+                "No",
+                "46 (Apr 2026)"
+              ]
+            ],
+            "changes": [
+              "Sep 2024: Priya Gupta became acting CFO.",
+              " · ",
+              "Dec 2026: Priya Gupta appointed CFO."
+            ],
+            "sources": [
+              {
+                "text": "Archer Aviation proxy statement (DEF 14A), Apr 2026 (Apr 30, 2026)",
+                "url": "https://www.sec.gov/Archives/edgar/data/1824502/0001104659-26-052227/tm268999-5_def14a.htm"
+              },
+              {
+                "text": "Archer Aviation 8-K Item 5.02 (Priya Gupta appointed CFO) (Dec 2, 2026)",
+                "url": "https://newsfilter.io/articles/archer-aviation-inc-8-k-item-5-02-b858e77d526252e09caf2fa6657fd16f"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1360,6 +3074,45 @@
               "url": "https://cusp.ai/blog/launching-our-ai-materials-foundry-and-450-million-series-b/"
             }
           ],
+          "display_name": "CuspAI",
+          "ceo": "Dr. Chad Edwards",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Dr. Chad Edwards",
+                "Co-founder & CEO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Prof. Max Welling",
+                "Co-founder & Chief Scientist/CTO",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "Lightspeed: CuspAI (Jul 22, 2026)",
+                "url": "https://lsvp.com/company/cuspai/"
+              },
+              {
+                "text": "Equilar: CuspAI top executives (Dec 23, 2026)",
+                "url": "https://people.equilar.com/bio/org/cuspai/14822490"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1379,6 +3132,53 @@
               "url": "https://businessden.com/boom-supersonic-raising-300m-at-a-1-5b-valuation/"
             }
           ],
+          "display_name": "Boom Supersonic",
+          "ceo": "Blake Scholl",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Blake Scholl",
+                "Founder & CEO",
+                "Yes",
+                "45*"
+              ],
+              [
+                "Aaron Taffet",
+                "Head of Finance",
+                "No",
+                "n/a"
+              ],
+              [
+                "Erin Young",
+                "Head of Engineering",
+                "No",
+                "n/a"
+              ],
+              [
+                "Nick Sheryka",
+                "Chief Engineer",
+                "No",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "Boom Supersonic company page: management team (Dec 23, 2026)",
+                "url": "https://boomsupersonic.com/company"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1398,6 +3198,59 @@
               "url": "https://stockanalysis.com/quote/cse/HG/market-cap/"
             }
           ],
+          "display_name": "HydroGraph Clean Power (HGRAF)",
+          "ceo": "Kjirstin Breure",
+          "founder_led": false,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Kjirstin Breure",
+                "President & CEO, Chair",
+                "No",
+                "n/a"
+              ],
+              [
+                "Rob McMaster",
+                "COO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Matt Anderson",
+                "CFO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Dr. Suhao Li",
+                "CTO",
+                "No",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "Nov 2024: Kjirstin Breure confirmed as CEO.",
+              " · ",
+              "2026: Matt Anderson moved to VP Finance in Feb 2026 and became interim CFO on May 4, 2026 (per Equilar); company leadership page lists him as CFO."
+            ],
+            "sources": [
+              {
+                "text": "HydroGraph leadership team page (Dec 23, 2026)",
+                "url": "https://hydrograph.com/leadership/"
+              },
+              {
+                "text": "HydroGraph confirms Kjirstin Breure as CEO (Nov 14, 2024)",
+                "url": "https://www.nasdaq.com/press-release/hydrograph-confirms-appointment-kjirstin-breure-chief-executive-officer-2024-11-14"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1417,6 +3270,57 @@
               "url": "https://stockanalysis.com/quote/tsx/GRA/"
             }
           ],
+          "display_name": "NanoXplore (GRA)",
+          "ceo": "Rocco Marinaccio",
+          "founder_led": false,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Rocco Marinaccio",
+                "President & CEO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Constantino Malatesta",
+                "CFO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Nima Moghimian",
+                "CTO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Ilia Chliapnikov",
+                "COO",
+                "No",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "Dec 2025: Founder Soroush Nazarpour stepped down as CEO at the AGM; COO Rocco Marinaccio succeeded him. Nazarpour stayed on as vice chairman."
+            ],
+            "sources": [
+              {
+                "text": "NanoXplore leadership page (Jul 21, 2026)",
+                "url": "https://nanoxplore.ca/company/our-leadership/"
+              },
+              {
+                "text": "NanoXplore announces CEO transition (Sep 16, 2025)",
+                "url": "https://nanoxplore.ca/nanoxplore-announces-ceo-transition/"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1436,6 +3340,41 @@
               "url": "https://stockanalysis.com/quote/tsxv/GMG/market-cap/"
             }
           ],
+          "display_name": "Graphene Manufacturing Group (GMG)",
+          "ceo": "Craig Nicol",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Craig Nicol",
+                "Founder, Managing Director & CEO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Joshua George",
+                "Chief Financial & Commercial Officer",
+                "No",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "GMG board & executive team page (Jun 23, 2026)",
+                "url": "https://graphenemg.com/about-gmg/board-executive-team/"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1455,6 +3394,47 @@
               "url": "https://stockanalysis.com/quote/tsxv/SWAN/market-cap/"
             }
           ],
+          "display_name": "Black Swan Graphene (SWAN)",
+          "ceo": "Simon Marcotte",
+          "founder_led": false,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Simon Marcotte",
+                "President & CEO, Director",
+                "No",
+                "n/a"
+              ],
+              [
+                "Michael Edwards",
+                "COO, Director",
+                "No",
+                "n/a"
+              ],
+              [
+                "Greg Duras",
+                "CFO",
+                "No",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "Aug 2022: Simon Marcotte appointed CEO (outside the 3-year window)."
+            ],
+            "sources": [
+              {
+                "text": "Black Swan Graphene team page (Nov 10, 2026)",
+                "url": "https://blackswangraphene.com/team/"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1474,6 +3454,42 @@
               "url": "https://www.gurufocus.com/term/mktcap/LSE:DCTA"
             }
           ],
+          "display_name": "Directa Plus (DCTA)",
+          "ceo": "Giulio Cesareo",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Giulio Cesareo",
+                "Founder & CEO (company in administration since Apr 27, 2026)",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "Jun 2025: Cesareo announced intention to step back as CEO by the 2026 AGM; CEO succession process started.",
+              " · ",
+              "Apr 27, 2026: Directa Plus plc entered administration; shares suspended."
+            ],
+            "sources": [
+              {
+                "text": "Directa Plus RNS: appointment of administrators (Apr 27, 2026)",
+                "url": "https://www.proactiveinvestors.com/companies/14573/Directa-Plus-PLC/rns/1864259"
+              },
+              {
+                "text": "AJ Bell: Directa Plus CEO & founder Giulio Cesareo to leave role (Jun 3, 2025)",
+                "url": "https://www.ajbell.co.uk/news/articles/directa-plus-ceo-founder-giulio-cesareo-leave-role-loss-widens"
+              }
+            ],
+            "note": "Company entered administration on Apr 27, 2026; Cesareo was still named CEO in that announcement."
+          },
           "badge": "★ DARPA"
         }
       ]
@@ -1507,13 +3523,13 @@
           "highlight": true
         },
         {
-          "label": "AeroVironment",
+          "label": "AeroVironment (AVAV)",
           "value": 7.06,
           "display": "$7.06B",
           "highlight": true
         },
         {
-          "label": "Firefly Aerospace",
+          "label": "Firefly Aerospace (FLY)",
           "value": 3.51,
           "display": "$3.51B",
           "highlight": true
@@ -1531,13 +3547,13 @@
           "highlight": true
         },
         {
-          "label": "Redwire",
+          "label": "Redwire (RDW)",
           "value": 1.59,
           "display": "$1.59B",
           "highlight": true
         },
         {
-          "label": "Xanadu",
+          "label": "Xanadu (XNDU)",
           "value": 1.11,
           "display": "$1.11B",
           "highlight": true
@@ -1571,6 +3587,53 @@
               "url": "https://www.prnewswire.com/news-releases/saronic-closes-1-75b-series-d-at-9-25b-valuation-to-accelerate-a-new-era-of-maritime-autonomy-302729238.html"
             }
           ],
+          "display_name": "Saronic Technologies",
+          "ceo": "Dino Mavrookas",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Dino Mavrookas",
+                "Co-founder & CEO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Rob Lehman",
+                "Co-founder & CCO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Vibhav Altekar",
+                "Co-founder & CTO",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Doug Lambert",
+                "Co-founder & COO",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "Saronic team page (Dec 23, 2026)",
+                "url": "https://www.saronic.com/team"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1591,6 +3654,57 @@
               "url": "https://spacenews.com/darpa-picks-14-companies-for-lunar-architecture-study/"
             }
           ],
+          "display_name": "Sierra Space",
+          "ceo": "Dan Jablonsky",
+          "founder_led": false,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Dan Jablonsky",
+                "CEO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Fatih Ozmen",
+                "Co-founder & Board Chair",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Amish Patel",
+                "COO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Daniel Gittsovich",
+                "CFO",
+                "No",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "Mar 2, 2026: Dan Jablonsky became CEO; co-founder Fatih Ozmen, interim CEO, continued as board chair."
+            ],
+            "sources": [
+              {
+                "text": "Sierra Space leadership page (Dec 23, 2026)",
+                "url": "https://www.sierraspace.com/leadership/"
+              },
+              {
+                "text": "Sierra Space appoints Dan Jablonsky CEO (Feb 26, 2026)",
+                "url": "https://www.sierraspace.com/press-releases/sierra-space-appoints-dan-jablonsky-as-chief-executive-officer/"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1611,6 +3725,45 @@
               "url": "https://www.darpa.mil/news/2023/ancillary-vtol-x-plane"
             }
           ],
+          "display_name": "AeroVironment (AVAV)",
+          "ceo": "Wahid Nawabi",
+          "founder_led": false,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Wahid Nawabi",
+                "Chairman, President & CEO",
+                "No",
+                "57 (Aug 2026)"
+              ],
+              [
+                "Sean T. Woodward",
+                "EVP & CFO",
+                "No",
+                "44 (Aug 2026)"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "AeroVironment management team page (Dec 5, 2026)",
+                "url": "https://investor.avinc.com/corporate-governance/management"
+              },
+              {
+                "text": "AeroVironment proxy statement (DEF 14A), Aug 2026 (Aug 14, 2026)",
+                "url": "https://www.sec.gov/Archives/edgar/data/1368622/0001104659-26-096689/tm264166-4_def14a.htm"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1635,6 +3788,65 @@
               "url": "https://stockanalysis.com/stocks/fly/market-cap/"
             }
           ],
+          "display_name": "Firefly Aerospace (FLY)",
+          "ceo": "Jason Kim",
+          "founder_led": false,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Jason Kim",
+                "CEO & Director",
+                "No",
+                "49 (Apr 2026)"
+              ],
+              [
+                "Darren Ma",
+                "CFO",
+                "No",
+                "46 (Mar 2026)"
+              ],
+              [
+                "Ramon Sanchez",
+                "COO",
+                "No",
+                "56 (Mar 2026)"
+              ],
+              [
+                "Shea Ferring",
+                "CTO",
+                "No",
+                "53 (Mar 2026)"
+              ]
+            ],
+            "changes": [
+              "Oct 1, 2024: Jason Kim became CEO."
+            ],
+            "sources": [
+              {
+                "text": "Firefly Aerospace management team page (Dec 23, 2026)",
+                "url": "https://investors.fireflyspace.com/governance/management"
+              },
+              {
+                "text": "Firefly Aerospace proxy statement (DEF 14A), Apr 2026 (Apr 17, 2026)",
+                "url": "https://www.sec.gov/Archives/edgar/data/1860160/0001193125-26-161474/fly-20260417.htm"
+              },
+              {
+                "text": "Firefly Aerospace annual report (10-K), Mar 2026 (Mar 20, 2026)",
+                "url": "https://www.sec.gov/Archives/edgar/data/1860160/0001193125-26-116309/fly-20251231.htm"
+              },
+              {
+                "text": "SpaceNews: Firefly names Jason Kim CEO (Aug 29, 2024)",
+                "url": "https://spacenews.com/firefly-aerospace-names-space-industry-veteran-jason-kim-as-new-ceo/"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1655,6 +3867,40 @@
               "url": "https://www.iconbuild.com/newsroom/darpa-selects-icon-for-luna-10-lunar-architecture-study"
             }
           ],
+          "display_name": "ICON",
+          "ceo": "Jason Ballard",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Jason Ballard",
+                "Co-founder & CEO",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "ICON raises $200M Series D (GlobeNewswire) (Oct 13, 2026)",
+                "url": "https://www.globenewswire.com/news-release/2026/10/13/3379672/0/en/icon-raises-200m-series-d-to-transform-how-the-world-builds.html"
+              },
+              {
+                "text": "ICON launches ICON Prime (Jason Ballard, co-founder and CEO) (Jun 27, 2026)",
+                "url": "https://www.iconbuild.com/newsroom/icon-launches-icon-prime-a-dedicated-government-division-focused-on-military-intelligence-and-space-applications-to-accelerate-robotic-construction-for-national-security"
+              }
+            ],
+            "note": "Other ICON executives not verified from a current primary source."
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1679,6 +3925,45 @@
               "url": "https://orbit2orbit.io/insights/private-space-companies"
             }
           ],
+          "display_name": "Varda Space Industries",
+          "ceo": "Will Bruey",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Will Bruey",
+                "Co-founder & CEO",
+                "Yes",
+                "38*"
+              ],
+              [
+                "Delian Asparouhov",
+                "Co-founder & President",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "Wikipedia: Varda Space Industries (Dec 23, 2026)",
+                "url": "https://en.wikipedia.org/wiki/Varda_Space_Industries"
+              },
+              {
+                "text": "Contrary Research: Varda founding story (Jan 22, 2026)",
+                "url": "https://research.contrary.com/company/varda"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1699,6 +3984,58 @@
               "url": "https://rdw.com/newsroom/redwire-selected-for-darpa-luna-10-study-investigating-future-commercial-lunar-infrastructure/"
             }
           ],
+          "display_name": "Redwire (RDW)",
+          "ceo": "Peter Cannito",
+          "founder_led": false,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Peter Cannito",
+                "Chairman, CEO & President",
+                "No",
+                "53 (Mar 2026)"
+              ],
+              [
+                "Michael Gold",
+                "President, Space",
+                "No",
+                "52 (Mar 2026)"
+              ],
+              [
+                "Steve Adlich",
+                "President, Defense Tech",
+                "No",
+                "63 (Mar 2026)"
+              ],
+              [
+                "Chris Edmunds",
+                "CFO",
+                "No",
+                "42 (Mar 2026)"
+              ]
+            ],
+            "changes": [
+              "Feb 12, 2026: Mike Gold named President, Space and Steve Adlich President, Defense Tech."
+            ],
+            "sources": [
+              {
+                "text": "Redwire proxy statement (DEF 14A), Apr 2026 (Apr 10, 2026)",
+                "url": "https://www.sec.gov/Archives/edgar/data/1819810/0001819810-26-000050/rdw-20260410.htm"
+              },
+              {
+                "text": "Redwire announces board changes and new segment presidents (Mar 18, 2026)",
+                "url": "https://www.theglobeandmail.com/investing/markets/stocks/RDW/pressreleases/292969/redwire-announces-board-changes-and-new-segment-presidents/"
+              }
+            ],
+            "note": "Redwire was formed in 2020 by AE Industrial Partners; Cannito was installed as CEO, not a founder."
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1723,6 +4060,51 @@
               "url": "https://quantummarketcap.com/compare"
             }
           ],
+          "display_name": "Xanadu (XNDU)",
+          "ceo": "Christian Weedbrook",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Christian Weedbrook",
+                "Founder, CEO & Chair",
+                "Yes",
+                "49 (Apr 2026)"
+              ],
+              [
+                "Steve Manko",
+                "CFO (since Dec 11, 2026)",
+                "No",
+                "n/a"
+              ],
+              [
+                "Rafal Janik",
+                "COO",
+                "No",
+                "42 (Apr 2026)"
+              ]
+            ],
+            "changes": [
+              "Dec 11, 2026: Steve Manko appointed CFO, succeeding Michael Trzupek."
+            ],
+            "sources": [
+              {
+                "text": "Xanadu annual report (20-F), Apr 2026 (Apr 9, 2026)",
+                "url": "https://www.sec.gov/Archives/edgar/data/2097163/0001213900-26-042080/ea0285152-20f_xanadu.htm"
+              },
+              {
+                "text": "Xanadu 6-K: Steve Manko appointed CFO (Dec 14, 2026)",
+                "url": "https://www.stocktitan.net/sec-filings/XNDU/6-k-xanadu-quantum-technologies-ltd-current-report-foreign-issuer-e5844d6d1507.html"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1743,6 +4125,41 @@
               "url": "https://gitai.tech/2023/12/06/gitai-usa-inc-triumphs-in-securing-darpa-luna-10-project-with-innovative-lunar-robotics-solution/"
             }
           ],
+          "display_name": "GITAI",
+          "ceo": "Sho Nakanose",
+          "founder_led": true,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Sho Nakanose",
+                "Founder, CEO & Board Director",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Toyotaka Kozuki",
+                "CTO & Board Director",
+                "n/a",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "None found in the last 2–3 years."
+            ],
+            "sources": [
+              {
+                "text": "GITAI about page (Dec 23, 2026)",
+                "url": "https://gitai.tech/about/"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         },
         {
@@ -1763,6 +4180,57 @@
               "url": "https://www.darpa.mil/research/programs/quantum-benchmarking-initiative/stage-b-selection"
             }
           ],
+          "display_name": "QuEra Computing",
+          "ceo": "Andy Ory",
+          "founder_led": false,
+          "management": {
+            "as_of": "Dec 23, 2026",
+            "columns": [
+              "Name",
+              "Role",
+              "Founder",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Andy Ory",
+                "CEO",
+                "No",
+                "n/a"
+              ],
+              [
+                "Dr. Takuya Kitagawa",
+                "President",
+                "No",
+                "n/a"
+              ],
+              [
+                "Dr. Nathan Gemelke",
+                "Co-founder, Chief Technology Strategist",
+                "Yes",
+                "n/a"
+              ],
+              [
+                "Dr. Mikhail Lukin",
+                "Co-founder & Chief Scientist",
+                "Yes",
+                "n/a"
+              ]
+            ],
+            "changes": [
+              "Jul 15, 2024: Co-founder CEO Alex Keesling stepped down; board member Andy Ory became acting CEO (later CEO)."
+            ],
+            "sources": [
+              {
+                "text": "QuEra about / leadership page (Dec 11, 2026)",
+                "url": "https://www.quera.com/about"
+              },
+              {
+                "text": "QuEra announces leadership transition (Jul 15, 2024)",
+                "url": "https://www.quera.com/press-releases/quera-announces-leadership-transition-as-ceo-alex-keesling-to-focus-on-high-volume-production-and-technology-enhancements"
+              }
+            ]
+          },
           "badge": "★ DARPA"
         }
       ]

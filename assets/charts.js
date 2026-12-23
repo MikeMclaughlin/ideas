@@ -332,12 +332,20 @@
       var d = el("details", { class: "co-card" + (c.highlight ? " co-hi" : "") });
       var sm = el("summary", { class: "co-summary" });
       var top = el("div", { class: "co-top" });
-      top.appendChild(el("span", { class: "co-name", text: c.name }));
-      if (c.highlight) top.appendChild(el("span", { class: "co-badge", text: c.badge || b.badge_label || "★" }));
+      top.appendChild(el("span", { class: "co-name", text: c.display_name || c.name }));
+      if (c.highlight || c.founder_led) {
+        var badges = el("span", { class: "co-badges" });
+        if (c.highlight) badges.appendChild(el("span", { class: "co-badge", text: c.badge || b.badge_label || "★" }));
+        if (c.founder_led) badges.appendChild(el("span", { class: "co-badge co-badge-founder", text: "Founder-led" }));
+        top.appendChild(badges);
+      }
       sm.appendChild(top);
       sm.appendChild(el("div", { class: "co-value", text: c.value }));
+      if (c.ceo) sm.appendChild(el("div", { class: "co-ceo", text: "CEO: " + c.ceo }));
       var meta = el("div", { class: "co-meta" });
-      if (c.tag) meta.appendChild(el("span", { class: "co-tag" + (c.tag === "Private" ? " co-private" : ""), text: c.tag }));
+      // Public tickers are shown in the card title (display_name); don't repeat them as a tag.
+      var tagInTitle = c.display_name && c.tag && c.tag !== "Private" && c.display_name.indexOf("(" + c.tag + ")") >= 0;
+      if (c.tag && !tagInTitle) meta.appendChild(el("span", { class: "co-tag" + (c.tag === "Private" ? " co-private" : ""), text: c.tag }));
       if (c.group) meta.appendChild(el("span", { class: "co-group", text: c.group }));
       sm.appendChild(meta);
       sm.appendChild(el("span", { class: "co-more", "aria-hidden": "true", text: "Details" }));
@@ -355,6 +363,7 @@
         var p = richPara(null, line);
         if (p) body.appendChild(p);
       });
+      if (c.management) body.appendChild(managementBlock(c.management));
       if (c.sources && c.sources.length) {
         var sp = el("p", { class: "cc-line" });
         sp.appendChild(el("span", { class: "cc-key", text: "Sources: " }));
@@ -368,6 +377,41 @@
       grid.appendChild(d);
     });
     return grid;
+  }
+
+  function srcLine(label, list) {
+    var sp = el("p", { class: "cc-line cc-sources" });
+    sp.appendChild(el("span", { class: "cc-key", text: label + ": " }));
+    list.forEach(function (src, i) {
+      if (i) sp.appendChild(document.createTextNode(" · "));
+      I.appendRich(sp, src);
+    });
+    return sp;
+  }
+
+  function managementBlock(m) {
+    var wrap = el("div", { class: "co-mgmt" });
+    wrap.appendChild(el("div", { class: "co-mgmt-title", text: "Management" + (m.as_of ? " (as of " + m.as_of + ")" : "") }));
+    var tw = el("div", { class: "table-wrap co-mgmt-table" });
+    var t = el("table");
+    var thead = el("thead"), hr = el("tr");
+    (m.columns || []).forEach(function (col) { hr.appendChild(el("th", { scope: "col", text: col })); });
+    thead.appendChild(hr); t.appendChild(thead);
+    var tb = el("tbody");
+    (m.rows || []).forEach(function (row) {
+      var tr = el("tr");
+      row.forEach(function (cell) { var td = el("td"); I.appendRich(td, cell); tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); tw.appendChild(t);
+    wrap.appendChild(tw);
+    var ch = richPara("Leadership changes", m.changes);
+    if (ch) wrap.appendChild(ch);
+    if (m.note) wrap.appendChild(richPara("Note", m.note));
+    if (m.sources && m.sources.length) wrap.appendChild(srcLine("Management sources", m.sources));
+    var star = (m.rows || []).some(function (r) { return r.some(function (c) { return typeof c === "string" && c.indexOf("*") === c.length - 1 && c.length > 1; }); });
+    if (star) wrap.appendChild(el("p", { class: "cc-line co-mgmt-foot", text: "* Age from a sourced birth year (the person turns this age during 2026). Other ages are as stated in the dated filing." }));
+    return wrap;
   }
 
   /* ---------- Collapsible group of blocks ---------- */
