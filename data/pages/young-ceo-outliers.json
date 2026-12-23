@@ -1,0 +1,1984 @@
+{
+  "slug": "young-ceo-outliers",
+  "title": "Young CEO Outliers & Their Backers",
+  "summary": "Mapping CEO age against company valuation across 53 frontier-tech firms—and scoring six public 'enabler signals' that flag outsized early backers, government ties, and rapid valuation jumps.",
+  "prompt": "how would you know if there is a pattern among founders/ceos that shows a young individual that runs a company way bigger than average for someone of that age. can you detect if a bigger, more silent partner has enabled them to reach this point?",
+  "version": "v1.0",
+  "updated_at": "2026-12-23T09:23:11-05:00",
+  "sections": [
+    {
+      "type": "note",
+      "text": [
+        "Signals, not proof: This page flags public patterns—early capital before revenue, mega-fund or government ties, founder networks, registry changes, and rapid insider-led valuation jumps—across the 53 frontier-tech companies in the ",
+        {
+          "text": "Frontier Tech Tracker",
+          "url": "https://mikemclaughlin.github.io/ideas/page.html?slug=frontier-tech-tracker"
+        },
+        ". Private ownership is opaque; high scores warrant deeper diligence, not conclusions of hidden control. Data as of Dec 23, 2026."
+      ]
+    },
+    {
+      "type": "kpis",
+      "items": [
+        {
+          "value": "40/53",
+          "label": "CEOs with sourced age",
+          "note": "13 remain n/a (no guessing)"
+        },
+        {
+          "value": "3 / 7",
+          "label": "Under 35 / Under 40",
+          "note": "Etched (24), Valar (27), Skild (33) <35"
+        },
+        {
+          "value": "24",
+          "label": "Youngest CEO",
+          "note": "Gavin Uberti · Etched ($21B)"
+        },
+        {
+          "value": "47 vs 45.0",
+          "label": "Median age vs baseline",
+          "note": "Azoulay et al. top 0.1% mean: 45.0"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "CEO age vs. company valuation"
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        "Baseline: Using U.S. Census administrative data on growth-oriented startups, ",
+        {
+          "text": "Azoulay, Jones, Kim & Miranda (NBER w24489 / AER: Insights 2020)",
+          "url": "https://www.nber.org/papers/w24489"
+        },
+        " found that 'successful entrepreneurs are middle-aged, not young'—the mean founder age for the 1 in 1,000 fastest-growing new ventures is 45.0 (shaded 42–45 band below). Orange dots mark CEOs under 40."
+      ]
+    },
+    {
+      "type": "scatter_plot",
+      "title": "CEO age vs. company valuation (39 companies with sourced age & value)",
+      "subtitle": "Log scale on valuation ($M to $T). Hover any dot for exact figures. QuEra (age 59, value n/a) and 13 companies with unknown CEO age are excluded.",
+      "x_label": "CEO age in 2026 (years)",
+      "y_label": "Valuation (USD, log scale)",
+      "y_scale": "log",
+      "x_min": 20,
+      "x_max": 75,
+      "band": {
+        "x_start": 42,
+        "x_end": 45,
+        "label": "Typical successful founder (42–45)"
+      },
+      "highlight_label": "Under 40 (7 CEOs)",
+      "base_label": "Age 40+ (32 CEOs)",
+      "points": [
+        {
+          "label": "Etched (Gavin Uberti, 24)",
+          "short_label": "Etched (24)",
+          "x": 24,
+          "y": 21,
+          "display": "$21B",
+          "highlight": true,
+          "show_label": true,
+          "label_pos": "right"
+        },
+        {
+          "label": "Valar Atomics (Isaiah Taylor, 27)",
+          "short_label": "Valar (27)",
+          "x": 27,
+          "y": 6,
+          "display": "$6.0B",
+          "highlight": true,
+          "show_label": true,
+          "label_pos": "right"
+        },
+        {
+          "label": "Skild AI (Deepak Pathak, 33)",
+          "short_label": "Skild AI (33)",
+          "x": 33,
+          "y": 14,
+          "display": ">$14B",
+          "highlight": true,
+          "show_label": true,
+          "label_pos": "left"
+        },
+        {
+          "label": "CuspAI (Dr. Chad Edwards, 35)",
+          "short_label": "CuspAI (35)",
+          "x": 35,
+          "y": 2.6,
+          "display": "$2.6B",
+          "highlight": true,
+          "show_label": true,
+          "label_pos": "left"
+        },
+        {
+          "label": "Unitree Robotics (Wang Xingxing, 36)",
+          "short_label": "Unitree (36)",
+          "x": 36,
+          "y": 43.4,
+          "display": "~$43.4B",
+          "highlight": true,
+          "show_label": true,
+          "label_pos": "top"
+        },
+        {
+          "label": "Fervo Energy (Tim Latimer, 36)",
+          "short_label": "Fervo (36)",
+          "x": 36,
+          "y": 4.94,
+          "display": "$4.94B",
+          "highlight": true,
+          "show_label": true,
+          "label_pos": "bottom"
+        },
+        {
+          "label": "Varda Space Industries (Will Bruey, 38)",
+          "short_label": "Varda (38)",
+          "x": 38,
+          "y": 1.6,
+          "display": "$1.6B",
+          "highlight": true,
+          "show_label": true,
+          "label_pos": "bottom"
+        },
+        {
+          "label": "Figure AI (Brett Adcock, 40)",
+          "short_label": "Figure AI (40)",
+          "x": 40,
+          "y": 39,
+          "display": "$39B",
+          "highlight": false,
+          "show_label": true,
+          "label_pos": "top"
+        },
+        {
+          "label": "Anduril Industries (Brian Schimpf, 42)",
+          "short_label": "Anduril (42)",
+          "x": 42,
+          "y": 90,
+          "display": "~$90B",
+          "highlight": false,
+          "show_label": true,
+          "label_pos": "tr"
+        },
+        {
+          "label": "SpaceX (Elon Musk, 55)",
+          "short_label": "SpaceX",
+          "x": 55,
+          "y": 2040,
+          "display": "$2.04T",
+          "highlight": false,
+          "show_label": true,
+          "label_pos": "left"
+        },
+        {
+          "label": "Blue Origin (Dave Limp, 60)",
+          "short_label": "Blue Origin",
+          "x": 60,
+          "y": 140,
+          "display": ">$140B",
+          "highlight": false,
+          "show_label": true,
+          "label_pos": "left"
+        },
+        {
+          "label": "Rocket Lab (Sir Peter Beck, 48)",
+          "short_label": "Rocket Lab",
+          "x": 48,
+          "y": 35.54,
+          "display": "$35.54B",
+          "highlight": false,
+          "show_label": true,
+          "label_pos": "tr"
+        },
+        {
+          "label": "Cerebras Systems (Andrew Feldman, 56)",
+          "short_label": "Cerebras",
+          "x": 56,
+          "y": 31.08,
+          "display": "$31.08B",
+          "highlight": false,
+          "show_label": true,
+          "label_pos": "right"
+        },
+        {
+          "label": "Shield AI (Gary Steele, 63)",
+          "short_label": "Shield AI",
+          "x": 63,
+          "y": 28.8,
+          "display": "$28.8B",
+          "highlight": false,
+          "show_label": true,
+          "label_pos": "right"
+        },
+        {
+          "label": "DJI (Frank Wang (Wang Tao), 46)",
+          "x": 46,
+          "y": 22,
+          "display": "~$22B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "Helsing (Torsten Reil, 53)",
+          "x": 53,
+          "y": 18,
+          "display": "$18B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "Quantinuum (Dr. Rajeeb (Raj) Hazra, 61)",
+          "x": 61,
+          "y": 16.74,
+          "display": "$16.74B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "IonQ (Niccolo de Masi, 45)",
+          "x": 45,
+          "y": 15.2,
+          "display": "$15.20B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "AST SpaceMobile (Abel Avellan, 55)",
+          "x": 55,
+          "y": 11.75,
+          "display": "$11.75B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "Quantum Systems (Florian Seibel, 46)",
+          "x": 46,
+          "y": 11,
+          "display": "$11B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "PsiQuantum (Victor Peng, 66)",
+          "short_label": "PsiQuantum",
+          "x": 66,
+          "y": 10.5,
+          "display": "$10.5B",
+          "highlight": false,
+          "show_label": true,
+          "label_pos": "left"
+        },
+        {
+          "label": "Stoke Space (Andy Lapsa, 44)",
+          "x": 44,
+          "y": 10,
+          "display": "$10B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "Saronic Technologies (Dino Mavrookas, 46)",
+          "x": 46,
+          "y": 9.25,
+          "display": "$9.25B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "Agile Robots (Dr. Zhaopeng Chen, 42)",
+          "x": 42,
+          "y": 8.5,
+          "display": "$8.5B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "AeroVironment (Wahid Nawabi, 57)",
+          "x": 57,
+          "y": 7.06,
+          "display": "$7.06B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "Tenstorrent (Jim Keller, 67)",
+          "short_label": "Tenstorrent",
+          "x": 67,
+          "y": 6.2,
+          "display": "$6.2B",
+          "highlight": false,
+          "show_label": true,
+          "label_pos": "left"
+        },
+        {
+          "label": "Atom Computing (Dr. Ben Bloom, 44)",
+          "x": 44,
+          "y": 6,
+          "display": "$6B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "Redwood Materials (JB Straubel, 51)",
+          "x": 51,
+          "y": 6,
+          "display": ">$6B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "X-energy (J. Clay Sell, 58)",
+          "x": 58,
+          "y": 4,
+          "display": "$4.00B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "Rigetti Computing (Dr. Subodh Kulkarni, 61)",
+          "x": 61,
+          "y": 3.9,
+          "display": "$3.90B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "BETA Technologies (Kyle Clark, 46)",
+          "x": 46,
+          "y": 3.69,
+          "display": "$3.69B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "Joby Aviation (JoeBen Bevirt, 52)",
+          "x": 52,
+          "y": 3.63,
+          "display": "$3.63B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "Firefly Aerospace (Jason Kim, 49)",
+          "x": 49,
+          "y": 3.51,
+          "display": "$3.51B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "Archer Aviation (Adam Goldstein, 46)",
+          "x": 46,
+          "y": 2.71,
+          "display": "$2.71B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "ICON (Jason Ballard, 45)",
+          "x": 45,
+          "y": 2,
+          "display": "~$2B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "Redwire (Peter Cannito, 53)",
+          "x": 53,
+          "y": 1.59,
+          "display": "$1.59B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "Boom Supersonic (Blake Scholl, 45)",
+          "x": 45,
+          "y": 1.5,
+          "display": "$1.5B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "Xanadu (Christian Weedbrook, 49)",
+          "x": 49,
+          "y": 1.11,
+          "display": "$1.11B",
+          "highlight": false,
+          "show_label": false
+        },
+        {
+          "label": "Directa Plus (Giulio Cesareo, 71)",
+          "short_label": "Directa Plus (71)",
+          "x": 71,
+          "y": 0.009,
+          "display": "≈US$9M",
+          "highlight": false,
+          "show_label": true,
+          "label_pos": "left"
+        }
+      ],
+      "footnote": "Sources: SEC filings, UK Companies House, MIT Technology Review Innovators Under 35, Forbes, Fortune, GeekWire, Deseret News, and company announcements (as of Dec 23, 2026)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Enabler signal scores (0–12)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Scoring method: Six signals—(a) outsized money before results, (b) mega-fund/billionaire/gov board seats, (c) DARPA/In-Q-Tel/DOE/DoD ties, (d) prior network linked to backers, (e) ownership/disclosure oddities, and (f) ≥3x valuation jumps within 2 years—each scored 0 (none found), 1 (moderate), or 2 (strong documented evidence), summed to 12. Top 20 companies (score ≥ 6) shown below."
+    },
+    {
+      "type": "bar_chart",
+      "title": "Highest enabler-signal scores across the 53 frontier-tech companies",
+      "subtitle": "Orange bars are CEOs under 40. Scores reflect documented public signals only, not proof of hidden backing.",
+      "highlight_label": "CEO under 40",
+      "base_label": "CEO 40+ or age n/a",
+      "items": [
+        {
+          "label": "Anduril Industries",
+          "value": 11,
+          "display": "11/12 · age 42",
+          "highlight": false
+        },
+        {
+          "label": "Castelion",
+          "value": 11,
+          "display": "11/12",
+          "highlight": false
+        },
+        {
+          "label": "Stoke Space",
+          "value": 11,
+          "display": "11/12 · age 44",
+          "highlight": false
+        },
+        {
+          "label": "Saronic Technologies",
+          "value": 11,
+          "display": "11/12 · age 46",
+          "highlight": false
+        },
+        {
+          "label": "Valar Atomics",
+          "value": 11,
+          "display": "11/12 · age 27",
+          "highlight": true
+        },
+        {
+          "label": "CuspAI",
+          "value": 11,
+          "display": "11/12 · age 35",
+          "highlight": true
+        },
+        {
+          "label": "Shield AI",
+          "value": 10,
+          "display": "10/12 · age 63",
+          "highlight": false
+        },
+        {
+          "label": "Etched",
+          "value": 10,
+          "display": "10/12 · age 24",
+          "highlight": true
+        },
+        {
+          "label": "Helsing",
+          "value": 10,
+          "display": "10/12 · age 53",
+          "highlight": false
+        },
+        {
+          "label": "Helion Energy",
+          "value": 10,
+          "display": "10/12",
+          "highlight": false
+        },
+        {
+          "label": "Blue Origin",
+          "value": 9,
+          "display": "9/12 · age 60",
+          "highlight": false
+        },
+        {
+          "label": "Figure AI",
+          "value": 9,
+          "display": "9/12 · age 40",
+          "highlight": false
+        },
+        {
+          "label": "Physical Intelligence",
+          "value": 9,
+          "display": "9/12",
+          "highlight": false
+        },
+        {
+          "label": "Skild AI",
+          "value": 9,
+          "display": "9/12 · age 33",
+          "highlight": true
+        },
+        {
+          "label": "Quantum Systems",
+          "value": 9,
+          "display": "9/12 · age 46",
+          "highlight": false
+        },
+        {
+          "label": "SambaNova",
+          "value": 9,
+          "display": "9/12",
+          "highlight": false
+        },
+        {
+          "label": "PsiQuantum",
+          "value": 9,
+          "display": "9/12 · age 66",
+          "highlight": false
+        },
+        {
+          "label": "KoBold Metals",
+          "value": 9,
+          "display": "9/12",
+          "highlight": false
+        },
+        {
+          "label": "Varda Space Industries",
+          "value": 9,
+          "display": "9/12 · age 38",
+          "highlight": true
+        },
+        {
+          "label": "Unitree Robotics",
+          "value": 8,
+          "display": "8/12 · age 36",
+          "highlight": true
+        }
+      ],
+      "footnote": "Full 53-company breakdown (a-b-c-d-e-f subscores) is in the collapsible table at the bottom."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Young outliers & high-signal profiles"
+    },
+    {
+      "type": "paragraph",
+      "text": "All 7 CEOs under 40, plus 3 high-signal reference cases: Brett Adcock (Figure AI, age 40, hit $2.6B at 37–38), Brian Schimpf (Anduril, age 42, co-founded with 24-year-old Palmer Luckey), and Physical Intelligence (CEO age n/a, $3.5B raised with zero disclosed revenue). Click any card for per-signal evidence and sources."
+    },
+    {
+      "type": "card_grid",
+      "badge_label": "Outlier",
+      "cards": [
+        {
+          "name": "Etched",
+          "display_name": "Etched",
+          "value": "$21B",
+          "tag": "Private",
+          "group": "AI Chips",
+          "highlight": true,
+          "badge": "Score 10/12",
+          "ceo": "Gavin Uberti (Age 24)",
+          "founder_led": true,
+          "signals": [
+            "Pre-rev $1.2B+",
+            "Thiel / Jane St.",
+            "3 unannounced rds",
+            "4.2x in 8 mo"
+          ],
+          "status": "Private (founded 2022 by Harvard dropouts)",
+          "as_of": "Dec 21, 2026",
+          "value_detail": "$21B · Founded 2022 (CEO age at founding: ~20) · First $1B+: Dec 2025 ($5B) (CEO age: ~23)",
+          "details": [
+            [
+              "(a) Outsized money before results [2/2]: Raised ~$1.9B across 8 rounds since 2023—including a $120M Series A (Jun 2024) pre-silicon and $1.2B+ before its first customer delivery in Aug 2026. Primary Venture Partners invested in every round (",
+              {
+                "text": "Revenue Memo, Dec 21, 2026",
+                "url": "https://www.revenuememo.com/p/etched-funding"
+              },
+              ")."
+            ],
+            [
+              "(b) Board / mega-backers [2/2]: Backed by Peter Thiel (Series A & B), Jane Street (lead on $700M Aug 2026 round AND first customer), Sequoia, a16z, Kleiner Perkins, Tiger Global, Blackstone (",
+              {
+                "text": "GlobeNewswire, Aug 18, 2026",
+                "url": "https://www.globenewswire.com/news-release/2026/08/18/3347095/0/en/etched-raises-700m-at-a-21b-valuation-and-completes-first-customer-delivery-to-jane-street.html"
+              },
+              ")."
+            ],
+            [
+              "(c) Government / defense ties [0/2]: No public DARPA, In-Q-Tel, or defense contract found."
+            ],
+            [
+              "(d) Prior network [2/2]: Harvard math dropouts (Uberti, Chris Zhu, Robert Wachen); Uberti previously built Apache TVM kernels at OctoML; early conviction from Primary VC and Peter Thiel (",
+              {
+                "text": "MIT TR Innovators Under 35, 2025",
+                "url": "https://www.innovatorsunder35.com/the-list/gavin-uberti/"
+              },
+              ")."
+            ],
+            [
+              "(e) Ownership / disclosure oddities [2/2]: Three unannounced funding rounds totaling ~$300M before Dec 2025 were never individually disclosed; first customer (Jane Street) also led the $700M round at $21B (",
+              {
+                "text": "Revenue Memo, Dec 21, 2026",
+                "url": "https://www.revenuememo.com/p/etched-funding"
+              },
+              ")."
+            ],
+            [
+              "(f) Fast insider-led valuation jump [2/2]: Valuation more than quadrupled (4.2x) in 8 months—from $5B (Dec 2025) to $10.3B (Jul 2026) to $21B (Aug 2026)—with Jane Street, Sequoia, and a16z repeating across rounds."
+            ]
+          ],
+          "sources": [
+            {
+              "text": "MIT TR Under 35 (2025)",
+              "url": "https://www.innovatorsunder35.com/the-list/gavin-uberti/"
+            },
+            {
+              "text": "Revenue Memo (Dec 2026)",
+              "url": "https://www.revenuememo.com/p/etched-funding"
+            },
+            {
+              "text": "GlobeNewswire (Aug 2026)",
+              "url": "https://www.globenewswire.com/news-release/2026/08/18/3347095/0/en/etched-raises-700m-at-a-21b-valuation-and-completes-first-customer-delivery-to-jane-street.html"
+            }
+          ]
+        },
+        {
+          "name": "Valar Atomics",
+          "display_name": "Valar Atomics",
+          "value": "$6.0B",
+          "tag": "Private",
+          "group": "Energy",
+          "highlight": true,
+          "badge": "Score 11/12",
+          "ceo": "Isaiah Taylor (Age 27)",
+          "founder_led": true,
+          "signals": [
+            "Pre-commercial $1.6B",
+            "Sequoia board",
+            "DOE EO 14301",
+            "23x in 9 mo"
+          ],
+          "status": "Private (founded 2023; high school dropout at 16)",
+          "as_of": "Dec 23, 2026",
+          "value_detail": "$6.0B · Founded 2023 (CEO age at founding: 24) · First $1B+: Mar 2026 ($2B) (CEO age: 27)",
+          "details": [
+            [
+              "Age correction note: Earlier tracker notes listed 1994 (32); multiple 2025–2026 profiles confirm Isaiah P. Taylor was born in 1999 and is 27 (",
+              {
+                "text": "Deseret News, Mar 17, 2026",
+                "url": "https://www.deseret.com/business/2026/03/17/isaiah-taylor-who-founded-valar-atomics-is-bringing-nuclear-power-online/"
+              },
+              "; ",
+              {
+                "text": "Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Isaiah_P._Taylor"
+              },
+              ")."
+            ],
+            [
+              "(a) Outsized money before results [2/2]: Raised $1.6B across 5 rounds plus a $200M credit facility before commercial power generation—including $130M Series A (Nov 2025), $450M ext. (Mar 2026), and $1B Series B (Aug 2026) (",
+              {
+                "text": "Valar Atomics, Aug 4, 2026",
+                "url": "https://valaratomics.com/docs/Announcing-our-1B-Series-B-Led-By-Sequoia"
+              },
+              ")."
+            ],
+            [
+              "(b) Board / mega-backers [2/2]: Sequoia partner Shaun Maguire joined the board in Aug 2026; backed by Snowpoint Ventures (Doug Philippone, ex-Palantir defense lead), Riot Ventures, Valor Equity Partners, Point72, HOF Capital, and a $200M credit facility led by Erebor Bank & J.P. Morgan."
+            ],
+            [
+              "(c) Government / defense ties [2/2]: Selected by the U.S. Department of Energy under Executive Order 14301 to achieve criticality by July 4, 2026; secured DOE clearance for unrestricted reactor operations (",
+              {
+                "text": "Valar Atomics / X, 2026",
+                "url": "https://x.com/isaiah_p_taylor/status/1955284896793903597"
+              },
+              ")."
+            ],
+            [
+              "(d) Prior network [2/2]: Dense overlap with the El Segundo / Palantir / Founders Fund / Erebor defense-tech ecosystem (Snowpoint, Riot, Balerion, Shaun Maguire, Erebor Bank)."
+            ],
+            [
+              "(e) Ownership / disclosure oddities [1/2]: Private cap table with rapid insider extensions and multi-fund SPVs; no public SEC Form D anomaly confirmed."
+            ],
+            [
+              "(f) Fast insider-led valuation jump [2/2]: Valuation surged 23x in 9 months—from $260M (Nov 2025) to $2B (Mar 2026, +668%) to $6B (Aug 2026, +200%)—with Riot, Snowpoint, and Dream repeating (",
+              {
+                "text": "StockAnalysis, Dec 23, 2026",
+                "url": "https://stockanalysis.com/private/valar-atomics/valuation/"
+              },
+              ")."
+            ]
+          ],
+          "sources": [
+            {
+              "text": "Deseret News (Mar 2026)",
+              "url": "https://www.deseret.com/business/2026/03/17/isaiah-taylor-who-founded-valar-atomics-is-bringing-nuclear-power-online/"
+            },
+            {
+              "text": "Valar Series B (Aug 2026)",
+              "url": "https://valaratomics.com/docs/Announcing-our-1B-Series-B-Led-By-Sequoia"
+            },
+            {
+              "text": "StockAnalysis (Dec 2026)",
+              "url": "https://stockanalysis.com/private/valar-atomics/valuation/"
+            }
+          ]
+        },
+        {
+          "name": "Skild AI",
+          "display_name": "Skild AI",
+          "value": ">$14B",
+          "tag": "Private",
+          "group": "Robotics",
+          "highlight": true,
+          "badge": "Score 9/12",
+          "ceo": "Deepak Pathak (Age 33)",
+          "founder_led": true,
+          "signals": [
+            "$2B+ pre-scale",
+            "SoftBank 3/4 rds",
+            "Bezos / Nvidia",
+            "9.3x in 18 mo"
+          ],
+          "status": "Private (founded 2023 by CMU professors)",
+          "as_of": "Oct 2, 2026",
+          "value_detail": ">$14B · Founded 2023 (CEO age at founding: ~30) · First $1B+: Jul 2024 ($1.5B) (CEO age: 31)",
+          "details": [
+            [
+              "(a) Outsized money before results [2/2]: Raised >$2B across 4 rounds since 2023 (including ~$1.4B Series C in Jan 2026) and only began selling its robot-brain software in late 2025. SoftBank led or co-led 3 of 4 rounds (",
+              {
+                "text": "Revenue Memo, Oct 2, 2026",
+                "url": "https://www.revenuememo.com/p/skild-ai-funding"
+              },
+              ")."
+            ],
+            [
+              "(b) Board / mega-backers [2/2]: SoftBank, Jeff Bezos (Bezos Expeditions), Nvidia, Lightspeed, Sequoia, Coatue (",
+              {
+                "text": "Reuters, Dec 8, 2025",
+                "url": "https://www.reuters.com/business/media-telecom/softbank-nvidia-looking-invest-skild-ai-14-billion-valuation-sources-say-2025-12-08/"
+              },
+              ")."
+            ],
+            [
+              "(c) Government / defense ties [0/2]: No public DARPA, In-Q-Tel, or defense contract found."
+            ],
+            [
+              "(d) Prior network [2/2]: Co-founders Deepak Pathak (IIT Kanpur, UC Berkeley PhD, Meta AI, CMU) and Abhinav Gupta (CMU Robotics Institute, ex-Meta AI lead) came straight from elite AI labs wired into Lightspeed and SoftBank (",
+              {
+                "text": "MIT TR, Aug 2024",
+                "url": "https://www.technologyreview.com/innovator/deepak-pathak/"
+              },
+              ")."
+            ],
+            [
+              "(e) Ownership / disclosure oddities [1/2]: Private cap table with concentrated SoftBank repeat-lead control; no shell-entity filing found."
+            ],
+            [
+              "(f) Fast insider-led valuation jump [2/2]: Valuation rose >9x in 18 months—from $1.5B Series A (Jul 2024) to >$14B Series C (Jan 2026)—with SoftBank repeating as lead."
+            ]
+          ],
+          "sources": [
+            {
+              "text": "MIT TR (Aug 2024)",
+              "url": "https://www.technologyreview.com/innovator/deepak-pathak/"
+            },
+            {
+              "text": "Revenue Memo (Oct 2026)",
+              "url": "https://www.revenuememo.com/p/skild-ai-funding"
+            },
+            {
+              "text": "Reuters (Dec 2025)",
+              "url": "https://www.reuters.com/business/media-telecom/softbank-nvidia-looking-invest-skild-ai-14-billion-valuation-sources-say-2025-12-08/"
+            }
+          ]
+        },
+        {
+          "name": "CuspAI",
+          "display_name": "CuspAI",
+          "value": "$2.6B",
+          "tag": "Private",
+          "group": "Materials",
+          "highlight": true,
+          "badge": "Score 11/12",
+          "ceo": "Dr. Chad Edwards (Age 35)",
+          "founder_led": true,
+          "signals": [
+            "UK Sovereign AI",
+            "Bezos backed",
+            "CH PSC ceased",
+            "Hinton network"
+          ],
+          "status": "Private (Cambridge UK; founded Mar 2024)",
+          "as_of": "Jul 20, 2026",
+          "value_detail": "$2.6B · Founded 2024 (CEO age at founding: 33) · First $1B+: Jul 2026 ($2.6B) (CEO age: 35)",
+          "details": [
+            [
+              "(a) Outsized money before results [2/2]: Raised $30M seed (Jun 2024) and $450M (£330M) in Jul 2026 at $2.6B (£2B) just 2 years after founding, while building early AI materials discovery software (",
+              {
+                "text": "The Guardian, Jul 20, 2026",
+                "url": "https://www.theguardian.com/technology/2026/jul/20/jeff-bezos-uk-government-invest-in-2bn-british-startup-cuspai"
+              },
+              ")."
+            ],
+            [
+              "(b) Board / mega-backers [2/2]: Backed by Jeff Bezos, the UK government's sovereign AI fund, and Menlo Park VC directors—Companies House records Joshua David Coyne (Sand Hill Road) appointed director Jul 19, 2026 (",
+              {
+                "text": "UK Companies House 15549537",
+                "url": "https://find-and-update.company-information.service.gov.uk/company/15549537/officers"
+              },
+              ")."
+            ],
+            [
+              "(c) Government / defense ties [2/2]: Direct equity investment from the UK government's sovereign AI fund (",
+              {
+                "text": "Reuters, Jul 20, 2026",
+                "url": "https://www.reuters.com/business/uk-government-bezos-back-cuspais-450-million-round-startup-seeks-discover-new-2026-07-20/"
+              },
+              ")."
+            ],
+            [
+              "(d) Prior network [2/2]: Co-founded with Max Welling (ex-Microsoft Research / Qualcomm) with Nobel laureate Geoffrey Hinton advising; launched 48-partner AI Materials Foundry with Nvidia."
+            ],
+            [
+              "(e) Ownership / disclosure oddities [2/2]: UK Companies House PSC register shows founder Alyn Chad Edwards ceased to be a Person with Significant Control on Aug 4, 2025, replaced by an active statement of 'no registrable person' (no single >25% holder) (",
+              {
+                "text": "UK Companies House PSC",
+                "url": "https://find-and-update.company-information.service.gov.uk/company/15549537/persons-with-significant-control"
+              },
+              ")."
+            ],
+            [
+              "(f) Fast insider-led valuation jump [1/2]: Reached $2.6B within 28 months of incorporation (Mar 2024 → Jul 2026)."
+            ]
+          ],
+          "sources": [
+            {
+              "text": "UK Companies House",
+              "url": "https://find-and-update.company-information.service.gov.uk/company/15549537/persons-with-significant-control"
+            },
+            {
+              "text": "The Guardian (Jul 2026)",
+              "url": "https://www.theguardian.com/technology/2026/jul/20/jeff-bezos-uk-government-invest-in-2bn-british-startup-cuspai"
+            },
+            {
+              "text": "Reuters (Jul 2026)",
+              "url": "https://www.reuters.com/business/uk-government-bezos-back-cuspais-450-million-round-startup-seeks-discover-new-2026-07-20/"
+            }
+          ]
+        },
+        {
+          "name": "Unitree Robotics",
+          "display_name": "Unitree Robotics (STAR)",
+          "value": "~$43.4B",
+          "tag": "STAR",
+          "group": "Robotics",
+          "highlight": true,
+          "badge": "Score 8/12",
+          "ceo": "Wang Xingxing (Age 36)",
+          "founder_led": true,
+          "signals": [
+            "Meituan / Tencent",
+            "Alibaba / ByteDance",
+            "33x in 14 mo"
+          ],
+          "status": "Public (Shanghai STAR Market IPO Aug 19, 2026)",
+          "as_of": "Aug 27, 2026",
+          "value_detail": "~$43.4B · Founded 2016 (CEO age at founding: 26) · First $1B+: Jun 2025 ($1.3B) (CEO age: 35)",
+          "details": [
+            [
+              "(a) Outsized money before results [1/2]: Bootstrapped early hardware for years; large strategic capital arrived once quadrupeds and humanoids scaled."
+            ],
+            [
+              "(b) Board / mega-backers [2/2]: Backed by Meituan (Wang Xing—largest external shareholder), Tencent, Alibaba, ByteDance, China Mobile, and Liang Wenfeng (DeepSeek) (",
+              {
+                "text": "36Kr, Aug 2026",
+                "url": "https://eu.36kr.com/en/p/3943635088374915"
+              },
+              ")."
+            ],
+            [
+              "(c) Government / defense ties [1/2]: Backed by state-affiliated China Mobile and prominent Chinese national-champion robotics policy support."
+            ],
+            [
+              "(d) Prior network [1/2]: Former DJI engineer; early angel backing from Chinese robotics/tech ecosystem."
+            ],
+            [
+              "(e) Ownership / disclosure oddities [1/2]: Wang retained ~1/3 pre-IPO via direct stake and employee incentive vehicles (",
+              {
+                "text": "Forbes, Aug 27, 2026",
+                "url": "https://www.forbes.com/sites/edithyeung/2026/08/27/the-biggest-winners-from-unitrees-50-billion-ipo/"
+              },
+              "); public STAR Market disclosures now apply."
+            ],
+            [
+              "(f) Fast insider-led valuation jump [2/2]: Jumped from ~$1.3B unicorn round (Jun 2025) to ~$9B IPO pricing to ~$43–50B post-IPO market cap in 14 months (",
+              {
+                "text": "SCMP, Jun 20, 2025",
+                "url": "https://www.scmp.com/tech/big-tech/article/3315225/unitree-robotics-reaches-unicorn-status-bytedance-alibaba-tencent-funding"
+              },
+              ")."
+            ]
+          ],
+          "sources": [
+            {
+              "text": "SCMP (Jun 2025)",
+              "url": "https://www.scmp.com/tech/big-tech/article/3315225/unitree-robotics-reaches-unicorn-status-bytedance-alibaba-tencent-funding"
+            },
+            {
+              "text": "36Kr (Aug 2026)",
+              "url": "https://eu.36kr.com/en/p/3943635088374915"
+            },
+            {
+              "text": "Forbes (Aug 2026)",
+              "url": "https://www.forbes.com/sites/edithyeung/2026/08/27/the-biggest-winners-from-unitrees-50-billion-ipo/"
+            }
+          ]
+        },
+        {
+          "name": "Fervo Energy",
+          "display_name": "Fervo Energy (FRVO)",
+          "value": "$4.94B",
+          "tag": "FRVO",
+          "group": "Energy",
+          "highlight": true,
+          "badge": "Score 8/12",
+          "ceo": "Tim Latimer (Age 36)",
+          "founder_led": true,
+          "signals": [
+            "$4.8B DOE loan",
+            "Gates BEV",
+            "Stanford / ARPA-E"
+          ],
+          "status": "Public (FRVO; IPO May 2026)",
+          "as_of": "Dec 16, 2026",
+          "value_detail": "$4.94B · Founded 2017 (CEO age at founding: ~27) · First $1B+: May 2026 (~$2.2B IPO) (CEO age: 36)",
+          "details": [
+            [
+              "(a) Outsized money before results [1/2]: Raised $462M Series E and >$1B total capital for capital-intensive geothermal plants before full utility-scale buildout."
+            ],
+            [
+              "(b) Board / mega-backers [2/2]: Backed from early stages by Bill Gates's Breakthrough Energy Ventures (BEV), DCVC, Capricorn, and Devon Energy (",
+              {
+                "text": "ImpactAlpha, 2026",
+                "url": "https://impactalpha.com/fervos-recipe-for-a-successful-ipo-includes-a-dash-of-government-funding-and-a-scoop-of-catalytic-capital/"
+              },
+              ")."
+            ],
+            [
+              "(c) Government / defense ties [2/2]: Secured a record $4.8B conditional DOE loan commitment in Dec 2026 plus early ARPA-E / DOE catalytic grants (",
+              {
+                "text": "Reuters, Dec 16, 2026",
+                "url": "https://www.reuters.com/business/energy/fervo-energy-gets-conditional-commitment-up-48-billion-loan-doe-2026-12-16/"
+              },
+              ")."
+            ],
+            [
+              "(d) Prior network [2/2]: Stanford MBA / MS + Cyclotron Road (Lawrence Berkeley National Lab) fellowship directly connected Latimer to DOE and Breakthrough Energy."
+            ],
+            [
+              "(e) Ownership / disclosure oddities [0/2]: Public company (FRVO) with standard SEC filings."
+            ],
+            [
+              "(f) Fast insider-led valuation jump [1/2]: Public market cap more than doubled from ~$2.2B May 2026 IPO to $4.94B by Dec 2026."
+            ]
+          ],
+          "sources": [
+            {
+              "text": "Reuters (Dec 2026)",
+              "url": "https://www.reuters.com/business/energy/fervo-energy-gets-conditional-commitment-up-48-billion-loan-doe-2026-12-16/"
+            },
+            {
+              "text": "Dealroom (Dec 2026)",
+              "url": "https://dealroom.co/news/182531-fervo-lands-4-8b-doe-loan-commitment-a-record-for-geothermal/"
+            }
+          ]
+        },
+        {
+          "name": "Varda Space Industries",
+          "display_name": "Varda Space Industries",
+          "value": "$1.6B",
+          "tag": "Private",
+          "group": "DARPA Extra / Space",
+          "highlight": true,
+          "badge": "Score 9/12",
+          "ceo": "Will Bruey (Age 38)",
+          "founder_led": true,
+          "signals": [
+            "FF co-founder",
+            "★ DARPA / AFRL",
+            "Ex-SpaceX"
+          ],
+          "status": "Private (founded Jan 2021)",
+          "as_of": "Sep 30, 2026",
+          "value_detail": "$1.6B · Founded 2021 (CEO age at founding: 32–33) · First $1B+: Sep 2026 ($1.6B) (CEO age: 38)",
+          "details": [
+            [
+              "(a) Outsized money before results [1/2]: Raised $51M in 2020–2021 before first orbital flight, scaling to $250M Series D at $1.6B in Sep 2026 (",
+              {
+                "text": "Reuters, Sep 30, 2026",
+                "url": "https://www.reuters.com/legal/transactional/varda-raises-250-million-16-billion-valuation-scale-orbital-drug-manufacturing-2026-09-30/"
+              },
+              ")."
+            ],
+            [
+              "(b) Board / mega-backers [2/2]: Co-founded directly with Delian Asparouhov, a partner at Peter Thiel's Founders Fund, who serves as President; backed by Founders Fund and Khosla Ventures (",
+              {
+                "text": "Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Varda_Space_Industries"
+              },
+              ")."
+            ],
+            [
+              "(c) Government / defense ties [2/2]: DARPA-backed plus Air Force Research Laboratory (AFRL) hypersonic reentry testbed contracts."
+            ],
+            [
+              "(d) Prior network [2/2]: Bruey was a SpaceX avionics/dragon engineer paired directly with Founders Fund partner Asparouhov; early launch & bus partnerships with SpaceX and Rocket Lab."
+            ],
+            [
+              "(e) Ownership / disclosure oddities [1/2]: Standard private VC structure with dual founder/VC-partner governance."
+            ],
+            [
+              "(f) Fast insider-led valuation jump [1/2]: Reached $1.6B unicorn valuation in Sep 2026 with repeat Founders Fund / Khosla participation."
+            ]
+          ],
+          "sources": [
+            {
+              "text": "Reuters (Sep 2026)",
+              "url": "https://www.reuters.com/legal/transactional/varda-raises-250-million-16-billion-valuation-scale-orbital-drug-manufacturing-2026-09-30/"
+            },
+            {
+              "text": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Varda_Space_Industries"
+            }
+          ]
+        },
+        {
+          "name": "Figure AI",
+          "display_name": "Figure AI",
+          "value": "$39B",
+          "tag": "Private",
+          "group": "Robotics",
+          "highlight": false,
+          "badge": "Score 9/12",
+          "ceo": "Brett Adcock (Age 40)",
+          "founder_led": true,
+          "signals": [
+            "$1.85B / 0 pub rev",
+            "Parkway repeat",
+            "Bezos / Nvidia",
+            "15x in 19 mo"
+          ],
+          "status": "Private (founded 2022; hit $2.6B at age 37–38)",
+          "as_of": "Dec 21, 2026",
+          "value_detail": "$39B · Founded 2022 (CEO age at founding: 36) · First $1B+: Feb 2024 ($2.6B) (CEO age: 37–38)",
+          "details": [
+            [
+              "(a) Outsized money before results [2/2]: Raised >$1.85B and has still never published a revenue figure. Parkway VC led both the $70M Series A (2023) and the $1B+ Series C (2025) (",
+              {
+                "text": "Revenue Memo, Dec 21, 2026",
+                "url": "https://www.revenuememo.com/p/figure-ai-funding"
+              },
+              "; ",
+              {
+                "text": "Parkway VC",
+                "url": "https://www.parkway.vc/portfolio/figure"
+              },
+              ")."
+            ],
+            [
+              "(b) Board / mega-backers [2/2]: Backed by Jeff Bezos, Nvidia, OpenAI, Microsoft, Intel Capital, and Parkway VC."
+            ],
+            [
+              "(c) Government / defense ties [0/2]: No public DARPA, In-Q-Tel, or defense contract found."
+            ],
+            [
+              "(d) Prior network [2/2]: Serial founder (Vettery sold for $110M, Archer Aviation SPAC); leveraged prior Archer/SPAC investor network to raise $70M Series A on slides + prototype."
+            ],
+            [
+              "(e) Ownership / disclosure oddities [1/2]: Executive team beyond CEO is largely undisclosed; Adcock holds majority-scale stake (~$23B paper net worth, ",
+              {
+                "text": "Forbes, Oct 5, 2026",
+                "url": "https://www.forbes.com/sites/annatong/2026/10/05/brett-adcock-sold-investors-a-humanoid-future-now-he-has-to-build-it/"
+              },
+              ")."
+            ],
+            [
+              "(f) Fast insider-led valuation jump [2/2]: Valuation rose 15-fold in 19 months—from $2.6B Series B (Feb 2024) to $39B Series C (Sep 2025)—led by existing Series A lead Parkway VC."
+            ]
+          ],
+          "sources": [
+            {
+              "text": "Revenue Memo (Dec 2026)",
+              "url": "https://www.revenuememo.com/p/figure-ai-funding"
+            },
+            {
+              "text": "Parkway VC",
+              "url": "https://www.parkway.vc/portfolio/figure"
+            },
+            {
+              "text": "Forbes (Oct 2026)",
+              "url": "https://www.forbes.com/sites/annatong/2026/10/05/brett-adcock-sold-investors-a-humanoid-future-now-he-has-to-build-it/"
+            }
+          ]
+        },
+        {
+          "name": "Anduril Industries",
+          "display_name": "Anduril Industries",
+          "value": "~$90B",
+          "tag": "Private",
+          "group": "Drones & Defense",
+          "highlight": false,
+          "badge": "Score 11/12",
+          "ceo": "Brian Schimpf (Age 42)",
+          "founder_led": true,
+          "signals": [
+            "Thiel / FF origin",
+            "Palantir mafia",
+            "★ DARPA / DoD",
+            "3x in 16 mo"
+          ],
+          "status": "Private (co-founded 2017 with 24-yr-old Palmer Luckey)",
+          "as_of": "Dec 12, 2026",
+          "value_detail": "~$90B · Founded 2017 (CEO age at founding: 33 (Luckey 24)) · First $1B+: Sep 2019 ($1B) (CEO age: 35)",
+          "details": [
+            [
+              "Why included: CEO Brian Schimpf is 42 (founded at 33; hit $1B at 35), and co-founder Palmer Luckey was 24 at founding—making Anduril the textbook case of a mega-backer-seeded defense giant."
+            ],
+            [
+              "(a) Outsized money before results [2/2]: Seeded by Founders Fund in 2017; raised billions across 9 rounds with Founders Fund repeatedly leading, including $30.5B Jun 2025 round (",
+              {
+                "text": "CNBC, Jun 5, 2025",
+                "url": "https://www.cnbc.com/2025/06/05/anduril-valuation-founders-fund.html"
+              },
+              ")."
+            ],
+            [
+              "(b) Board / mega-backers [2/2]: Literally originated from an assignment by Peter Thiel to Founders Fund partner Trae Stephens (ex-Palantir), who co-founded Anduril and serves as Executive Chairman."
+            ],
+            [
+              "(c) Government / defense ties [2/2]: DARPA-backed, major Pentagon/USSOCOM/USAF CCA programs of record."
+            ],
+            [
+              "(d) Prior network [2/2]: Core team (Schimpf, Trae Stephens, Matt Grimm) came directly from Palantir (co-founded by Peter Thiel) plus Palmer Luckey (Oculus/Facebook)."
+            ],
+            [
+              "(e) Ownership / disclosure oddities [1/2]: Private cap table with $1.3B staff tender at ~$90B in Oct 2026; no IPO filing."
+            ],
+            [
+              "(f) Fast insider-led valuation jump [2/2]: Jumped ~3x in 16 months—from $30.5B (Jun 2025, led by Founders Fund) to ~$90B (Oct 2026 tender)."
+            ]
+          ],
+          "sources": [
+            {
+              "text": "CNBC (Jun 2025)",
+              "url": "https://www.cnbc.com/2025/06/05/anduril-valuation-founders-fund.html"
+            },
+            {
+              "text": "LeadWave Bio (Dec 2026)",
+              "url": "https://getleadwave.io/dossier/anduril-ceo"
+            }
+          ]
+        },
+        {
+          "name": "Physical Intelligence",
+          "display_name": "Physical Intelligence",
+          "value": "$20.6B",
+          "tag": "Private",
+          "group": "Robotics",
+          "highlight": false,
+          "badge": "Score 9/12",
+          "ceo": "Karol Hausman (Age n/a)",
+          "founder_led": true,
+          "signals": [
+            "$3.5B / 0 product",
+            "Thrive 4/5 rds",
+            "Bezos / OpenAI",
+            "8.6x in 25 mo"
+          ],
+          "status": "Private (founded 2024; age unverified—excluded from scatter)",
+          "as_of": "Dec 21, 2026",
+          "value_detail": "$20.6B · Founded 2024 (CEO age at founding: n/a) · First $1B+: Nov 2024 ($2.4B) (CEO age: n/a)",
+          "details": [
+            [
+              "Age note: Credible primary sources confirm Karol Hausman's Stanford/Google DeepMind pedigree (",
+              {
+                "text": "Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Karol_Hausman"
+              },
+              ") but do not publish his birth year, so he is listed as n/a and omitted from the age scatter plot."
+            ],
+            [
+              "(a) Outsized money before results [2/2]: Sells no product and books no disclosed revenue, yet raised >$3.5B across 5 rounds since 2024; Thrive Capital backed each of the first 4 rounds (",
+              {
+                "text": "Revenue Memo, Dec 21, 2026",
+                "url": "https://www.revenuememo.com/p/physical-intelligence-funding"
+              },
+              ")."
+            ],
+            [
+              "(b) Board / mega-backers [2/2]: Backed by Jeff Bezos, OpenAI, Thrive Capital, Lux Capital, Avenir, Sequoia, and co-founded by investor Lachy Groom."
+            ],
+            [
+              "(c) Government / defense ties [0/2]: No public DARPA, In-Q-Tel, or defense contract found."
+            ],
+            [
+              "(d) Prior network [2/2]: Co-founders from Google DeepMind, Stanford, UC Berkeley (Hausman, Sergey Levine, Chelsea Finn) plus Stripe/VC insider Lachy Groom."
+            ],
+            [
+              "(e) Ownership / disclosure oddities [1/2]: Private cap table with 5 rounds in under 3 years and no disclosed revenue."
+            ],
+            [
+              "(f) Fast insider-led valuation jump [2/2]: Jumped ~8.6x in 25 months—from $2.4B (Nov 2024) to $5.6B (Nov 2025) to $20.6B (Dec 2026, ",
+              {
+                "text": "Forbes, Dec 16, 2026",
+                "url": "https://www.forbes.com/sites/annatong/2026/12/16/robot-startup-physical-intelligence-raises-15-billion-at-206-billion-valuation/"
+              },
+              ")."
+            ]
+          ],
+          "sources": [
+            {
+              "text": "Revenue Memo (Dec 2026)",
+              "url": "https://www.revenuememo.com/p/physical-intelligence-funding"
+            },
+            {
+              "text": "Forbes (Dec 2026)",
+              "url": "https://www.forbes.com/sites/annatong/2026/12/16/robot-startup-physical-intelligence-raises-15-billion-at-206-billion-valuation/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Full dataset & methodology"
+    },
+    {
+      "type": "details",
+      "summary": "All 53 companies: ages, founding/unicorn milestones & enabler subscores (a-b-c-d-e-f)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Subscore key (a-b-c-d-e-f, each 0–2): a = pre-revenue capital / repeat lead; b = mega-fund/billionaire/gov board; c = DARPA / In-Q-Tel / DOE / DoD ties; d = prior network linked to backers; e = ownership / disclosure oddities; f = rapid insider-led valuation jump."
+        },
+        {
+          "type": "table",
+          "caption": "All 53 frontier-tech companies sorted by CEO age",
+          "columns": [
+            "Company",
+            "CEO",
+            "Age (2026)",
+            "Founder",
+            "Founded",
+            "Age at founding",
+            "First $1B+",
+            "Valuation",
+            "Score",
+            "a-b-c-d-e-f"
+          ],
+          "rows": [
+            [
+              "Etched",
+              "Gavin Uberti",
+              "~24 (23 in 2025 MIT TR)",
+              "Yes",
+              "2022",
+              "~20",
+              "Dec 2025 ($5B)",
+              "$21B",
+              "10/12",
+              "2-2-0-2-2-2"
+            ],
+            [
+              "Valar Atomics",
+              "Isaiah Taylor",
+              "27 (born 1999; Mar 2026)",
+              "Yes",
+              "2023",
+              "24",
+              "Mar 2026 ($2B)",
+              "$6.0B",
+              "11/12",
+              "2-2-2-2-1-2"
+            ],
+            [
+              "Skild AI",
+              "Deepak Pathak",
+              "~33 (31 in Aug 2024 MIT TR)",
+              "Yes",
+              "2023",
+              "~30",
+              "Jul 2024 ($1.5B)",
+              ">$14B",
+              "9/12",
+              "2-2-0-2-1-2"
+            ],
+            [
+              "CuspAI",
+              "Dr. Chad Edwards",
+              "35 (born Jan 1991, UK CH)",
+              "Yes",
+              "2024",
+              "33",
+              "Jul 2026 ($2.6B)",
+              "$2.6B",
+              "11/12",
+              "2-2-2-2-2-1"
+            ],
+            [
+              "Unitree Robotics (STAR)",
+              "Wang Xingxing",
+              "36 (born 1990)",
+              "Yes",
+              "2016",
+              "26",
+              "Jun 2025 ($1.3B)",
+              "~$43.4B",
+              "8/12",
+              "1-2-1-1-1-2"
+            ],
+            [
+              "Fervo Energy (FRVO)",
+              "Tim Latimer",
+              "36 (SEC filing, 2026)",
+              "Yes",
+              "2017",
+              "~27",
+              "May 2026 (~$2.2B IPO)",
+              "$4.94B",
+              "8/12",
+              "1-2-2-2-0-1"
+            ],
+            [
+              "Varda Space Industries",
+              "Will Bruey",
+              "37–38 (born 1988)",
+              "Yes",
+              "2021",
+              "32–33",
+              "Sep 2026 ($1.6B)",
+              "$1.6B",
+              "9/12",
+              "1-2-2-2-1-1"
+            ],
+            [
+              "Figure AI",
+              "Brett Adcock",
+              "40 (born 1986)",
+              "Yes",
+              "2022",
+              "36",
+              "Feb 2024 ($2.6B)",
+              "$39B",
+              "9/12",
+              "2-2-0-2-1-2"
+            ],
+            [
+              "Anduril Industries",
+              "Brian Schimpf",
+              "42 (Dec 2026)",
+              "Yes",
+              "2017",
+              "33 (Luckey 24)",
+              "Sep 2019 ($1B)",
+              "~$90B",
+              "11/12",
+              "2-2-2-2-1-2"
+            ],
+            [
+              "Agile Robots",
+              "Dr. Zhaopeng Chen",
+              "42 (DE CompanyHouse)",
+              "Yes",
+              "2018",
+              "~34",
+              "Sep 2021 ($1B)",
+              "$8.5B",
+              "6/12",
+              "1-2-0-1-1-1"
+            ],
+            [
+              "Stoke Space",
+              "Andy Lapsa",
+              "~44 (42 Nov 2024)",
+              "Yes",
+              "2020",
+              "~38",
+              "2025/2026",
+              "$10B",
+              "11/12",
+              "2-2-2-2-1-2"
+            ],
+            [
+              "Atom Computing",
+              "Dr. Ben Bloom",
+              "44 (born 1982)",
+              "Yes",
+              "2018",
+              "36",
+              "2025/2026",
+              "$6B",
+              "8/12",
+              "1-2-2-1-1-1"
+            ],
+            [
+              "IonQ (IONQ)",
+              "Niccolo de Masi",
+              "45 (SEC proxy)",
+              "No",
+              "2015",
+              "n/a (not founder)",
+              "Oct 2021 ($2B SPAC)",
+              "$15.20B",
+              "6/12",
+              "1-1-2-1-0-1"
+            ],
+            [
+              "ICON",
+              "Jason Ballard",
+              "44–45 (born 1981/82)",
+              "Yes",
+              "2017",
+              "35–36",
+              "Feb 2022 ($2B)",
+              "~$2B",
+              "6/12",
+              "1-1-2-1-1-0"
+            ],
+            [
+              "Boom Supersonic",
+              "Blake Scholl",
+              "45 (born 1981)",
+              "Yes",
+              "2014",
+              "33",
+              "Dec 2020 ($1B)",
+              "$1.5B",
+              "7/12",
+              "1-2-1-2-1-0"
+            ],
+            [
+              "DJI",
+              "Frank Wang (Wang Tao)",
+              "46 (born 1980)",
+              "Yes",
+              "2006",
+              "26",
+              "2015 ($8B)",
+              "~$22B",
+              "5/12",
+              "0-1-1-1-2-0"
+            ],
+            [
+              "Quantum Systems",
+              "Florian Seibel",
+              "~46 (43 Apr 2023 Forbes)",
+              "Yes",
+              "2015",
+              "~35",
+              "2025 ($1B+)",
+              "$11B",
+              "9/12",
+              "1-2-2-1-1-2"
+            ],
+            [
+              "Saronic Technologies",
+              "Dino Mavrookas",
+              "46 (Sep 2026 Fortune)",
+              "Yes",
+              "2022",
+              "42",
+              "Jul 2024 ($1B)",
+              "$9.25B",
+              "11/12",
+              "2-2-2-2-1-2"
+            ],
+            [
+              "BETA Technologies (BETA)",
+              "Kyle Clark",
+              "46 (SEC filing)",
+              "Yes",
+              "2018",
+              "~38",
+              "May 2021 ($1.4B)",
+              "$3.69B",
+              "4/12",
+              "1-1-1-1-0-0"
+            ],
+            [
+              "Archer Aviation (ACHR)",
+              "Adam Goldstein",
+              "46 (SEC proxy)",
+              "Yes",
+              "2018",
+              "~38",
+              "Sep 2021 ($2.7B SPAC)",
+              "$2.71B",
+              "4/12",
+              "1-1-1-1-0-0"
+            ],
+            [
+              "Rocket Lab (RKLB)",
+              "Sir Peter Beck",
+              "48 (SEC proxy)",
+              "Yes",
+              "2006",
+              "~28",
+              "2018 ($1B+)",
+              "$35.54B",
+              "5/12",
+              "0-1-2-1-0-1"
+            ],
+            [
+              "Firefly Aerospace (FLY)",
+              "Jason Kim",
+              "49 (SEC filing)",
+              "No",
+              "2017",
+              "n/a (not founder)",
+              "May 2021 ($1B+)",
+              "$3.51B",
+              "5/12",
+              "0-2-2-1-0-0"
+            ],
+            [
+              "Xanadu (XNDU)",
+              "Christian Weedbrook",
+              "49 (filing)",
+              "Yes",
+              "2016",
+              "~39",
+              "Nov 2022 ($1B)",
+              "$1.11B",
+              "5/12",
+              "1-1-2-1-0-0"
+            ],
+            [
+              "Redwood Materials",
+              "JB Straubel",
+              "51 (born 1975)",
+              "Yes",
+              "2017",
+              "41–42",
+              "Jul 2021 ($3.7B)",
+              ">$6B",
+              "8/12",
+              "1-2-2-2-1-0"
+            ],
+            [
+              "Joby Aviation (JOBY)",
+              "JoeBen Bevirt",
+              "52 (SEC proxy)",
+              "Yes",
+              "2009",
+              "~35",
+              "Jan 2020 ($2.6B)",
+              "$3.63B",
+              "5/12",
+              "1-2-1-1-0-0"
+            ],
+            [
+              "Helsing",
+              "Torsten Reil",
+              "53 (born Oct 1973)",
+              "Yes",
+              "2021",
+              "47",
+              "Jul 2024 (€4.95B)",
+              "$18B",
+              "10/12",
+              "2-2-2-1-1-2"
+            ],
+            [
+              "Redwire (RDW)",
+              "Peter Cannito",
+              "53 (SEC proxy)",
+              "No",
+              "2020",
+              "n/a (not founder)",
+              "2024/2025 (public)",
+              "$1.59B",
+              "4/12",
+              "0-1-2-1-0-0"
+            ],
+            [
+              "SpaceX (SPCX)",
+              "Elon Musk",
+              "55 (born Jun 1971)",
+              "Yes",
+              "2002",
+              "30",
+              "2010 ($1B)",
+              "$2.04T",
+              "7/12",
+              "0-2-2-2-0-1"
+            ],
+            [
+              "AST SpaceMobile (ASTS)",
+              "Abel Avellan",
+              "55 (SEC proxy)",
+              "Yes",
+              "2017",
+              "~46",
+              "Apr 2021 ($1.4B SPAC)",
+              "$11.75B",
+              "5/12",
+              "1-1-1-1-0-1"
+            ],
+            [
+              "Cerebras Systems (CBRS)",
+              "Andrew Feldman",
+              "56 (SEC S-1)",
+              "Yes",
+              "2015",
+              "~45",
+              "2018 ($1.7B)",
+              "$31.08B",
+              "6/12",
+              "1-2-1-1-0-1"
+            ],
+            [
+              "AeroVironment (AVAV)",
+              "Wahid Nawabi",
+              "57 (SEC proxy)",
+              "No",
+              "1971",
+              "n/a (not founder)",
+              "2018 (public)",
+              "$7.06B",
+              "2/12",
+              "0-0-2-0-0-0"
+            ],
+            [
+              "X-energy (XE)",
+              "J. Clay Sell",
+              "58 (SEC filing)",
+              "No",
+              "2009",
+              "n/a (not founder)",
+              "2023 ($1B+)",
+              "$4.00B",
+              "7/12",
+              "1-2-2-2-0-0"
+            ],
+            [
+              "QuEra Computing",
+              "Andy Ory",
+              "59 (MarketScreener)",
+              "No",
+              "2018",
+              "n/a (not founder)",
+              "n/a",
+              "n/a",
+              "6/12",
+              "1-1-2-1-1-0"
+            ],
+            [
+              "Blue Origin",
+              "Dave Limp",
+              "60 (born 1966)",
+              "No",
+              "2000",
+              "n/a (not founder)",
+              "n/a (Bezos-funded)",
+              ">$140B",
+              "9/12",
+              "2-2-2-2-1-0"
+            ],
+            [
+              "Quantinuum (QTM)",
+              "Dr. Rajeeb (Raj) Hazra",
+              "61 (SEC filing)",
+              "No",
+              "2021",
+              "n/a (not founder)",
+              "2021 (Honeywell spin)",
+              "$16.74B",
+              "7/12",
+              "1-2-2-1-0-1"
+            ],
+            [
+              "Rigetti Computing (RGTI)",
+              "Dr. Subodh Kulkarni",
+              "61 (SEC proxy)",
+              "No",
+              "2013",
+              "n/a (not founder)",
+              "Mar 2022 ($1.5B SPAC)",
+              "$3.90B",
+              "3/12",
+              "0-1-2-0-0-0"
+            ],
+            [
+              "Shield AI",
+              "Gary Steele",
+              "~63 (62 Nov 2025)",
+              "No",
+              "2015",
+              "n/a (not founder)",
+              "2021 ($1B)",
+              "$28.8B",
+              "10/12",
+              "1-2-2-2-1-2"
+            ],
+            [
+              "PsiQuantum",
+              "Victor Peng",
+              "66 (born 1960)",
+              "No",
+              "2016",
+              "n/a (not founder)",
+              "Jul 2021 ($3.15B)",
+              "$10.5B",
+              "9/12",
+              "2-2-2-1-1-1"
+            ],
+            [
+              "Tenstorrent",
+              "Jim Keller",
+              "67–68 (born 1958/59)",
+              "No",
+              "2016",
+              "n/a (not founder)",
+              "Aug 2023 ($1B)",
+              "$6.2B",
+              "7/12",
+              "1-2-0-2-1-1"
+            ],
+            [
+              "Directa Plus (DCTA.L)",
+              "Giulio Cesareo",
+              "71 (born Jun 1955, UK CH)",
+              "Yes",
+              "2005",
+              "50",
+              "n/a (in admin)",
+              "≈US$9M",
+              "0/12",
+              "0-0-0-0-0-0"
+            ],
+            [
+              "Physical Intelligence",
+              "Karol Hausman",
+              "n/a",
+              "Yes",
+              "2024",
+              "n/a",
+              "Nov 2024 ($2.4B)",
+              "$20.6B",
+              "9/12",
+              "2-2-0-2-1-2"
+            ],
+            [
+              "Helion Energy",
+              "David Kirtley",
+              "n/a",
+              "Yes",
+              "2013",
+              "n/a",
+              "Nov 2021 ($3B)",
+              "$15.5B",
+              "10/12",
+              "2-2-1-2-1-2"
+            ],
+            [
+              "Castelion",
+              "Bryon Hargis",
+              "n/a",
+              "Yes",
+              "2022",
+              "n/a",
+              "2025/2026",
+              "$13B",
+              "11/12",
+              "2-2-2-2-1-2"
+            ],
+            [
+              "SambaNova",
+              "Rodrigo Liang",
+              "n/a",
+              "Yes",
+              "2017",
+              "n/a",
+              "Feb 2020 ($2.5B)",
+              "$11B",
+              "9/12",
+              "2-2-1-2-1-1"
+            ],
+            [
+              "Sierra Space",
+              "Dan Jablonsky",
+              "n/a",
+              "No",
+              "2021",
+              "n/a (not founder)",
+              "Nov 2021 ($4.5B)",
+              "$8B",
+              "7/12",
+              "1-2-2-1-1-0"
+            ],
+            [
+              "Vertex Material",
+              "Chris Lai",
+              "n/a",
+              "Yes",
+              "n/a",
+              "n/a",
+              "n/a",
+              "~$7B",
+              "3/12",
+              "1-1-0-0-1-0"
+            ],
+            [
+              "Positron AI",
+              "Mitesh Agrawal",
+              "n/a",
+              "No",
+              "n/a",
+              "n/a (not founder)",
+              "2026",
+              "$5B",
+              "5/12",
+              "1-1-0-1-1-1"
+            ],
+            [
+              "KoBold Metals",
+              "Dr. Kurt House",
+              "n/a",
+              "Yes",
+              "2018",
+              "n/a",
+              "Jun 2023 ($1.15B)",
+              "$4B",
+              "9/12",
+              "2-2-1-2-1-1"
+            ],
+            [
+              "HydroGraph Clean Power (HGRAF)",
+              "Kjirstin Breure",
+              "n/a",
+              "No",
+              "2017",
+              "n/a (not founder)",
+              "n/a (<$1B)",
+              "US$0.86B",
+              "0/12",
+              "0-0-0-0-0-0"
+            ],
+            [
+              "NanoXplore (GRA.TO)",
+              "Rocco Marinaccio",
+              "n/a",
+              "No",
+              "n/a",
+              "n/a (not founder)",
+              "n/a (<$1B)",
+              "US$151M",
+              "0/12",
+              "0-0-0-0-0-0"
+            ],
+            [
+              "GMG (GMG.V)",
+              "Craig Nicol",
+              "n/a",
+              "Yes",
+              "n/a",
+              "n/a",
+              "n/a (<$1B)",
+              "US$133M",
+              "0/12",
+              "0-0-0-0-0-0"
+            ],
+            [
+              "Black Swan Graphene (SWAN.V)",
+              "Simon Marcotte",
+              "n/a",
+              "No",
+              "n/a",
+              "n/a (not founder)",
+              "n/a (<$1B)",
+              "US$16M",
+              "0/12",
+              "0-0-0-0-0-0"
+            ],
+            [
+              "GITAI",
+              "Sho Nakanose",
+              "n/a (MIT TR <35 in 2020)",
+              "Yes",
+              "2016",
+              "n/a",
+              "n/a",
+              "n/a",
+              "5/12",
+              "0-1-2-1-1-0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "summary": "Key primary sources & research notes",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            [
+              "Baseline study: ",
+              {
+                "text": "Azoulay, Jones, Kim & Miranda, 'Age and High-Growth Entrepreneurship' (NBER Working Paper 24489, Apr 2018; AER: Insights 2020)",
+                "url": "https://www.nber.org/papers/w24489"
+              },
+              " — U.S. Census data showing mean founder age of 45.0 for the 1 in 1,000 fastest-growing new ventures; ",
+              {
+                "text": "HBR summary (Jul 2018)",
+                "url": "https://hbr.org/2018/07/research-the-average-age-of-a-successful-startup-founder-is-45"
+              },
+              "."
+            ],
+            [
+              "Intelligence / defense venture ties: ",
+              {
+                "text": "In-Q-Tel portfolio directory (Dec 2026)",
+                "url": "https://www.americadefensetech.com/news/in-q-tel-portfolio-companies"
+              },
+              " (confirming IonQ, Rigetti, Rocket Lab, Stoke Space) and ",
+              {
+                "text": "Reuters Exclusive (Aug 31, 2026)",
+                "url": "https://www.reuters.com/business/aerospace-defense/cia-backed-investor-helped-top-german-drones-firm-break-into-us-2026-08-31/"
+              },
+              " (In-Q-Tel backing Quantum Systems)."
+            ],
+            [
+              "UK corporate registry: ",
+              {
+                "text": "CuspAI (15549537) Officers & PSC",
+                "url": "https://find-and-update.company-information.service.gov.uk/company/15549537/persons-with-significant-control"
+              },
+              " and ",
+              {
+                "text": "Directa Plus (04679109) Giulio Cesareo",
+                "url": "https://find-and-update.company-information.service.gov.uk/officers/Syit915T51ijTfRpaS4KwkBFQkY/appointments"
+              },
+              "."
+            ],
+            [
+              "Age gaps (13 of 53 n/a): Karol Hausman (Physical Intelligence), David Kirtley (Helion), Bryon Hargis (Castelion), Rodrigo Liang (SambaNova), Chris Lai (Vertex Material), Mitesh Agrawal (Positron AI), Kurt House (KoBold Metals), Dan Jablonsky (Sierra Space), Sho Nakanose (GITAI — honored in MIT TR Under 35 in 2020 but exact birth year not published), and 4 graphene CEOs (HydroGraph, NanoXplore, GMG, Black Swan). No ages were guessed."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

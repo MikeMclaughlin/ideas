@@ -661,6 +661,13 @@
               }
             }
           }
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional short signal badges shown on the card face."
         }
       }
     },
@@ -721,6 +728,9 @@
         },
         {
           "$ref": "#/$defs/details"
+        },
+        {
+          "$ref": "#/$defs/scatter_plot"
         }
       ]
     },
@@ -748,6 +758,125 @@
         }
       },
       "$comment": "Collapsible group of blocks; may nest up to 3 levels."
+    },
+    "scatter_band": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x_start",
+        "x_end"
+      ],
+      "properties": {
+        "x_start": {
+          "type": "number"
+        },
+        "x_end": {
+          "type": "number"
+        },
+        "label": {
+          "type": "string"
+        }
+      }
+    },
+    "scatter_point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "x",
+        "y"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "short_label": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "display": {
+          "type": "string"
+        },
+        "highlight": {
+          "type": "boolean"
+        },
+        "show_label": {
+          "type": "boolean"
+        },
+        "label_pos": {
+          "enum": [
+            "right",
+            "left",
+            "top",
+            "bottom",
+            "tr",
+            "tl",
+            "br",
+            "bl"
+          ]
+        }
+      }
+    },
+    "scatter_plot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "points"
+      ],
+      "properties": {
+        "type": {
+          "const": "scatter_plot"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "x_label": {
+          "type": "string"
+        },
+        "y_label": {
+          "type": "string"
+        },
+        "y_scale": {
+          "enum": [
+            "linear",
+            "log"
+          ]
+        },
+        "x_min": {
+          "type": "number"
+        },
+        "x_max": {
+          "type": "number"
+        },
+        "band": {
+          "$ref": "#/$defs/scatter_band"
+        },
+        "highlight_label": {
+          "type": "string"
+        },
+        "base_label": {
+          "type": "string"
+        },
+        "footnote": {
+          "type": "string"
+        },
+        "points": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/scatter_point"
+          }
+        }
+      }
     }
   },
   "title": "Ideas page",

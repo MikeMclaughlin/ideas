@@ -74,6 +74,7 @@ BLOCK_KEYS = {
     "chart_grid": ({"type", "charts"}, set()),
     "growth_chart": ({"type", "items"}, {"title", "subtitle", "unit", "scale", "current_label", "projected_label", "footnote"}),
     "card_grid": ({"type", "cards"}, {"badge_label"}),
+    "scatter_plot": ({"type", "points"}, {"title", "subtitle", "x_label", "y_label", "y_scale", "x_min", "x_max", "band", "highlight_label", "base_label", "footnote"}),
     "details": ({"type", "summary", "blocks"}, set()),
 }
 DETAILS_MAX_DEPTH = 3
@@ -162,7 +163,7 @@ def check_graphical(where, b, t, depth):
         cards = check_obj_list(where, b.get("cards"), "card_grid cards")
         strs = ("name", "value", "tag", "group", "badge", "status", "as_of")
         richs = ("value_detail", "highlight_detail", "description")
-        allowed = set(strs) | set(richs) | {"highlight", "details", "sources", "display_name", "ceo", "founder_led", "management"}
+        allowed = set(strs) | set(richs) | {"highlight", "details", "sources", "display_name", "ceo", "founder_led", "management", "signals"}
         strs = strs + ("display_name", "ceo")
         for i, c in enumerate(cards or []):
             w = f"{where}.cards[{i}]"
@@ -176,6 +177,9 @@ def check_graphical(where, b, t, depth):
             check_rich_fields(w, c, richs)
             if "highlight" in c and not isinstance(c["highlight"], bool):
                 err(w, "card highlight must be true/false")
+            if "signals" in c:
+                if not isinstance(c["signals"], list) or not all(isinstance(s, str) for s in c["signals"]):
+                    err(w, "card signals must be an array of strings")
             if "founder_led" in c and not isinstance(c["founder_led"], bool):
                 err(w, "card founder_led must be true/false")
             if "management" in c:
@@ -220,6 +224,47 @@ def check_graphical(where, b, t, depth):
                     else:
                         for j, x in enumerate(c[k]):
                             check_rich(f"{w}.{k}[{j}]", x)
+    elif t == "scatter_plot":
+        check_str_fields(where, b, ("title", "subtitle", "x_label", "y_label", "highlight_label", "base_label", "footnote"))
+        y_scale = b.get("y_scale", "linear")
+        if y_scale not in ("linear", "log"):
+            err(where, "scatter_plot y_scale must be linear or log")
+        for k in ("x_min", "x_max"):
+            if k in b and not is_num(b[k]):
+                err(where, f"scatter_plot {k} must be a number")
+        if "band" in b:
+            band = b["band"]
+            if not isinstance(band, dict):
+                err(where + ".band", "band must be an object")
+            else:
+                if {"x_start", "x_end"} - set(band):
+                    err(where + ".band", "band missing x_start/x_end")
+                if set(band) - {"x_start", "x_end", "label"}:
+                    err(where + ".band", f"band has unexpected keys {sorted(set(band) - {'x_start', 'x_end', 'label'})}")
+                if not is_num(band.get("x_start")) or not is_num(band.get("x_end")):
+                    err(where + ".band", "band x_start and x_end must be numbers")
+                if "label" in band and not isinstance(band["label"], str):
+                    err(where + ".band", "band label must be a string")
+        pts = check_obj_list(where, b.get("points"), "scatter_plot points")
+        pkeys = {"label", "short_label", "x", "y", "display", "highlight", "show_label", "label_pos"}
+        for i, p in enumerate(pts or []):
+            w = f"{where}.points[{i}]"
+            if not isinstance(p, dict):
+                err(w, "scatter point must be an object"); continue
+            if {"label", "x", "y"} - set(p):
+                err(w, f"scatter point missing {sorted({'label', 'x', 'y'} - set(p))}")
+            if set(p) - pkeys:
+                err(w, f"scatter point has unexpected keys {sorted(set(p) - pkeys)}")
+            check_str_fields(w, p, ("label", "short_label", "display"), "scatter point")
+            if not is_num(p.get("x")):
+                err(w, f"scatter point x must be a number (got {p.get('x')!r})")
+            if not is_num(p.get("y")) or (y_scale == "log" and p.get("y", 0) <= 0):
+                err(w, f"scatter point y must be a number {'> 0 on a log scale' if y_scale == 'log' else ''} (got {p.get('y')!r})")
+            for bk in ("highlight", "show_label"):
+                if bk in p and not isinstance(p[bk], bool):
+                    err(w, f"scatter point {bk} must be true/false")
+            if "label_pos" in p and p["label_pos"] not in ("right", "left", "top", "bottom", "tr", "tl", "br", "bl"):
+                err(w, f"scatter point label_pos invalid: {p['label_pos']!r}")
     elif t == "details":
         if not isinstance(b.get("summary"), str) or not b.get("summary"):
             err(where, "details summary must be a non-empty string")
@@ -262,7 +307,7 @@ def check_block(where, b, depth=0):
         else:
             for i, it in enumerate(items):
                 check_rich(f"{where}.items[{i}]", it)
-    elif t in ("kpis", "bar_chart", "chart_grid", "growth_chart", "card_grid", "details"):
+    elif t in ("kpis", "bar_chart", "chart_grid", "growth_chart", "card_grid", "scatter_plot", "details"):
         check_graphical(where, b, t, depth)
     elif t == "table":
         if "caption" in b and not isinstance(b["caption"], str):

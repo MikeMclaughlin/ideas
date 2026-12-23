@@ -1,6 +1,13 @@
 {
   "pages": [
     {
+      "slug": "young-ceo-outliers",
+      "title": "Young CEO Outliers & Their Backers",
+      "summary": "Mapping CEO age against company valuation across 53 frontier-tech firms—and scoring six public 'enabler signals' that flag outsized early backers, government ties, and rapid valuation jumps.",
+      "version": "v1.0",
+      "updated_at": "2026-12-23T09:23:11-05:00"
+    },
+    {
       "slug": "frontier-tech-tracker",
       "title": "Frontier Tech Tracker: Biggest Players & Market Size",
       "summary": "The biggest private and recently public companies in robotics, space, drones/defense autonomy, AI chips, quantum, energy, aeronautics, advanced materials and graphene, with DARPA ties and market sizing.",

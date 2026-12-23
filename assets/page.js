@@ -50,6 +50,7 @@
       case "chart_grid": return C.chartGrid(b);
       case "growth_chart": return C.growthChart(b);
       case "card_grid": return C.cardGrid(b);
+      case "scatter_plot": return C.scatterPlot(b);
       case "details": return C.detailsBlock(b, block);
       default:
         return null;
